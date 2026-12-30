@@ -36,6 +36,7 @@ The book has these source files.
 
 ```text
 book.toml
+edition.css
 src/SUMMARY.md
 src/part1/README.md
 src/part1/second.md
@@ -53,6 +54,7 @@ src/part1/maths/irregular.toml
 src/part1/population.md
 src/part1/irregular.md
 src/part1/evidence.md
+src/part1/companion.md
 src/companion.rs
 ```
 

@@ -63,17 +63,17 @@ from that local checkout. Set PLOTTERS_REPO to its location before running
 these commands. The standalone Mathscribe binary does not require Python.
 
 ```sh
-PLOTTERS_REPO=/Users/oubiwann/lab/calyau/mdbook-plotters
+: "${PLOTTERS_REPO:?Set PLOTTERS_REPO to the local checkout}"
 mkdir "$pub/plotters-src"
 git -C "$PLOTTERS_REPO" archive 86db201c8dedf670dd8c0c7b634421659ae1e2f6 | tar -x -C "$pub/plotters-src"
 cargo +1.95.0 install --offline --locked --path "$pub/plotters-src" --root "$pub/plotters-install"
-python3 "$package/scripts/stage-paired-example.py" \\
-  --mathscribe "$pub/install/bin/mdbook-mathscribe" \\
-  --plotters "$pub/plotters-install/bin/mdbook-plotters" --mdbook "$(command -v mdbook)" \\
+python3 "$package/scripts/stage-paired-example.py" \
+  --mathscribe "$pub/install/bin/mdbook-mathscribe" \
+  --plotters "$pub/plotters-install/bin/mdbook-plotters" --mdbook "$(command -v mdbook)" \
   --output "$pub/mathscribe-first" --order mathscribe-first
-python3 "$package/scripts/stage-paired-example.py" \\
-  --mathscribe "$pub/install/bin/mdbook-mathscribe" \\
-  --plotters "$pub/plotters-install/bin/mdbook-plotters" --mdbook "$(command -v mdbook)" \\
+python3 "$package/scripts/stage-paired-example.py" \
+  --mathscribe "$pub/install/bin/mdbook-mathscribe" \
+  --plotters "$pub/plotters-install/bin/mdbook-plotters" --mdbook "$(command -v mdbook)" \
   --output "$pub/plotters-first" --order plotters-first
 (cd "$pub/mathscribe-first" && mdbook-mathscribe check && mdbook-mathscribe list)
 ```
