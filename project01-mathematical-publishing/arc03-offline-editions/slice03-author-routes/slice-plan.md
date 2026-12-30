@@ -1,6 +1,6 @@
 # Slice03 · Author routes and final publication usability
 
-**v1.0 · Active** · Baseline d9cd0b81fe9019c23c28f5c536147d659f12c9ad, feature/offline-editions in .worktrees/arc03.
+**v1.1 · Independently closed** · Baseline d9cd0b81fe9019c23c28f5c536147d659f12c9ad, feature/offline-editions in .worktrees/arc03.
 
 Deliver the complete tested guide/skill/README route and repair the confirmed inherited print-width gap. This owns S01 E4's reopened print portion as well as G1–G6 here, without changing original Arc03 scope. Fresh approved CC gpt-6-luna high provides implementation headroom; CDC /root/cdc03 independently reviews, root independently reads final base and edited EPUBs and all print pages. One source/index owner: CC while assigned. No source/main/sibling/OTH/global/personal-library/remote/release action beyond authorized feature changes. CC planning writes only this closing-report and optional artifacts. Durable artifacts: none expected; artifacts/ only for a concrete unmet reproduction need.
 
@@ -12,8 +12,16 @@ Root and CDC actually reproduced print:true at viewport670, main640; population 
 
 ## Assignment history
 
-- 2026-12-30 · cc-prompt.md initial, active. Current assignment: cc-prompt.md.
+- 2026-12-30 · cc-prompt.md initial, accepted b443cc1. Current assignment: cc-prompt.md (accepted).
 
 ## Exit
 
 G1–G6 independently accepted and S01 E4 rechecked, all guide/skill routes from clean archived source installed as documented, final base and threshold90 reader/print/layout evidence supplied. Full fresh no-history arc gate remains after this slice. Five refinement iterations maximum; no project-final or remote authority.
+
+## Runtime path clarification
+
+Live reverified after intake: `/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook` and `/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook-epub` both exist and report0.5.4. The parent is music-comp, not calyau; the earlier abbreviated mdbook-fermata/.tools/bin mention was not a source-relative path. Use these unchanged binaries or an independently verified private installation, never edit that repository. This operational clarification changes no source or acceptance contract and is not an extra refinement pass.
+
+## Version History
+
+- v1.1 · 2026-12-30 · Closed G1–G6 and rechecked S01 E4 at b443cc1 with actual print/reader,21-block and copied-Markdown proof. Fresh arc gate remains.

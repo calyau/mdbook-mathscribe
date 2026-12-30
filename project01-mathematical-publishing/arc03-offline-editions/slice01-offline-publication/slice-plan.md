@@ -1,6 +1,6 @@
 # Slice 01 · An offline publication a reader can use
 
-**v1.2 · E4 print portion reopened; other rows accepted** · Source46a5f80 in `.worktrees/arc03` / `feature/offline-editions`.
+**v1.3 · Independently reclosed** · Source46a5f80 in `.worktrees/arc03` / `feature/offline-editions`.
 
 Implement arc-plan edition decision through installed binary and full example; include local styles, tested route and actual EPUB validation. CC owns source/index only, plus this slice closing-report and artifacts. CDC owns all other planning. Root supplies actual reading-system checks. Durable optional evidence belongs in `artifacts/`; intake/readback and command evidence can stay in closing-report without extra files. Deliverable source/docs/examples/skill stay in source.
 
@@ -23,3 +23,5 @@ E1–E6 independently accepted; CC proposed-done is not acceptance. Actual reade
 - v1.1 · 2026-12-30 · Closed E1–E6 after two preserved refinements and independent actual edition/reader/archive reproduction at5536654.
 
 - v1.2 · 2026-12-30 · Root/CDC print670 countercase reopens E4, assigned to existing final Slice03 publication/guide increment. Prior850 evidence retained only within its observed scope.
+
+- v1.3 · 2026-12-30 · Existing Slice03 owned and independently reproduced the bounded print repair; E4 reclosed at b443cc1 without resetting prior iteration history or changing criteria.

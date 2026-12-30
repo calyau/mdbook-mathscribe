@@ -1,6 +1,6 @@
 # Arc 03 · Offline editions and distribution
 
-**v1.3 · Active · 30 December 2026**
+**v1.4 · Awaiting fresh composition · 30 December 2026**
 
 Deliver the complete third roadmap outcome: offline HTML and EPUB with usable mathematics, reproducible packaged installation, complete author route and actual sibling composition. Project execution authorization and unchanged original design/ledger govern. Source46a5f80 on feature/offline-editions; canonical orphan planning is separate. CDC and CC ownership/settings follow the project authorization. No remote/integration/project-close action.
 
@@ -39,3 +39,9 @@ The850px print-media check did not expose a real670px population-table overflow.
 - v1.2 · 2026-12-30 · Later actual print670 countercase from S01 reopens its E4 portion and explicitly assigns bounded CSS/point-of-use repair to Slice03 before arc closure.
 
 - v1.3 · 2026-12-30 · Closed packaged/paired Slice02 at d9cd0b81 and opened final guide/skill/print increment with actual source-grounded tutorial and print countercase oracles.
+
+## Frozen candidate
+
+All3 slices/18 rows are independently accepted at final source b443cc188ba3570aa04c103b6d450a85abbbb2d1. S01 E4 is independently reclosed through S03's exact print countercase repair. Actual final51-member package, all130 registry origins, guide21-block/non-shell copy tasks, base/90 EPUBCheck/reader/layout and real sibling both orders/edits support composition readiness. Source/index clean and mutation held. A4–A7 remain open for the fresh no-history gate and final governance reconciliation; no project acceptance or external action.
+
+- v1.4 · 2026-12-30 · Closed final Slice03/print follow-through at b443cc1 and froze complete assembled candidate for mandatory fresh independent composition.
