@@ -1,6 +1,6 @@
 # Arc 02 · One calculation, many readings
 
-**v1.1 · Slice02 active · 30 December 2026**
+**v1.1 · Slice 02 active · 30 December 2026**
 
 Deliver the full Arc 02 roadmap: typed inline values, all five display views, variants/replay, traceable provenance, shared evaluation reuse, author CLI and guides/skill, the HTML exercise book and separately executable Rust companion. The same captured meanings must survive a real threshold edit, new input bytes, extraction/promotion and unrelated applications. Mathscribe owns arithmetic/validation/notation; the plugin owns source spans, scopes, host inputs, publication placement and diagnostics.
 
@@ -32,7 +32,7 @@ Each increment includes its tests/docs and a real consuming check, not a separat
 
 ## Current execution
 
-Slice01 is independently closed at4edf097 after one focused link-context correction; six child rows and its retrospective are complete. Literal destination policy explicitly preserves autolink/email and collapsed/shortcut reference-key labels, while explicit destination/reference-key labels permit prose requests. This clarifies the existing target-preservation boundary without reducing scope. Slice02 now owns all publication views/first three book questions. Its opening selects optional provenance precision0..15 to match a chosen display snapshot; default remains2. Source ownership transfers to a fresh approved CC context for implementation headroom, then returns to CDC for independent review.
+Slice 01 is independently closed at 4edf097 after one focused link-context correction; six child rows and its retrospective are complete. Literal destination policy explicitly preserves autolink/email and collapsed/shortcut reference-key labels, while explicit destination/reference-key labels permit prose requests. This clarifies the existing target-preservation boundary without reducing scope. Slice 02 now owns all publication views/first three book questions. Its opening selects optional provenance precision 0..15 to match a chosen display snapshot; default remains2. Source ownership transfers to a fresh approved CC context for implementation headroom, then returns to CDC for independent review.
 
 ## Composition and exit
 
@@ -42,4 +42,4 @@ All child ledgers must independently close and all four increments compose throu
 
 - v1.0 · 2026-12-30 · Opened complete Arc 02 under carried-forward approved settings; selected variants/CLI proposals and four useful increments, without changing the roadmap.
 
-- v1.1 · 2026-12-30 · Slice01 closed at4edf097 after link-type interaction correction; opened Slice02 with matching provenance display precision. Original four-slice capability/scope remains unchanged.
+- v1.1 · 2026-12-30 · Slice 01 closed at 4edf097 after link-type interaction correction; opened Slice 02 with matching provenance display precision. Original four-slice capability/scope remains unchanged.

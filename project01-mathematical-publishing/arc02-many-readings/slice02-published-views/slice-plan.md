@@ -6,4 +6,4 @@ Current assignment cc-prompt.md. Source .worktrees/arc02 / feature/many-readings
 
 Deliver all five publication views (equation, worked-example, selection, table, provenance) using the shared runtime, optional copyable LaTeX for mathematical views, and the first three full exercise-book questions including MIDI viewport and generated final domain. Keep every Slice 01 inline/cache/literal/host invariant. CLI and remaining transfer/companion exercises follow in Slices 03/04.
 
-Artifacts: none expected. Real source fixtures, tests, installed consuming book and canonical records carry evidence. All V1–V6 rows need independent reproduction. No core/main/Arc01/remote/Arc03 edits; five-iteration limit.
+Artifacts: none expected. Real source fixtures, tests, installed consuming book and canonical records carry evidence. All V1–V6 rows need independent reproduction. No core/main/Arc 01/remote/Arc 03 edits; five-iteration limit.
