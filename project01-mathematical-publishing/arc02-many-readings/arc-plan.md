@@ -1,6 +1,6 @@
 # Arc 02 · One calculation, many readings
 
-**v1.1 · Slice 02 active · 30 December 2026**
+**v1.2 · Slice 02 active · 30 December 2026**
 
 Deliver the full Arc 02 roadmap: typed inline values, all five display views, variants/replay, traceable provenance, shared evaluation reuse, author CLI and guides/skill, the HTML exercise book and separately executable Rust companion. The same captured meanings must survive a real threshold edit, new input bytes, extraction/promotion and unrelated applications. Mathscribe owns arithmetic/validation/notation; the plugin owns source spans, scopes, host inputs, publication placement and diagnostics.
 
@@ -34,6 +34,10 @@ Each increment includes its tests/docs and a real consuming check, not a separat
 
 Slice 01 is independently closed at 4edf097 after one focused link-context correction; six child rows and its retrospective are complete. Literal destination policy explicitly preserves autolink/email and collapsed/shortcut reference-key labels, while explicit destination/reference-key labels permit prose requests. This clarifies the existing target-preservation boundary without reducing scope. Slice 02 now owns all publication views/first three book questions. Its opening selects optional provenance precision 0..15 to match a chosen display snapshot; default remains2. Source ownership transfers to a fresh approved CC context for implementation headroom, then returns to CDC for independent review.
 
+## Confirmed composed-host literal context
+
+The actual mdBook 0.5.4 built-in links preprocessor removes one escape backslash even for unknown `#ms` helpers before our configured plugin runs. Consequently the author-facing plain-prose recipe uses **two literal backslashes** before `{{#ms ...}}` on disk. A single backslash remains valid in already-received plugin input, but is not a surviving on-disk author recipe with links enabled. Root confirmed this evidence-led clarification: document/test the two-backslash composed recipe and inline-code/outer-fence alternatives. CLI must reproduce the same supported built-in context and agree with the actual HTML build, or clearly reject an unsupported earlier expansion. Preserve after-index/links ordering and never infer stripped source provenance. This is a host-composition clarification, not a new capability.
+
 ## Composition and exit
 
 All child ledgers must independently close and all four increments compose through an installed current plugin and fresh actual 0.5.4 HTML consumer. Reconcile DOM/MathML/LaTeX/inline/table values, unrounded oracles, eight-value passage, real source edit and data changes, scoped identities, cached evaluator/replay counts, CLI explanations/reference inventory and guide/skill tasks. Preserve base input across replay and fresh-process reread truth. Inspect real reader content/semantic tables, no empty teaching chapters. Fresh independent reviewer reproduces assembled behavior and judges retained evidence explicitly. All required slice/arc retrospectives and project bubble-up remain mandatory; Arc 03 stays unopened.
@@ -43,3 +47,5 @@ All child ledgers must independently close and all four increments compose throu
 - v1.0 · 2026-12-30 · Opened complete Arc 02 under carried-forward approved settings; selected variants/CLI proposals and four useful increments, without changing the roadmap.
 
 - v1.1 · 2026-12-30 · Slice 01 closed at 4edf097 after link-type interaction correction; opened Slice 02 with matching provenance display precision. Original four-slice capability/scope remains unchanged.
+
+- v1.2 · 2026-12-30 · Recorded independently reproduced 0.5.4 links escape interaction and root-confirmed author recipe; Slice 02 guides and Slice 03 loader must agree with the composed host.
