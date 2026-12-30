@@ -3,10 +3,20 @@ use pulldown_cmark::{CodeBlockKind, Event, Parser, Tag, TagEnd};
 use serde::Deserialize;
 use std::ops::Range;
 
-pub struct Equation {
+pub struct Block {
     pub range: Range<usize>,
-    pub calculation: String,
-    pub expression: String,
+    pub operation: Operation,
+}
+
+pub enum Operation {
+    Define {
+        body: String,
+        body_start: usize,
+    },
+    Equation {
+        calculation: String,
+        expression: String,
+    },
 }
 
 #[derive(Deserialize)]
@@ -14,6 +24,11 @@ pub struct Equation {
 struct Options {
     calculation: String,
     expression: String,
+}
+
+enum Header {
+    Define,
+    Equation,
 }
 
 pub fn position(text: &str, offset: usize) -> (usize, usize) {
@@ -29,9 +44,9 @@ pub fn position(text: &str, offset: usize) -> (usize, usize) {
     (line, column)
 }
 
-fn active(header: &str) -> Result<bool> {
+fn active(header: &str) -> Result<Option<Header>> {
     if !header.starts_with("mathscribe") {
-        return Ok(false);
+        return Ok(None);
     }
     let suffix = &header["mathscribe".len()..];
     if suffix
@@ -39,23 +54,54 @@ fn active(header: &str) -> Result<bool> {
         .next()
         .is_some_and(|c| c.is_alphanumeric() || c == '_' || c == '-')
     {
-        return Ok(false);
+        return Ok(None);
     }
     match header {
-        "mathscribe,equation" => Ok(true),
-        "mathscribe" => bail!("missing operation; use mathscribe,equation"),
-        "mathscribe,define"
-        | "mathscribe,selection"
+        "mathscribe,define" => Ok(Some(Header::Define)),
+        "mathscribe,equation" => Ok(Some(Header::Equation)),
+        "mathscribe" => bail!("missing operation; use mathscribe,define or mathscribe,equation"),
+        "mathscribe,selection"
         | "mathscribe,worked-example"
         | "mathscribe,table"
-        | "mathscribe,provenance" => bail!("operation not yet supported; use mathscribe,equation"),
-        _ => bail!("invalid header; use mathscribe,equation with no spaces"),
+        | "mathscribe,provenance" => {
+            bail!("operation not yet supported; use mathscribe,define or mathscribe,equation")
+        }
+        _ => bail!("invalid header; use mathscribe,define or mathscribe,equation with no spaces"),
     }
 }
 
-pub fn equations(text: &str) -> Result<Vec<Equation>> {
+// The parser's text events can normalize indentation and line endings. Slice
+// the original standalone fence so TOML byte spans map directly to the chapter.
+fn raw_body(text: &str, range: &Range<usize>) -> Result<(usize, String)> {
+    let raw = &text[range.clone()];
+    let (opening, rest) = raw.split_once('\n').context("unclosed Mathscribe fence")?;
+    let marker = opening
+        .as_bytes()
+        .first()
+        .copied()
+        .context("missing fence marker")?;
+    let count = opening.bytes().take_while(|b| *b == marker).count();
+    let trimmed = rest.trim_end_matches(['\r', '\n']);
+    let (body, closing) = trimmed.rsplit_once('\n').unwrap_or(("", trimmed));
+    let closing = closing.trim();
+    let close_count = closing.bytes().take_while(|b| *b == marker).count();
+    ensure!(
+        close_count >= count && closing[close_count..].is_empty(),
+        "unclosed Mathscribe fence"
+    );
+    let start = range.start + opening.len() + 1;
+    // The newline preceding the closing fence belongs to the authored body.
+    let body = if trimmed.contains('\n') {
+        format!("{body}\n")
+    } else {
+        String::new()
+    };
+    Ok((start, body))
+}
+
+pub fn blocks(text: &str) -> Result<Vec<Block>> {
     let mut result = Vec::new();
-    let mut current: Option<(Range<usize>, String)> = None;
+    let mut current: Option<(Range<usize>, Header)> = None;
     let mut container_depth = 0usize;
     for (event, range) in Parser::new(text).into_offset_iter() {
         match event {
@@ -63,38 +109,42 @@ pub fn equations(text: &str) -> Result<Vec<Equation>> {
             Event::End(TagEnd::Item | TagEnd::BlockQuote(_)) => container_depth -= 1,
             Event::Start(Tag::CodeBlock(CodeBlockKind::Fenced(header))) => {
                 let (line, col) = position(text, range.start);
-                if active(&header).with_context(|| format!("fence at {line}:{col}"))? {
+                if let Some(operation) =
+                    active(&header).with_context(|| format!("fence at {line}:{col}"))?
+                {
                     let start = text[..range.start].rfind('\n').map_or(0, |p| p + 1);
                     ensure!(
                         container_depth == 0 && text[start..range.start].chars().all(|c| c == ' '),
                         "fence at {line}:{col}: active fences inside lists or quotes are unsupported"
                     );
-                    current = Some((range, String::new()));
-                }
-            }
-            Event::Text(body) => {
-                if let Some((_, text)) = &mut current {
-                    text.push_str(&body);
+                    current = Some((range, operation));
                 }
             }
             Event::End(TagEnd::CodeBlock) => {
-                if let Some((range, body)) = current.take() {
+                if let Some((range, header)) = current.take() {
                     let (line, col) = position(text, range.start);
-                    let options: Options = toml::from_str(&body)
-                        .map_err(|e: toml::de::Error| {
-                            anyhow::anyhow!("invalid equation TOML: {}", e.message())
-                        })
-                        .with_context(|| format!("fence at {line}:{col}"))?;
-                    ensure!(
-                        !options.calculation.trim().is_empty()
-                            && !options.expression.trim().is_empty(),
-                        "fence at {line}:{col}: calculation and expression must be nonempty"
-                    );
-                    result.push(Equation {
-                        range,
-                        calculation: options.calculation,
-                        expression: options.expression,
-                    });
+                    let (body_start, body) =
+                        raw_body(text, &range).with_context(|| format!("fence at {line}:{col}"))?;
+                    let operation = match header {
+                        Header::Define => Operation::Define { body, body_start },
+                        Header::Equation => {
+                            let options: Options = toml::from_str(&body)
+                                .map_err(|e: toml::de::Error| {
+                                    anyhow::anyhow!("invalid equation TOML: {}", e.message())
+                                })
+                                .with_context(|| format!("fence at {line}:{col}"))?;
+                            ensure!(
+                                !options.calculation.trim().is_empty()
+                                    && !options.expression.trim().is_empty(),
+                                "fence at {line}:{col}: calculation and expression must be nonempty"
+                            );
+                            Operation::Equation {
+                                calculation: options.calculation,
+                                expression: options.expression,
+                            }
+                        }
+                    };
+                    result.push(Block { range, operation });
                 }
             }
             _ => {}

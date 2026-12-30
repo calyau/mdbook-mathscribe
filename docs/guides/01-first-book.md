@@ -1,8 +1,8 @@
 # Build your first mathematical book
 
-These commands start in a checkout of mdbook-mathscribe. They use Rust 1.95 and
-mdBook 0.5.4 with the HTML renderer. The commands install both binaries into a fresh temporary directory, so your
-existing mdBook installation stays untouched.
+These commands start in a checkout of mdbook-mathscribe. They use Rust 1.95
+and mdBook 0.5.4 with the HTML renderer. Both binaries install into a fresh
+temporary directory, preserving your existing mdBook installation.
 
 ```sh
 work=$(mktemp -d)
@@ -26,7 +26,9 @@ book.toml
 src/SUMMARY.md
 src/part1/README.md
 src/part1/second.md
+src/part1/definition.md
 src/part1/maths/ideal.toml
+src/part1/data/c2.json
 ```
 
 The configuration enables the plugin after mdBook's index and links
@@ -56,11 +58,11 @@ chapter's source file. If an equation option is misspelled, use exactly
 correcting the source.
 
 To show a fence literally, surround it with a longer fence, as in the example
-chapter. Only a live `mathscribe,equation` fence is transformed. Other
-Mathscribe operations and external-data evaluation are reserved for later
-increments.
+chapter. Place live fences in standalone paragraphs. Fences inside lists or
+block quotes currently produce a diagnostic. For content expanded by mdBook's
+links preprocessor, calculation visibility follows the containing chapter's
+source directory.
 
-Place live fences in standalone paragraphs. Fences inside lists or block quotes
-currently produce a diagnostic. For content expanded by mdBook's links
-preprocessor, calculation visibility follows the containing chapter's source
-directory.
+The second chapter uses a C2 definition from the later sibling page.
+[Share and move a calculation](03-sharing-calculations.md) shows how to extract
+it, promote it and keep its input outside the published source.

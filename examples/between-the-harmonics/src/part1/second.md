@@ -1,3 +1,6 @@
-# A second look
+# The C2 harmonic series
 
-The harmonic numbers are positive integers. This chapter leaves the calculation to the preceding page.
+```mathscribe,equation
+calculation = "harmonics"
+expression = "interval"
+```

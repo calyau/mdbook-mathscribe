@@ -1,6 +1,6 @@
 ---
 name: mdbook-mathscribe
-description: Publish generated Mathscribe equations in mdBook HTML.
+description: Publish generated and external Mathscribe equations in mdBook HTML.
 ---
 
 # mdbook-mathscribe
@@ -8,11 +8,13 @@ description: Publish generated Mathscribe equations in mdBook HTML.
 | Task | Guide |
 | --- | --- |
 | Install, configure and build a first book | [First book](../../docs/guides/01-first-book.md) |
+| Extract, promote and protect calculation inputs | [Share calculations](../../docs/guides/03-sharing-calculations.md) |
 
-Use mdBook 0.5.4 and HTML. Put generated TOML definitions directly in a
-`maths/` directory. Its parent scope applies to descendants. Write
-`mathscribe,equation` fences with `calculation` and `expression` string options.
-Use a longer outer fence for literal examples.
+Use mdBook 0.5.4 and HTML. Define native TOML in a
+`mathscribe,define` fence or directly in a `maths/` directory. Its parent
+scope applies to descendants. Use `mathscribe,equation` fences with
+`calculation` and `expression` string options. Keep live fences outside lists
+and quotes. Use a longer outer fence for literal examples.
 
-Run `mdbook build` and inspect the rendered equation and any literal listing.
-Check stderr for the source location and visible IDs when a build fails.
+Run `mdbook build`, inspect the rendered equation and check stderr for
+source locations. Verify moved definitions against their rebased data paths.

@@ -263,11 +263,11 @@ fn escaping_symlink_and_nonregular_definition() {
     t.write("outside.toml", IDEAL);
     fs::create_dir(t.0.join("src/maths")).unwrap();
     symlink(t.0.join("outside.toml"), t.0.join("src/maths/link.toml")).unwrap();
-    let error = failure(&t.request(vec![]), "escapes source root");
+    let error = failure(&t.request(vec![]), "escapes permitted root");
     assert!(!error.contains(t.0.to_str().unwrap()));
     fs::remove_file(t.0.join("src/maths/link.toml")).unwrap();
     fs::create_dir(t.0.join("src/maths/dir.toml")).unwrap();
-    failure(&t.request(vec![]), "not a regular file");
+    failure(&t.request(vec![]), "regular file");
 }
 
 #[test]
@@ -313,6 +313,15 @@ fn real_host_builds_html() {
     assert!(html.contains("<mfrac") && html.contains("<msub") && html.contains(">2</mn>"));
     assert_eq!(html.matches("mathscribe,equation").count(), 1);
     assert!(html.contains("calculation = "));
+    let c2 = fs::read_to_string(t.0.join("book/part1/second.html")).unwrap();
+    assert_eq!(c2.matches("<math").count(), 1);
+    assert!(c2.contains("<mfrac><msub><mi>f</mi>") && c2.contains("<mo>+</mo><mn>1</mn>"));
+    let definition = fs::read_to_string(t.0.join("book/part1/definition.html")).unwrap();
+    assert!(!definition.contains("mathscribe,define"));
+    assert_eq!(
+        fs::read(t.0.join("book/part1/data/c2.json")).unwrap(),
+        include_bytes!("../examples/between-the-harmonics/src/part1/data/c2.json")
+    );
 }
 
 #[test]
