@@ -173,15 +173,17 @@ ordinary prose, mdBook's links preprocessor consumes one backslash before
 Mathscribe sees the chapter. To show a literal directive in prose, write two
 backslashes before its opening braces in the source file.
 
-````markdown
+`````markdown
 Literal prose: \\{{#ms harmonics param:threshold}}
 Inline code: `{{#ms harmonics param:threshold}}`
 
+````markdown
 ```mathscribe,equation
 calculation = "harmonics"
 expression = "interval"
 ```
 ````
+`````
 
 Rebuild with mdBook 0.5.4 and inspect the literal text on the page. A single
 backslash in the source can be consumed before the plugin receives it.
