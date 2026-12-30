@@ -1,6 +1,6 @@
 # Arc 03 · Offline editions and distribution
 
-**v1.1 · Active · 30 December 2026**
+**v1.3 · Active · 30 December 2026**
 
 Deliver the complete third roadmap outcome: offline HTML and EPUB with usable mathematics, reproducible packaged installation, complete author route and actual sibling composition. Project execution authorization and unchanged original design/ledger govern. Source46a5f80 on feature/offline-editions; canonical orphan planning is separate. CDC and CC ownership/settings follow the project authorization. No remote/integration/project-close action.
 
@@ -8,7 +8,7 @@ Deliver the complete third roadmap outcome: offline HTML and EPUB with usable ma
 |---|---|---|
 | 01 · slice01-offline-publication | Actual offline EPUB and HTML, native mathematical notation, readable alternative, installed finishing command, styles, nested example and renderer matrix | accepted HTML46a5f80 and actual renderer0.5.4 |
 | 02 · slice02-packaged-composition | Reproducible archive installation and shared-file consumer with actual sibling alone and both orders | accepted editions and isolated sibling pin86db201 |
-| 03 · slice03-author-routes | Complete guides/skill and clean installed author routes through meaningful edits, diagnostics, private data and all advertised editions | accepted packaged capability |
+| 03 · slice03-author-routes | Complete guides/skill and clean installed author routes, plus the confirmed print670 table-fitting correction of S01 E4, through edits, diagnostics, private data and all advertised editions | accepted packaged capability |
 
 ## Edition decision and implementation boundaries
 
@@ -28,6 +28,14 @@ All child rows independently closed, then fresh no-history CDC composition at fr
 
 ## Current execution
 
-Slice01 independently closed at5536654, all6 rows. Actual EPUBCheck and reader/native/text/style/navigation route passed after narrow semantic-reference corrections. Only OPF differs from the fully observed candidate2; final XHTML/CSS retention is explicit. Slice02 now owns clean package/archive installation and actual sibling composition; original3-slice scope unchanged.
+Slice01 originally closed at5536654; its E4 print670 portion is now reopened and owned by Slice03, with other5 rows accepted. Slice02 independently closed at d9cd0b81, all6 rows, with a fresh identical archive/registry install and real single/both-order consumer/edit/neighbor proof. Source baseline for final Slice03 is d9cd0b81. Slice03 now owns final guides/skill/help plus bounded print repair; original3-slice scope unchanged.
 
 - v1.1 · 2026-12-30 · Slice01 closed after actual authored metadata, reader typography and semantic identifier/nav findings; opened packaged/paired useful increment without changing roadmap obligations.
+
+## Confirmed print follow-through
+
+The850px print-media check did not expose a real670px population-table overflow. Inline screen scroll style defeats the print rule. Slice01 E4 and A1 are reopened for this bounded gap; all other accepted components remain valid. Assign the CSS repair,670/850 print fitting and screen/EPUB regressions to existing Slice03, with source-owned code and independent root/CDC visual checks. This adds no roadmap capability or extra slice and does not authorize physical-print or universal-reader claims.
+
+- v1.2 · 2026-12-30 · Later actual print670 countercase from S01 reopens its E4 portion and explicitly assigns bounded CSS/point-of-use repair to Slice03 before arc closure.
+
+- v1.3 · 2026-12-30 · Closed packaged/paired Slice02 at d9cd0b81 and opened final guide/skill/print increment with actual source-grounded tutorial and print countercase oracles.

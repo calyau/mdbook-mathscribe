@@ -1,6 +1,6 @@
 # Slice 01 · CDC verification
 
-**Reviewer `/root/cdc03`, approved OpenAI gpt-6.1-sol high · 30 December 2026 · Current verdict: accepted5536654**
+**Reviewer `/root/cdc03`, approved OpenAI gpt-6.1-sol high · 30 December 2026 · Current verdict: E4 print portion reopened; other rows accepted5536654**
 
 ## First in-progress publication check
 
@@ -40,3 +40,7 @@ Independently checked final candidate3 EPUBCheck0errors/warnings and compared it
 | E6 | done | Independently installed current source and executed the minimal README dual-edition/finish/CLI route; explicit renderer1.96 build prerequisite and bounded finisher/EPUBCheck distinction. Full old-guide rewrite remains assigned Slice03. |
 
 All6 rows and both issued refinements accounted for; no deferral/no-op/silent drop. CC return/bubble-up is honest after the corrected discovery claim and E3 repairs. Supporting tracked artifacts: none; first-class reports/prompts preserved, temporary reader/build specimens serve current checks. Scope remains original Arc03; package/paired consumers and complete guides remain next increments, so project P3/P4/P11/P15 are not prematurely closed. Arc-plan must record completed edition delivery and discovered renderer/semantic-reference constraints before Slice02. [CDC retrospective](cdc-retrospective.md) completes the closing duty.
+
+## Later print countercase · E4 reopened
+
+Root and CDC identified that inline overflow-x:auto overrides edition.css's unqualified print overflow:visible. At actual print-media viewport670, root reproduced population table width826 inside640 available pixels and pairs table643 inside640. Native C2 equations fit640, but computed overflow remains auto. This is a concrete publication-usability gap, not a physical printer/pagination claim. Prior850 evidence remains true for that narrower observation, and no longer establishes general print support. E4 is reopened until final Slice03 implements and independently verifies bounded print table fitting/override at670, preserving numeric reader text and screen scrolling, and reruns affected HTML/EPUB/print checks. Other source/protocol/arithmetic/archive/reader rows remain accepted with their stated limits. The original failure/correction history is retained.
