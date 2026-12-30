@@ -13,7 +13,8 @@ description: Write, check and publish Mathscribe calculations in mdBook HTML and
 | Trace and repair a book | [Checking](../../docs/guides/04-checking-a-book.md) |
 | Package, finish EPUB and pair tools | [Publishing](../../docs/guides/05-publishing-and-sharing.md) |
 
-Use mdBook 0.5.4 and the EPUB 0.5.4 renderer. Finish EPUB to a new path.
+Use mdBook 0.5.4 for HTML and mdbook-epub 0.5.4 for EPUB.
+Finish EPUB to a new path.
 Define native TOML in a `mathscribe,define` fence or a scoped `maths/`
 directory. Keep live fences and references outside lists and quotes. Use
 longer fences or inline code for literal syntax. A prose literal needs two

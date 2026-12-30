@@ -27,7 +27,8 @@ test -f "$pub/book/book/html/index.html"
 test -f "$pub/base.epub"
 ```
 
-Open `$pub/book/book/html/index.html` and `$pub/base.epub` in an EPUB reader.
+Open `$pub/book/book/html/index.html` in a browser and `$pub/base.epub`
+in an EPUB reader.
 The host and renderer must report 0.5.4. The raw EPUB is under `book/epub`.
 The finishing command takes two explicit paths and refuses an existing
 output. If finishing reports an existing file, choose a new name. It checks

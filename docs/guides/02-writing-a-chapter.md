@@ -41,7 +41,7 @@ At coordinate 17 the interval is {{#ms harmonics::17 result:interval}}.
 `next:` reads a field from the next ordered input row and requires a named
 selection. It follows the actual successor even when keys have gaps.
 An absent match or successor fails the build. Use an explicit selection view
-when explaining absence once that view is available.
+when explaining absence.
 
 Numbers default to two decimal places. Set `precision=0` through `precision=15`
 once per reference. Integer input fields and text keep their types. A result's
