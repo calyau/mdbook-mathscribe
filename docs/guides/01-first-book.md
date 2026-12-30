@@ -1,0 +1,66 @@
+# Build your first mathematical book
+
+These commands start in a checkout of mdbook-mathscribe. They use Rust 1.95 and
+mdBook 0.5.4 with the HTML renderer. The commands install both binaries into a fresh temporary directory, so your
+existing mdBook installation stays untouched.
+
+```sh
+work=$(mktemp -d)
+cargo +1.95.0 install mdbook --version 0.5.4 --locked --root "$work/install"
+cargo +1.95.0 install --path . --locked --root "$work/install"
+export PATH="$work/install/bin:$PATH"
+mdbook --version
+cp -R examples/between-the-harmonics "$work/book"
+mdbook build "$work/book"
+open "$work/book/book/part1/index.html"
+```
+
+The version output should say `mdbook v0.5.4`. Keep this shell open while
+following the example. The installed binaries and copied book live under
+`$work`.
+
+The book has these source files.
+
+```text
+book.toml
+src/SUMMARY.md
+src/part1/README.md
+src/part1/second.md
+src/part1/maths/ideal.toml
+```
+
+The configuration enables the plugin after mdBook's index and links
+preprocessors. The source README becomes `part1/index.html`. Its live equation
+shows the logarithm to base 2 and the fraction (n + 1)/n. The four-backtick
+listing remains visible as copyable Markdown. The TOML file is a Mathscribe
+generated-domain document whose ID is `ideal`.
+
+To write the equation in another chapter under `part1/`, insert this fence.
+
+````markdown
+```mathscribe,equation
+calculation = "ideal"
+expression = "interval"
+```
+````
+
+The `maths/` directory makes its definitions visible to its parent directory
+and descendants. Put a shared definition in `src/maths/` to make it visible
+throughout the book. IDs come from the TOML document. An ancestor and descendant
+cannot define the same ID. Set `directory` under `[preprocessor.mathscribe]`
+to change the directory name to another single path component.
+
+If the calculation is unknown, check the ID and the directory containing the
+chapter's source file. If an equation option is misspelled, use exactly
+`calculation` and `expression`, with nonempty string values. Rebuild after
+correcting the source.
+
+To show a fence literally, surround it with a longer fence, as in the example
+chapter. Only a live `mathscribe,equation` fence is transformed. Other
+Mathscribe operations and external-data evaluation are reserved for later
+increments.
+
+Place live fences in standalone paragraphs. Fences inside lists or block quotes
+currently produce a diagnostic. For content expanded by mdBook's links
+preprocessor, calculation visibility follows the containing chapter's source
+directory.

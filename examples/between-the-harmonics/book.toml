@@ -1,0 +1,8 @@
+[book]
+title = "Between the harmonics"
+
+[preprocessor.mathscribe]
+command = "mdbook-mathscribe"
+after = ["index", "links"]
+
+[output.html]
