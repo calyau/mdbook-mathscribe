@@ -4,9 +4,8 @@ mod markdown;
 
 use anyhow::{Context, Result, bail, ensure};
 use mdbook_preprocessor::{
-    MDBOOK_VERSION,
-    book::{BookItem, Chapter},
-    parse_input,
+    MDBOOK_VERSION, PreprocessorContext,
+    book::{Book, BookItem, Chapter},
 };
 use std::{
     io::{self, Write},
@@ -40,7 +39,10 @@ fn run() -> Result<()> {
         [] => {}
         _ => bail!("expected no arguments or supports <renderer>"),
     }
-    let (ctx, mut book) = parse_input(io::stdin().lock()).context("invalid preprocessor input")?;
+    // The Book schema varies by host version. Check the typed context before
+    // interpreting the second tuple member as this version's Book.
+    let (ctx, raw_book): (PreprocessorContext, serde_json::Value) =
+        serde_json::from_reader(io::stdin().lock()).context("invalid preprocessor input")?;
     ensure!(
         ctx.mdbook_version == MDBOOK_VERSION && MDBOOK_VERSION == "0.5.4",
         "requires mdBook 0.5.4, received {}",
@@ -51,6 +53,7 @@ fn run() -> Result<()> {
         "unsupported renderer {}",
         ctx.renderer
     );
+    let mut book: Book = serde_json::from_value(raw_book).context("invalid mdBook 0.5.4 Book")?;
     let directory: Option<String> = ctx.config.get("preprocessor.mathscribe.directory")?;
     let directory = directory.as_deref().unwrap_or("maths");
     ensure!(

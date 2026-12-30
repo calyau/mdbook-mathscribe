@@ -108,9 +108,18 @@ fn negotiation_and_bad_input() {
     assert!(!out.status.success() && out.stdout.is_empty() && !out.stderr.is_empty());
     let t = Temp::new();
     let mut request = t.request(vec![Chapter::new_draft("Draft", vec![])]);
+    let valid = request.clone();
     request[0]["mdbook_version"] = "0.4.52".into();
-    failure(&request, "requires mdBook 0.5.4");
+    // mdBook 0.4 serializes Book.sections, while 0.5 requires Book.items.
+    request[1] = serde_json::json!({"sections": []});
+    let error = failure(&request, "requires mdBook 0.5.4, received 0.4.52");
+    assert!(!error.contains("missing field `items`"), "{error}");
     request[0]["mdbook_version"] = "0.5.4".into();
+    failure(&request, "invalid mdBook 0.5.4 Book");
+    request[1] = serde_json::json!({"items": "invalid"});
+    failure(&request, "invalid mdBook 0.5.4 Book");
+    success(&valid);
+    request[1] = valid[1].clone();
     request[0]["renderer"] = "epub".into();
     failure(&request, "unsupported renderer");
 }
