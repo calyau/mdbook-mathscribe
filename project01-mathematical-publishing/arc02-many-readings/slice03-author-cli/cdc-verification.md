@@ -1,0 +1,7 @@
+# CDC verification · Slice 03
+
+Initial candidate fce4e8c remains unaccepted pending the focused reference-diagnostic correction. CDC reviewed changed production modules, native host ordering/guard/projection source and test/doc changes, recovering a combined review output truncation with bounded Prepared/test-helper reads before acceptance. Independently installed into /tmp/mathscribe-a02s03-cdc-install; all48 tests (2unit/10CLI/8protocol/28scoped), fmt/check/strictClippy pass.
+
+Fresh copied-book CLI controls independently reproduce check/list/explain/references with unchanged file snapshots, actual C2 operands/raw98.95459223036794/published98.95, fixed17 after real100→90 while selected moves19, stable inventory, unused arithmetic validation and safe rejection of earlier external/file-expansion contexts. Actual0.5.4 HTML agrees with one-live/single-backslash versus literal two-backslash/code/outer-fence source context. Native source-path capture separately confirms leading ./ normalization and preserved internal dot/doubled slash/parent components; source inspection aligns CLI with native path/BOM behavior.
+
+A root chapter using part1-scoped harmonics fails check with src/outside.md:3:1, but references harmonics and its --from variant drop the known chapter/position context. Issued correction01; unresolved uses must still fail, now with their real source route. Initial candidate/source/report are retained, not first-pass accepted. Guide replay and remaining independent context/lineage controls continue before closure.
