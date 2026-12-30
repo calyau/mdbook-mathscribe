@@ -11,9 +11,9 @@ use std::{
 
 #[derive(Debug, Clone)]
 pub struct Origin {
-    path: PathBuf,
-    line: usize,
-    column: usize,
+    pub(crate) path: PathBuf,
+    pub(crate) line: usize,
+    pub(crate) column: usize,
 }
 impl fmt::Display for Origin {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -21,8 +21,15 @@ impl fmt::Display for Origin {
     }
 }
 
+#[derive(Clone, Copy)]
+pub enum SourceKind {
+    Embedded,
+    External,
+}
+
 pub struct Definition {
-    scope: PathBuf,
+    pub(crate) scope: PathBuf,
+    pub(crate) kind: SourceKind,
     pub origin: Origin,
     pub document: Document,
 }
@@ -53,7 +60,14 @@ impl Index {
                 .and_then(Path::parent)
                 .unwrap_or_else(|| Path::new(""))
                 .to_owned();
-            index.add(scope, path.clone(), (1, 1), (1, 1), text)?;
+            index.add(
+                scope,
+                path.clone(),
+                (1, 1),
+                (1, 1),
+                text,
+                SourceKind::External,
+            )?;
         }
         Ok(index)
     }
@@ -73,6 +87,7 @@ impl Index {
             markdown::position(chapter, range_start),
             markdown::position(chapter, body_start),
             body,
+            SourceKind::Embedded,
         )
     }
 
@@ -83,6 +98,7 @@ impl Index {
         start: (usize, usize),
         body_start: (usize, usize),
         body: &str,
+        kind: SourceKind,
     ) -> Result<()> {
         let origin = Origin {
             path: path.clone(),
@@ -103,6 +119,7 @@ impl Index {
             .with_context(|| format!("definition {origin}"))?;
         self.definitions.push(Definition {
             scope,
+            kind,
             origin,
             document,
         });
@@ -156,10 +173,20 @@ impl Index {
             .iter()
             .map(|(_, d)| format!("{} ({})", d.document.id(), d.origin))
             .collect();
+        let suggestion = visible
+            .iter()
+            .min_by_key(|(_, d)| markdown::edit_distance(calculation, d.document.id()))
+            .filter(|(_, d)| markdown::edit_distance(calculation, d.document.id()) <= 3)
+            .map(|(_, d)| format!("; did you mean {} ({})?", d.document.id(), d.origin))
+            .unwrap_or_default();
         bail!(
-            "unknown calculation {calculation:?}; visible calculations: {}",
+            "unknown calculation {calculation:?}; visible calculations: {}{suggestion}",
             ids.join(", ")
         )
+    }
+
+    pub fn definitions(&self) -> &[Definition] {
+        &self.definitions
     }
 
     pub fn definition(&self, key: usize) -> &Definition {

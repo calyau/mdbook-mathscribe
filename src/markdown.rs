@@ -74,7 +74,7 @@ fn active(header: &str) -> Result<Option<Header>> {
 }
 
 // Compare header spellings before any document evaluation.
-fn edit_distance(a: &str, b: &str) -> usize {
+pub(crate) fn edit_distance(a: &str, b: &str) -> usize {
     let mut previous: Vec<usize> = (0..=b.len()).collect();
     for (i, x) in a.bytes().enumerate() {
         let mut current = vec![i + 1];

@@ -93,7 +93,7 @@ impl Runtime {
         })
     }
 
-    fn view(
+    pub(crate) fn view(
         &mut self,
         scope: &Path,
         id: &str,
@@ -187,6 +187,23 @@ impl Runtime {
         Ok((view, key))
     }
 
+    pub(crate) fn index(&self) -> &Index {
+        &self.index
+    }
+
+    pub(crate) fn check_definitions(&mut self) -> Result<()> {
+        let definitions: Vec<_> = self
+            .index
+            .definitions()
+            .iter()
+            .map(|d| (d.scope.clone(), d.document.id().to_owned()))
+            .collect();
+        for (scope, id) in definitions {
+            self.view(&scope, &id, None, 2)?;
+        }
+        Ok(())
+    }
+
     pub fn publish(&mut self, scope: &Path, view: &View) -> Result<String> {
         let (run, key) = self.view(scope, view.calculation(), view.variant(), view.precision())?;
         view.render(&run)
@@ -216,7 +233,7 @@ impl Runtime {
     }
 }
 
-fn render_cell(cell: &PublishedCell) -> Result<String> {
+pub(crate) fn render_cell(cell: &PublishedCell) -> Result<String> {
     let mut text = cell.text().to_owned();
     if let Some(unit) = cell.unit() {
         text.push(' ');

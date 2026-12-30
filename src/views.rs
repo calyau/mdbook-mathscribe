@@ -131,6 +131,15 @@ impl View {
         }
         Ok(view)
     }
+    pub fn kind(&self) -> &'static str {
+        match self {
+            Self::Equation(_) => "equation",
+            Self::Worked(_) => "worked-example",
+            Self::Selection(_) => "selection",
+            Self::Table(_) => "table",
+            Self::Provenance(_) => "provenance",
+        }
+    }
     pub fn calculation(&self) -> &str {
         match self {
             Self::Equation(v) => &v.calculation,

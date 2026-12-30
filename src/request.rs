@@ -64,6 +64,20 @@ fn coordinate(s: &str) -> Result<i64> {
     Ok(value)
 }
 
+fn unknown_selector(token: &str) -> anyhow::Error {
+    let choices = ["param", "coordinate", "field", "next", "result"];
+    let nearest = choices
+        .iter()
+        .min_by_key(|c| crate::markdown::edit_distance(token, c));
+    let suggestion = nearest
+        .filter(|c| crate::markdown::edit_distance(token, c) <= 3)
+        .map(|c| format!("; did you mean {c}?"))
+        .unwrap_or_default();
+    anyhow::anyhow!(
+        "unknown selector; use param:NAME, coordinate, field:PATH, next:PATH or result:NAME{suggestion}"
+    )
+}
+
 impl Request {
     pub fn parse(body: &str) -> Result<Self> {
         let mut words = body.split_whitespace();
@@ -106,9 +120,7 @@ impl Request {
                 "param" | "field" | "next" | "result" => {
                     bail!("invalid or missing selector operand")
                 }
-                _ => bail!(
-                    "unknown selector; use param:NAME, coordinate, field:PATH, next:PATH or result:NAME"
-                ),
+                _ => return Err(unknown_selector(kind)),
             }
         } else {
             bail!(

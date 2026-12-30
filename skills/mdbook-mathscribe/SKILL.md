@@ -10,6 +10,7 @@ description: Publish generated and external Mathscribe views and inline values i
 | Install, configure and build a first book | [First book](../../docs/guides/01-first-book.md) |
 | Insert values, publish views and compare thresholds | [Writing a chapter](../../docs/guides/02-writing-a-chapter.md) |
 | Extract, promote and protect calculation inputs | [Share calculations](../../docs/guides/03-sharing-calculations.md) |
+| Check, trace and find uses of calculations | [Checking a book](../../docs/guides/04-checking-a-book.md) |
 
 Use mdBook 0.5.4 and HTML. Define native TOML in a
 `mathscribe,define` fence or directly in a `maths/` directory. Its parent
@@ -25,3 +26,8 @@ quotes.
 
 Run `mdbook build`, inspect the rendered values and check stderr for
 source locations. Verify moved definitions against their rebased data paths.
+
+From the book root run `mdbook-mathscribe check`, `list`, `explain` with an
+exact reference body and `--from` chapter, or `references ID` to find uses.
+The CLI supports HTML 0.5.4 and rejects unsupported earlier preprocessors and
+file-including links helpers. Check evaluates unused definitions as well.
