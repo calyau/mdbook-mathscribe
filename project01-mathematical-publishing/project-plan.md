@@ -1,6 +1,6 @@
 # Publishing mathematical explanations in mdBook
 
-**Project 01 · v1.9 · Arc 02 locally closed · 30 December 2026**
+**Project 01 · v2.0 · Arc 03 active · 30 December 2026**
 
 | Field | Value |
 |---|---|
@@ -171,3 +171,13 @@ The project ledger closes P2/P6/P7/P8/P9/P10/P12/P13/P14, while P1 remains accep
 - v1.8 · 2026-12-30 · All Arc02 children independently closed locally through46a5f80; fresh independent composition gate active. Complete arc/project bubble-up remains pending that gate.
 
 - v1.9 · 2026-12-30 · Arc02 locally closed at46a5f80 after fresh independent composition, complete retrospectives and full scoped project ledger walk. Ten project rows done, five retain their full remaining guarantees; no Arc03/integration/release authority added.
+
+## Arc 03 execution authorization
+
+Duncan requested “let's get everything merged to main and then push main and planning, and then let's dive into Arc 03 in Autonomous Mode, same models and settings as Arc 02, all the way through without pausing unless we hit issues”. Root fast-forwarded main through Arc02 and atomically pushed/verified main46a5f802d15865c6e8de622aa76b5fc75a6fb913 and planning a6c00bfba335b4dbaf85dc31f3c1bad39259346b. This supersedes the former no-Arc03 boundary for local Arc03 only.
+
+CDC `/root/cdc03` uses OpenAI gpt-6.1-sol high; CC is fresh OpenAI gpt-6-luna high; final independent composition is fresh no-history OpenAI gpt-6.1-sol high. Same authorized Two-Contributor Autonomous/Expedited, five-iteration limit, preserved prompts, local commits with adjacent Codex/Billo AI trailers, slice/arc retrospectives and project bubble-up apply. Source `.worktrees/arc03` / `feature/offline-editions` starts clean46a5f80. CDC owns planning/index; CC solely owns source/index while assigned. Root coordinates actual reader GUI evidence. No further push/merge/PR/tag/publication, main or sibling mutations or project-final acceptance. Endpoint is full local Arc03 closure. Local commits trigger no external pipeline.
+
+Use Rust+1.95.0, registry Mathscribe=0.1.0 and mdbook-preprocessor=0.5.4, real mdbook/mdbook-epub0.5.4 in mdbook-fermata/.tools/bin. Actual sibling source pin86db201c8dedf670dd8c0c7b634421659ae1e2f6 is functional; use isolated git archive, never modify sibling. Root made W3C EPUBCheck5.4.0 available locally and owns actual reader support. Native MathML + readable text projection and an installed archive-finishing command are selected at arc opening under the documented edition decision; these preserve library arithmetic and address known upstream archive metadata omissions. No upstream renderer/library change is authorized.
+
+- v2.0 · 2026-12-30 · Opened Arc03 after requested main integration/push; complete original offline edition/distribution/reader/paired consumer scope and explicit settings carried forward.

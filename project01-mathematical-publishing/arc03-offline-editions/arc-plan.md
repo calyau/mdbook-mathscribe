@@ -1,0 +1,27 @@
+# Arc 03 · Offline editions and distribution
+
+**v1.0 · Active · 30 December 2026**
+
+Deliver the complete third roadmap outcome: offline HTML and EPUB with usable mathematics, reproducible packaged installation, complete author route and actual sibling composition. Project execution authorization and unchanged original design/ledger govern. Source46a5f80 on feature/offline-editions; canonical orphan planning is separate. CDC and CC ownership/settings follow the project authorization. No remote/integration/project-close action.
+
+| Slice | Useful outcome | Inputs |
+|---|---|---|
+| 01 · slice01-offline-publication | Actual offline EPUB and HTML, native mathematical notation, readable alternative, installed finishing command, styles, nested example and renderer matrix | accepted HTML46a5f80 and actual renderer0.5.4 |
+| 02 · slice02-packaged-composition | Reproducible archive installation and shared-file consumer with actual sibling alone and both orders | accepted editions and isolated sibling pin86db201 |
+| 03 · slice03-author-routes | Complete guides/skill and clean installed author routes through meaningful edits, diagnostics, private data and all advertised editions | accepted packaged capability |
+
+## Edition decision and implementation boundaries
+
+HTML remains native MathML with one accessible mathematical reading, focusable bounded equation/table regions, local theme/print styles. EPUB includes native MathML and a readable structural text alternative made from the SAME core PublishedMath, without numerical inference, parsing back to values or a second evaluator. When text is exposed, native duplicate is hidden from assistive technology. Preserve all actual operands, grouping, comparison/approximation, unit, coordinate/successor and valid domain; unknown notation must fail rather than flatten silently. Optional LaTeX remains copyable source, never sole alternative.
+
+mdbook-epub0.5.4 historically omits mathml manifest properties and duplicates metadata IDs. Add `mdbook-mathscribe finish-epub INPUT OUTPUT`: an explicit offline post-render archive step on a new output, leaving source archive intact, with narrow tested metadata correction, per-item mathml declarations, XML/local-reference/identifier validation and deterministic packaging. Reject unsafe/unbounded/malformed packages, unknown consequential corrections and existing output. It is a publication tool, not a change to arithmetic, upstream renderer or personal library. Inspect actual EPUBCheck findings; source-grounded necessary renderer interoperability repairs within this scope must be explained and tested. Root owns reader GUI capture.
+
+Registry dependencies and Cargo.lock must ship without path patches. Package includes full example/CSS/docs/skill. Sibling reads the same external calculation independently; use a disposable extraction pinned86db201, not another repo mutation. Both legal preprocessor orders must preserve literal/unrelated Markdown and reconcile actual source edits and data changes. HTML and EPUB support claims stay tied to tested matrix; other renderers reject. Admonish/callout and adjacent Mermaid/Fermata compatibility claims require real tests or remain explicitly unadvertised, with ordinary adjacent blocks the baseline.
+
+## Exit
+
+All child rows independently closed, then fresh no-history CDC composition at frozen final candidate. Actual archive install, real0.5.4 builds offline, narrow/wide/light/dark/print and keyboard checks, genuine EPUB reader and EPUBCheck, nested links/manifest/spine/IDs/mathml/alternative, threshold100→90 and fresh input edit, scalar companion, protocol/literal/data safety and guide routes. Walk all project rows retaining original guarantees; P5 project acceptance stays open for Duncan. Per-slice/arc retrospectives and close reports mandatory.
+
+## Version History
+
+- v1.0 · 2026-12-30 · Opened original Arc03 scope, three usable increments, documented native-plus-text EPUB and explicit archive finishing route for known renderer gaps.
