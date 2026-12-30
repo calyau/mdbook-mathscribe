@@ -1,6 +1,6 @@
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
-| A1 | Slice 01 independently closed | Inline ledger/CDC review | correctness-grade | Arc 02 | open | | |
+| A1 | Slice 01 independently closed | Inline ledger/CDC review | correctness-grade | Arc 02 | done | [Slice01 CDC](slice01-inline-values/cdc-verification.md) · reproduced | 4edf097 |
 | A2 | Slice 02 independently closed | Views ledger/CDC review | correctness-grade | Arc 02 | open | | |
 | A3 | Slice 03 independently closed | CLI ledger/CDC review | correctness-grade | Arc 02 | open | | |
 | A4 | Slice 04 independently closed | Transfer ledger/CDC review | correctness-grade | Arc 02 | open | | |

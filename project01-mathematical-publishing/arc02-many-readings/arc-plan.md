@@ -1,6 +1,6 @@
 # Arc 02 · One calculation, many readings
 
-**v1.0 · Active · 30 December 2026**
+**v1.1 · Slice02 active · 30 December 2026**
 
 Deliver the full Arc 02 roadmap: typed inline values, all five display views, variants/replay, traceable provenance, shared evaluation reuse, author CLI and guides/skill, the HTML exercise book and separately executable Rust companion. The same captured meanings must survive a real threshold edit, new input bytes, extraction/promotion and unrelated applications. Mathscribe owns arithmetic/validation/notation; the plugin owns source spans, scopes, host inputs, publication placement and diagnostics.
 
@@ -30,6 +30,10 @@ Each increment includes its tests/docs and a real consuming check, not a separat
 - Adopt CLI spellings check, list, explain 'exact reference body' --from src/... and references ID [--from src/...], from the book root, with human stdout and errors on stderr. No-argument protocol/supports remain isolated. All commands share resolver/index/selector/effective settings. Read-only source loading must not create chapters or build files. Reproduce supported built-in source context where safe; clearly reject earlier expansions/configuration that cannot be faithfully reproduced rather than misreport uses/locations. CLI locations identify on-disk versus received preprocessor input. Choose loader mechanics at its source-grounded slice opening.
 - Exercise-book scope is the complete design coverage map: all 33 raw/32 intervals, ideal1–128, threshold100/90/95/98.953, repeated MIDI pair22–23, viewport20–24 using25, population/no-match, irregular2→5, source/replay/data edits, scalar and tied sensor companion. Counter/oracle tests exercise actual production boundaries; numerical oracle uses independent logarithmic ratios. Keep companion APIs separate from author-native schema.
 
+## Current execution
+
+Slice01 is independently closed at4edf097 after one focused link-context correction; six child rows and its retrospective are complete. Literal destination policy explicitly preserves autolink/email and collapsed/shortcut reference-key labels, while explicit destination/reference-key labels permit prose requests. This clarifies the existing target-preservation boundary without reducing scope. Slice02 now owns all publication views/first three book questions. Its opening selects optional provenance precision0..15 to match a chosen display snapshot; default remains2. Source ownership transfers to a fresh approved CC context for implementation headroom, then returns to CDC for independent review.
+
 ## Composition and exit
 
 All child ledgers must independently close and all four increments compose through an installed current plugin and fresh actual 0.5.4 HTML consumer. Reconcile DOM/MathML/LaTeX/inline/table values, unrounded oracles, eight-value passage, real source edit and data changes, scoped identities, cached evaluator/replay counts, CLI explanations/reference inventory and guide/skill tasks. Preserve base input across replay and fresh-process reread truth. Inspect real reader content/semantic tables, no empty teaching chapters. Fresh independent reviewer reproduces assembled behavior and judges retained evidence explicitly. All required slice/arc retrospectives and project bubble-up remain mandatory; Arc 03 stays unopened.
@@ -37,3 +41,5 @@ All child ledgers must independently close and all four increments compose throu
 ## Version History
 
 - v1.0 · 2026-12-30 · Opened complete Arc 02 under carried-forward approved settings; selected variants/CLI proposals and four useful increments, without changing the roadmap.
+
+- v1.1 · 2026-12-30 · Slice01 closed at4edf097 after link-type interaction correction; opened Slice02 with matching provenance display precision. Original four-slice capability/scope remains unchanged.

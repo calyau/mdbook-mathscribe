@@ -1,6 +1,6 @@
 # Slice 01 · Typed inline values
 
-**v1.0 · Open · 30 December 2026**
+**v1.0 · Closed locally · 30 December 2026**
 
 Current assignment `cc-prompt-iteration01.md`; initial `cc-prompt.md` remains preserved. Initial candidate d923294 is open on CDC F1/F2; this is the first correction, not a new slice. Source /Users/oubiwann/lab/calyau/mdbook-mathscribe/.worktrees/arc02, feature/many-readings, clean accepted a8ba138. Approved fresh CC gpt-6-luna high owns source/index while assigned; CDC gpt-6.1-sol high owns plans and independent review. All Arc 02 authority/preservation rules apply.
 
