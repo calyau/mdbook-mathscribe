@@ -82,3 +82,28 @@ owns safe native context, and CLI owns presentation and typed lineage.
 No durable supplemental artifact was created. CDC should independently
 reproduce the gates, host parity controls and guide before accepting C1–C6.
 No next slice has been started.
+
+## Correction 01 · Proposed complete
+
+Assignment `cc-prompt-iteration01.md`, from clean
+`fce4e8c084377e2876ab995ebbd53bcfbd4e32e5`. The prompt, current ledger,
+slice plan and CLI lookup paths were read before the acknowledged readback.
+Local commit `fcf4a64e31d6cbe0b5cddb764e4b8d05d9e25b0b` changes only
+`src/cli.rs` and `tests/cli.rs`, with both required co-author trailers.
+Source and build ownership released cleanly.
+
+Per-use lookup failures now include operation and book-relative transformed
+input position. The `--from` lookup failure identifies the supplied chapter
+without inventing a token position. The regression checks a valid scoped
+inventory, the actual out-of-scope use at `src/outside.md:3:1`, both failing
+reference routes, existing explain context, empty stdout and unchanged files.
+
+The focused regression and full 49 tests passed, along with Rust 1.95
+format, check and clippy with warnings denied. A fresh offline install and
+real mdBook 0.5.4 build and diagnostic controls passed in disposable
+`/private/tmp/mathscribe-correction01-ErClds`. The host reports
+`outside.md:3:1` and the CLI reports `src/outside.md:3:1`.
+An initial assertion mistook the diagnostic separator for a position, and
+the first host control expected the CLI path prefix. Both test expectations
+were corrected to match their respective outputs before the successful runs.
+No other source or capability changed. Independent acceptance remains with CDC.
