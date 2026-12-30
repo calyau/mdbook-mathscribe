@@ -33,6 +33,62 @@ are already on PATH and the locked dependencies are cached.
 | EPUB 3 | mdBook EPUB output followed by finish-epub | Native MathML and a labelled visible structural reading |
 | Other renderers | Unsupported | Negotiation rejects them |
 
+## Install and build from the package
+
+With Rust 1.95.0 and the locked registry dependencies cached, package and
+install from the extracted archive. Run from the repository root. These
+commands create a private temporary installation and consumer.
+
+```sh
+ROOT=$(pwd)
+WORK=$(mktemp -d)
+cargo +1.95.0 package --offline --locked --target-dir "$WORK/target"
+mkdir "$WORK/unpacked"
+tar -xzf "$WORK/target/package/mdbook-mathscribe-0.1.0.crate" -C "$WORK/unpacked"
+PACKAGE="$WORK/unpacked/mdbook-mathscribe-0.1.0"
+cargo +1.95.0 install --offline --locked --path "$PACKAGE" --root "$WORK/install"
+export PATH="$WORK/install/bin:$PATH"
+cp -R "$PACKAGE/examples/between-the-harmonics" "$WORK/book"
+(cd "$WORK/book" && mdbook-mathscribe check && mdbook-mathscribe list)
+mdbook build "$WORK/book"
+mdbook-mathscribe finish-epub \
+  "$WORK/book/book/epub/Between the harmonics.epub" "$WORK/finished.epub"
+```
+
+The standalone book supports HTML and EPUB. See the edition commands below
+for the rendered paths. The renderer and host must already be installed.
+
+## Stage the paired HTML example
+
+Python 3 and a compatible mdbook-plotters binary are required for this
+optional staging route. Plotters is tested at source revision
+`86db201c8dedf670dd8c0c7b634421659ae1e2f6`. Supply your tested binary
+and mdBook 0.5.4. Choose a new output directory outside the package source tree.
+The script copies the packaged book into that directory,
+moves the harmonics definition to a shared file and builds it. Run either
+order with a distinct output path.
+
+```sh
+python3 "$PACKAGE/scripts/stage-paired-example.py" \
+  --mathscribe "$WORK/install/bin/mdbook-mathscribe" \
+  --plotters /path/to/mdbook-plotters --mdbook /path/to/mdbook \
+  --output "$WORK/paired" --order mathscribe-first
+```
+
+Use `--order plotters-first` for the other order. Open
+`$WORK/paired/book/index.html`. Only the staged copy permits Plotters
+source writes. Downloadable projections expose the plotted values. The paired
+book is HTML-only because Plotters does not support EPUB. The standalone
+Mathscribe plugin has no Plotters dependency.
+
+With Plotters before Mathscribe, author CLI commands reject the earlier
+external preprocessor because they cannot reproduce its changes safely.
+Use the Mathscribe-first order for check, list, explain and references.
+Both orders build the actual book. Failed staging retains its new directory
+for inspection. Choose a new output path for another attempt.
+
+## Build offline editions
+
 From the repository root, run the following in a shell. The temporary
 installation and copied book leave the checkout untouched.
 

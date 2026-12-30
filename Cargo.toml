@@ -4,7 +4,35 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.95"
 license = "MIT"
-description = "Publish Mathscribe equations in mdBook"
+description = "Publish Mathscribe calculations in offline mdBook HTML and EPUB editions"
+readme = "README.md"
+keywords = ["mdbook", "math", "mathematics", "epub"]
+categories = ["command-line-utilities", "text-processing"]
+include = [
+  "Cargo.toml", "Cargo.lock", "LICENSE", "README.md", "src/**", "tests/**",
+  "examples/between-the-harmonics/book.toml",
+  "examples/between-the-harmonics/edition.css",
+  "examples/between-the-harmonics/src/SUMMARY.md",
+  "examples/between-the-harmonics/src/companion.rs",
+  "examples/between-the-harmonics/src/part1/README.md",
+  "examples/between-the-harmonics/src/part1/beyond.md",
+  "examples/between-the-harmonics/src/part1/companion.md",
+  "examples/between-the-harmonics/src/part1/data/c2.json",
+  "examples/between-the-harmonics/src/part1/data/irregular.json",
+  "examples/between-the-harmonics/src/part1/data/population.json",
+  "examples/between-the-harmonics/src/part1/definition.md",
+  "examples/between-the-harmonics/src/part1/evidence.md",
+  "examples/between-the-harmonics/src/part1/irregular.md",
+  "examples/between-the-harmonics/src/part1/maths/ideal.toml",
+  "examples/between-the-harmonics/src/part1/maths/irregular.toml",
+  "examples/between-the-harmonics/src/part1/maths/population.toml",
+  "examples/between-the-harmonics/src/part1/maths/successor.toml",
+  "examples/between-the-harmonics/src/part1/pairs/README.md",
+  "examples/between-the-harmonics/src/part1/population.md",
+  "examples/between-the-harmonics/src/part1/precision.md",
+  "examples/between-the-harmonics/src/part1/second.md",
+  "docs/**", "skills/**", "scripts/stage-paired-example.py",
+]
 repository = "https://github.com/calyau/mdbook-mathscribe"
 
 [dependencies]
