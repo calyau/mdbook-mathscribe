@@ -18,7 +18,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-const HELP: &str = "Usage: mdbook-mathscribe <command>\n\n  check                                  Validate definitions and requests\n  list                                   List calculation definitions\n  explain 'DOCUMENT SELECTOR' --from FILE Explain a published value\n  references ID [--from FILE]             Find uses of a calculation\n  finish-epub INPUT OUTPUT                Finish a new offline EPUB archive\n  --help                                 Show this help\n  --version                              Show version\n\nRun from the book root. FILE is an actual book-relative chapter path.\nLocations refer to input after preceding built-in preprocessors.\n";
+const HELP: &str = "Usage: mdbook-mathscribe <command>\n\n  check                                  Validate definitions and requests\n  list                                   List calculation definitions\n  explain 'DOCUMENT SELECTOR' --from FILE Explain a published value\n  references ID [--from FILE]             Find uses of a calculation\n  finish-epub INPUT OUTPUT                Finish a new offline EPUB archive\n  --help                                 Show this help\n  --version                              Show version\n\nRun check, list, explain and references from the book root. FILE is a book-relative chapter path.\nfinish-epub takes explicit paths and creates a new output without loading a book.\nLocations refer to input after preceding built-in preprocessors.\n";
 
 enum Command<'a> {
     Check,

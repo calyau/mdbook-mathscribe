@@ -1,14 +1,15 @@
 # Write a chapter with inline values
 
-Follow [Build your first book](01-first-book.md) to install the binaries and
-put them on PATH. Start with a fresh copy of the example.
+Follow [Build your first book](01-first-book.md) to set ROOT and PATH.
+In that shell start with a fresh copy of the example.
 
 ```sh
 work=$(mktemp -d)
 book="$work/book"
-cp -R examples/between-the-harmonics "$book"
+cp -R "$ROOT/examples/between-the-harmonics" "$book"
 mdbook build "$book"
-open "$book/book/part1/second.html"
+mdbook-mathscribe finish-epub "$book/book/epub/Between the harmonics.epub" "$work/base.epub"
+test -f "$book/book/html/part1/second.html"
 ```
 
 The C2 chapter uses `harmonics` from `src/part1/definition.md`. Its input is
@@ -139,12 +140,14 @@ copied source file. Reopen the rebuilt page to check the values.
 sed 's/^threshold = 100$/threshold = 90/' "$book/src/part1/definition.md" > "$work/definition.md"
 cp "$work/definition.md" "$book/src/part1/definition.md"
 mdbook build "$book"
-open "$book/book/part1/second.html"
+mdbook-mathscribe finish-epub "$book/book/epub/Between the harmonics.epub" "$work/threshold90.epub"
+test -f "$book/book/html/part1/second.html"
 ```
 
 The default now selects 19–20 at 88.80 cents. The named narrow comparison
-also selects 19–20, and the fixed value at 17 remains 98.95 cents.
-The repeated key remains F♯6, MIDI 90.
+also selects 19–20 at 88.80 cents, and the fixed value at 17 remains 98.95 cents.
+The repeated pair remains 22–23, F♯6, MIDI 90. Inspect the HTML page and
+`$work/threshold90.epub` for the moved selection.
 
 If a reference fails, check its explicit selector and the definition's scope.
 For example, `::17 next:partial` requires a named selection. Use

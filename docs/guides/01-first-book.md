@@ -1,29 +1,36 @@
 # Build your first mathematical book
 
-These commands start in a checkout of mdbook-mathscribe. They use Rust 1.95
-and mdBook 0.5.4 with the HTML renderer. Both binaries install into a fresh
-temporary directory, preserving your existing mdBook installation.
-
-For the offline commands below, install the Rust 1.95 toolchain first and
-ensure the required crate sources and dependencies are cached. For a connected
-first installation, omit `--offline` from both `cargo install` commands below
-to download the prerequisites. Once the downloads are cached, repeat the
-commands with `--offline`.
+Start in the mdbook-mathscribe source root. The plugin requires Rust 1.95.0
+and cached locked dependencies for the offline command. For a connected first
+install, omit `--offline`. Install mdBook 0.5.4 and mdbook-epub 0.5.4 in a
+private tools directory and put both binaries on PATH first. The host can be
+built with Rust 1.95.0. The EPUB renderer requires Rust 1.96 or newer to build.
+Use a compatible prebuilt 0.5.4 renderer if that toolchain is unavailable.
+The commands use those installed tools and install the plugin in a fresh root.
 
 ```sh
+ROOT=$PWD
 work=$(mktemp -d)
-cargo +1.95.0 install mdbook --version 0.5.4 --locked --offline --root "$work/install"
-cargo +1.95.0 install --path . --locked --offline --root "$work/install"
-export PATH="$work/install/bin:$PATH"
 mdbook --version
-cp -R examples/between-the-harmonics "$work/book"
+mdbook-epub --version
+cargo +1.95.0 install --path "$ROOT" --locked --offline --root "$work/install"
+export PATH="$work/install/bin:$PATH"
+mdbook-mathscribe --version
+cp -R "$ROOT/examples/between-the-harmonics" "$work/book"
 mdbook build "$work/book"
-open "$work/book/book/part1/index.html"
+mdbook-mathscribe finish-epub \
+  "$work/book/book/epub/Between the harmonics.epub" "$work/base.epub"
+test -f "$work/book/book/html/part1/index.html"
+test -f "$work/base.epub"
 ```
 
-The version output should say `mdbook v0.5.4`. Keep this shell open while
-following the example. The installed binaries and copied book live under
-`$work`.
+The first two versions must be 0.5.4. Keep this shell open for the later
+guides. They use its PATH and ROOT, and each exercise starts with a fresh
+copy. Open `$work/book/book/html/part1/index.html` and the finished
+`$work/base.epub`. The equation shows the logarithm to base 2 of (n + 1)/n.
+The example's literal listing stays visible. If the renderer is missing,
+check its version and PATH before rebuilding. Finishing needs a new output
+path and refuses to overwrite an existing archive.
 
 The book has these source files.
 
@@ -50,7 +57,7 @@ src/companion.rs
 ```
 
 The configuration enables the plugin after mdBook's index and links
-preprocessors. The source README becomes `part1/index.html`. Its live equation
+preprocessors. The source README becomes `html/part1/index.html`. Its live equation
 shows the logarithm to base 2 and the fraction (n + 1)/n. The four-backtick
 listing remains visible as copyable Markdown. The TOML file is a Mathscribe
 generated-domain document whose ID is `ideal`.
@@ -88,8 +95,8 @@ The second chapter uses a C2 definition from the later sibling page.
 it, promote it and keep its input outside the published source.
 
 The example continues through the C2 interval, the repeated-key question and
-the precision comparison. Open `part1/pairs/index.html` for the keyboard
-viewport. Open `part1/beyond.html` to compare the final supplied observation
+the precision comparison. Open `book/html/part1/pairs/index.html` for the keyboard
+viewport. Open `book/html/part1/beyond.html` to compare the final supplied observation
 with the generated domains. The ideal formula works at 128, while a formula
 using `next(n)` ends at 127. The source note records each input kind.
 

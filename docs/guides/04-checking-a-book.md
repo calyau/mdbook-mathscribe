@@ -1,25 +1,20 @@
 # Check and trace a book
 
-Follow [Build your first mathematical book](01-first-book.md) to install
-mdBook 0.5.4 and put its isolated bin directory on PATH. From the plugin
-checkout, install the current plugin into a fresh root, retaining that host
-on PATH. Start this exercise with a fresh copy.
+Follow [Build your first mathematical book](01-first-book.md) to set ROOT
+and put the isolated tools on PATH. Start this exercise with a fresh copy.
+Keep the shell open for the commands below.
 
 ~~~sh
-repo=$PWD
 work=$(mktemp -d)
-cargo +1.95.0 install --path . --locked --offline --root "$work/install"
-export PATH="$work/install/bin:$PATH"
-mdbook --version
 book="$work/book"
-cp -R examples/between-the-harmonics "$book"
+cp -R "$ROOT/examples/between-the-harmonics" "$book"
 cd "$book"
+mdbook --version
 mdbook-mathscribe check
 mdbook-mathscribe list
 ~~~
 
-The version should be `mdbook v0.5.4`. Keep the 0.5.4 host on PATH after
-the plugin installation. The list shows the embedded `harmonics` definition
+The host should report 0.5.4. The list shows the embedded `harmonics` definition
 and the external `ideal`, `successor`, `population` and `irregular` files under `src/part1`. Scope is
 the containing directory and its descendants. Definitions with the same ID
 in disjoint directories are listed separately.
@@ -68,14 +63,14 @@ sed 's/harmoncs::17/harmonics::17/' src/part1/second.md > "$work/second.md"
 cp "$work/second.md" src/part1/second.md
 mdbook-mathscribe check
 mdbook build
-grep -q '<math ' book/part1/second.html
-grep -q '<table>' book/part1/second.html
-grep -q '<caption>' book/part1/second.html
-grep -q '<details class="mathscribe-latex">' book/part1/second.html
-grep -q 'pairs/index.html' book/part1/second.html
+grep -q '<math ' book/html/part1/second.html
+grep -q '<table>' book/html/part1/second.html
+grep -q '<caption>' book/html/part1/second.html
+grep -q '<details class="mathscribe-latex">' book/html/part1/second.html
+grep -q 'pairs/index.html' book/html/part1/second.html
 ~~~
 
-Open `book/part1/second.html` and follow the link to the nested keyboard
+Open `book/html/part1/second.html` and follow the link to the nested keyboard
 chapter. Inspect the MathML equation, the table caption and scoped headers,
 and the LaTeX disclosure. The source JSON under `src/` can be copied into
 the output. To keep inputs private, use the [shared calculation guide](03-sharing-calculations.md).
@@ -102,7 +97,7 @@ expression = "interval"
 MARKDOWN
 mdbook-mathscribe check
 mdbook build
-grep -q '{{#ms unknown param:x}}' book/part1/second.html
+grep -q '{{#ms unknown param:x}}' book/html/part1/second.html
 ~~~~
 
 A single on-disk backslash is consumed by links and can leave a live request.
@@ -124,7 +119,7 @@ binaries on PATH as above. Each edit is made to a fresh copied book. Python 3
 is used to change one JSON field. The build is explicit at each step.
 
 ~~~sh
-cd "$repo"
+cd "$ROOT"
 work=$(mktemp -d)
 book="$work/book"
 cp -R examples/between-the-harmonics "$book"
@@ -147,6 +142,7 @@ mdbook build
 mdbook-mathscribe explain 'harmonics::first-below result:interval' --from src/part1/second.md
 mdbook-mathscribe explain 'harmonics::first-below result:interval variant=narrow' --from src/part1/second.md
 mdbook-mathscribe explain 'harmonics::17 result:interval' --from src/part1/second.md
+mdbook-mathscribe finish-epub "$book/book/epub/Between the harmonics.epub" "$work/changed-input.epub"
 cp "$work/original.json" src/part1/data/c2.json
 mdbook build
 mdbook-mathscribe explain 'harmonics::first-below result:interval' --from src/part1/second.md
@@ -158,7 +154,7 @@ frequency. The fixed row 17 changes and its worked substitution shows the new
 frequency. The source digest stays fixed while the input digest changes.
 Restoring the bytes restores the original result and digest. Replay of an
 already captured run retains its original input. A fresh build reads the
-new file. Inspect `book/part1/second.html` after each build to compare the
+new file. Inspect `book/html/part1/second.html` after each build to compare the
 worked example, table and source note.
 
 ## Trace other inputs

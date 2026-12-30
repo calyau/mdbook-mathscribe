@@ -1,14 +1,14 @@
 # Share and move a calculation
 
-Start with the [first book](01-first-book.md) instructions. Keep the isolated
-install's bin directory on PATH. This exercise uses a fresh copy of the sample.
+Start with the [first book](01-first-book.md) instructions. Keep ROOT and the
+isolated install's PATH in the same shell. This exercise uses a fresh copy.
 
 ```sh
 work=$(mktemp -d)
 book="$work/book"
-cp -R examples/between-the-harmonics "$book"
+cp -R "$ROOT/examples/between-the-harmonics" "$book"
 mdbook build "$book"
-grep -o '<math[^>]*>.*</math>' "$book/book/part1/second.html" > "$work/before.math"
+grep -o '<math[^>]*>.*</math>' "$book/book/html/part1/second.html" > "$work/before.math"
 ```
 
 The equation and fixed table in `src/part1/second.md` use `harmonics`, defined in
@@ -36,7 +36,7 @@ awk '
 ' "$book/src/part1/definition.md" > "$work/definition.md"
 cp "$work/definition.md" "$book/src/part1/definition.md"
 mdbook build "$book"
-grep -o '<math[^>]*>.*</math>' "$book/book/part1/second.html" > "$work/extracted.math"
+grep -o '<math[^>]*>.*</math>' "$book/book/html/part1/second.html" > "$work/extracted.math"
 cmp "$work/before.math" "$work/extracted.math"
 ```
 
@@ -55,7 +55,7 @@ awk '{ sub(/source = "..\/data\/c2.json"/, "source = \"../part1/data/c2.json\"")
   "$book/src/part1/maths/harmonics.toml" > "$book/src/maths/harmonics.toml"
 rm "$book/src/part1/maths/harmonics.toml"
 mdbook build "$book"
-grep -o '<math[^>]*>.*</math>' "$book/book/part1/second.html" > "$work/promoted.math"
+grep -o '<math[^>]*>.*</math>' "$book/book/html/part1/second.html" > "$work/promoted.math"
 cmp "$work/before.math" "$work/promoted.math"
 ```
 
@@ -92,12 +92,25 @@ awk '
 ' "$book/book.toml" > "$work/book.toml"
 cp "$work/book.toml" "$book/book.toml"
 mdbook build "$book"
-grep -o '<math[^>]*>.*</math>' "$book/book/part1/second.html" > "$work/private.math"
+grep -o '<math[^>]*>.*</math>' "$book/book/html/part1/second.html" > "$work/private.math"
 cmp "$work/before.math" "$work/private.math"
 for input in c2.json population.json irregular.json; do
-  test ! -e "$book/book/part1/data/$input" || exit 1
+  test ! -e "$book/book/html/part1/data/$input" || exit 1
 done
-test ! -e "$book/book/private"
+test ! -e "$book/book/html/private"
+```
+
+Finish the current EPUB to a new path and inspect its packaged resources.
+
+```sh
+mdbook-mathscribe finish-epub "$book/book/epub/Between the harmonics.epub" "$work/private.epub"
+python3 - "$work/private.epub" <<'PYZIP'
+import sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as archive:
+    names = archive.namelist()
+    assert not any(n.endswith(("/c2.json", "/population.json", "/irregular.json")) for n in names)
+    print("Private inputs absent from EPUB")
+PYZIP
 ```
 
 The output retains the equation. The private root changes input resolution

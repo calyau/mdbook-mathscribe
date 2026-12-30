@@ -13,8 +13,21 @@
   overflow-wrap: anywhere;
 }
 @media print {
-  .mathscribe-equation, .mathscribe-table { overflow: visible; }
-  .mathscribe-table table { width: 100%; }
+  .mathscribe-equation, .mathscribe-table { overflow: visible !important; }
+  .mathscribe-table table {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+  }
+  .mathscribe-table th, .mathscribe-table td, .mathscribe-table caption {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .mathscribe-table th, .mathscribe-table td {
+    padding: 3px 6px;
+    font-size: 0.9em;
+  }
   .mathscribe-reading, .mathscribe-equation { break-inside: avoid; }
 }
 
