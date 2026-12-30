@@ -48,3 +48,27 @@ calculation = "ideal"
 ```mathscribe,provenance
 calculation = "successor"
 ```
+
+## Compare the complete domains
+
+The supplied data have a final raw observation after the last interval. The
+first 32 ideal intervals agree with the supplied C2 intervals to within
+1e-9 cents in the accompanying tests. The ideal domain continues to 128.
+
+```mathscribe,table
+calculation = "harmonics"
+caption = "All supplied observations (frequency in Hz)"
+columns = ["coordinate", "field:frequency_hz"]
+```
+
+```mathscribe,table
+calculation = "harmonics"
+caption = "All supplied intervals"
+columns = ["coordinate", "column:interval"]
+```
+
+```mathscribe,table
+calculation = "ideal"
+caption = "All ideal intervals"
+columns = ["coordinate", "column:interval"]
+```

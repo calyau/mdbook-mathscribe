@@ -31,3 +31,6 @@ From the book root run `mdbook-mathscribe check`, `list`, `explain` with an
 exact reference body and `--from` chapter, or `references ID` to find uses.
 The CLI supports HTML 0.5.4 and rejects unsupported earlier preprocessors and
 file-including links helpers. Check evaluates unused definitions as well.
+
+For captured-input edits and repair, follow the checking guide. The example
+book's evidence appendix links the separately runnable Rust companion.

@@ -387,6 +387,13 @@ fn native_environment_and_private_root() {
     b.write("book.toml", &config);
     b.write("private/part1/data/c2.json", C2);
     fs::remove_file(b.0.join("src/part1/data/c2.json")).unwrap();
+    for name in ["population.json", "irregular.json"] {
+        fs::rename(
+            b.0.join("src/part1/data").join(name),
+            b.0.join("private/part1/data").join(name),
+        )
+        .unwrap();
+    }
     b.good(&["check"]);
     let before = b.snapshot();
     let out = Command::new(env!("CARGO_BIN_EXE_mdbook-mathscribe"))
@@ -633,4 +640,109 @@ fn references_scope_errors_identify_known_context_without_partial_output() {
     );
     assert!(!error.contains("outside.md:3:1"));
     assert_eq!(before, b.snapshot());
+}
+
+#[test]
+fn transfer_failures_have_nearby_successes() {
+    let b = Book::example();
+    b.good(&["check"]);
+    let pop = "src/part1/maths/population.toml";
+    let pop_source = fs::read_to_string(b.0.join(pop)).unwrap();
+    let input = "src/part1/data/population.json";
+    let numeric = fs::read_to_string(b.0.join(input)).unwrap();
+    // The required field is numeric in the successful original.
+    b.write(
+        input,
+        &numeric.replace("\"count\": 20", "\"count\": \"bad\""),
+    );
+    b.bad(&["check"], "count");
+    b.write(input, &numeric);
+    b.good(&["check"]);
+
+    let irregular = "src/part1/maths/irregular.toml";
+    let irregular_source = fs::read_to_string(b.0.join(irregular)).unwrap();
+    b.write(
+        irregular,
+        &irregular_source.replace("order-by = \"n\"", "order-by = \"n\"\nstep = 1"),
+    );
+    b.bad(&["check"], "StepMismatch");
+    b.write(irregular, &irregular_source);
+    b.good(&["check"]);
+
+    // A no-match display in the book is valid. A value request for it fails.
+    let page = "src/part1/population.md";
+    let original = fs::read_to_string(b.0.join(page)).unwrap();
+    b.write(
+        page,
+        &(original.clone() + "\n" + include_str!("fixtures/slice04/no-match.md")),
+    );
+    let error = b.bad(&["check"], "selection display");
+    assert!(error.contains("population.md"));
+    b.write(page, &original);
+    b.good(&["check"]);
+
+    let ideal = "src/part1/maths/ideal.toml";
+    let ideal_source = fs::read_to_string(b.0.join(ideal)).unwrap();
+    b.write(ideal, &ideal_source.replace("end = 128", "end = 4096"));
+    b.good(&["check"]);
+    b.write(ideal, &ideal_source.replace("end = 128", "end = 4097"));
+    b.bad(&["check"], "generated count");
+    b.write(ideal, &ideal_source);
+    b.good(&["check"]);
+
+    for (bad, expected) in [
+        (
+            pop_source.replace("growth / elapsed", "rate / elapsed"),
+            "cycle",
+        ),
+        (pop_source.replace("next(day) - day", "0"), "zero"),
+        (
+            pop_source.replace("scale * log2(next(count) / count)", "log2(0)"),
+            "log",
+        ),
+        (
+            pop_source.replace("../data/population.json", "../../../../outside.json"),
+            "escapes",
+        ),
+    ] {
+        b.write(pop, &bad);
+        b.bad(&["check"], expected);
+        b.write(pop, &pop_source);
+        b.good(&["check"]);
+    }
+    let mut duplicate: serde_json::Value = serde_json::from_str(&numeric).unwrap();
+    duplicate[0]["sample"] = 2.into();
+    b.write(input, &serde_json::to_string(&duplicate).unwrap());
+    b.bad(&["check"], "DuplicateCoordinate");
+    b.write(input, &numeric);
+    b.good(&["check"]);
+    let trace = b.good(&[
+        "explain",
+        "population::slow result:rate",
+        "--from",
+        "src/part1/population.md",
+    ]);
+    assert!(trace.contains("Derived growth at 2") && trace.contains("Derived elapsed at 2"));
+    assert!(trace.contains("Field count at 2") && trace.contains("Field count at 3"));
+    assert!(trace.contains("Field day at 2") && trace.contains("Field day at 3"));
+    assert!(
+        trace.contains("Parameter scale: 1") && trace.contains("original index 0, ordered index 2")
+    );
+    let scaled = b.good(&[
+        "explain",
+        "population::2 result:rate variant=scaled",
+        "--from",
+        "src/part1/population.md",
+    ]);
+    assert!(scaled.contains("Parameter scale: 2") && scaled.contains("Parameter threshold: 0.75"));
+    let irregular = b.good(&[
+        "explain",
+        "irregular::2 result:ratio",
+        "--from",
+        "src/part1/irregular.md",
+    ]);
+    assert!(
+        irregular.contains("Field value at 5")
+            && irregular.contains("original index 2, ordered index 1")
+    );
 }

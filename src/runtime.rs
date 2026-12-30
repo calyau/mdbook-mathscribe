@@ -383,3 +383,156 @@ threshold = inf
         result
     }
 }
+
+#[cfg(test)]
+mod transfer_tests {
+    use super::*;
+    use std::{fs, path::PathBuf};
+
+    const C2: &str = include_str!("../examples/between-the-harmonics/src/part1/data/c2.json");
+    fn runtime(root: &std::path::Path) -> Result<Runtime> {
+        let mut index = Index::discover(root, "maths")?;
+        index.validate()?;
+        let config =
+            BTreeMap::from([("narrow".into(), BTreeMap::from([("threshold".into(), 90.)]))]);
+        Runtime::new(index, HostResolver::new(root.to_owned()), Some(config))
+    }
+    fn intervals(run: &DocumentEvaluation) -> Vec<(i64, f64, usize)> {
+        run.column("interval")
+            .unwrap()
+            .rows()
+            .iter()
+            .map(|r| (r.coordinate(), r.value(), r.original_index()))
+            .collect()
+    }
+    fn first(run: &DocumentEvaluation) -> i64 {
+        run.selection("first-below")
+            .unwrap()
+            .first()
+            .unwrap()
+            .coordinate()
+    }
+
+    #[test]
+    fn original_permuted_whitespace_and_frequency_are_separate_captures() -> Result<()> {
+        let root: PathBuf =
+            std::env::temp_dir().join(format!("mathscribe-transfer-{}", std::process::id()));
+        fs::create_dir(&root)?;
+        let root = root.canonicalize()?;
+        let result = (|| -> Result<()> {
+            fs::create_dir_all(root.join("part1/maths"))?;
+            fs::create_dir_all(root.join("part1/data"))?;
+            let page = include_str!("../examples/between-the-harmonics/src/part1/definition.md");
+            let body = page
+                .split("```mathscribe,define\n")
+                .nth(1)
+                .unwrap()
+                .split("```")
+                .next()
+                .unwrap()
+                .replace("data/c2.json", "../data/c2.json");
+            fs::write(root.join("part1/maths/harmonics.toml"), body)?;
+            let path = root.join("part1/data/c2.json");
+            fs::write(&path, C2)?;
+            let scope = std::path::Path::new("part1");
+            let mut original = runtime(&root)?;
+            let (base, _) = original.view(scope, "harmonics", None, 2)?;
+            let original_rows = intervals(&base);
+            let source = base.provenance().source_sha256().to_owned();
+            let digest = base.provenance().input().sha256().to_owned();
+            assert_eq!(first(&base), 17);
+            assert_eq!(original_rows.len(), 32);
+
+            // Preserve each original JSON record's numeric spelling when reordering.
+            let mut object: BTreeMap<String, Box<serde_json::value::RawValue>> =
+                serde_json::from_str(C2)?;
+            let mut rows: Vec<Box<serde_json::value::RawValue>> =
+                serde_json::from_str(object["series"].get())?;
+            rows.reverse();
+            object.insert("series".into(), serde_json::value::to_raw_value(&rows)?);
+            fs::write(&path, serde_json::to_vec(&object)?)?;
+            let mut permuted = runtime(&root)?;
+            let (permuted, _) = permuted.view(scope, "harmonics", None, 2)?;
+            assert_eq!(permuted.provenance().source_sha256(), source);
+            assert_ne!(permuted.provenance().input().sha256(), digest);
+            for ((n, v, index), (m, w, other_index)) in
+                original_rows.iter().zip(intervals(&permuted))
+            {
+                assert_eq!((*n, v.to_bits()), (m, w.to_bits()));
+                assert_eq!(*index + other_index, 32);
+            }
+
+            fs::write(&path, format!("{C2}\n "))?;
+            let mut whitespace = runtime(&root)?;
+            let (whitespace, _) = whitespace.view(scope, "harmonics", None, 2)?;
+            assert_eq!(whitespace.provenance().source_sha256(), source);
+            assert_ne!(whitespace.provenance().input().sha256(), digest);
+            assert_ne!(
+                whitespace.provenance().identity(),
+                base.provenance().identity()
+            );
+            for ((n, v, i), (m, w, j)) in original_rows.iter().zip(intervals(&whitespace)) {
+                assert_eq!((*n, v.to_bits(), *i), (m, w.to_bits(), j));
+            }
+
+            let data: serde_json::Value = serde_json::from_str(C2)?;
+            let old = data["series"][17]["frequency_hz"].as_f64().unwrap();
+            let replacement = old * 1.01;
+            let needle = "1177.3150438526939";
+            assert_eq!(C2.matches(needle).count(), 1);
+            let edited = C2.replacen(needle, &replacement.to_string(), 1);
+            fs::write(&path, &edited)?;
+            // A new variant on the existing production runtime replays the old capture.
+            let (replay, _) = original.view(scope, "harmonics", Some("narrow"), 6)?;
+            assert_eq!(first(&replay), 19);
+            assert_eq!(replay.input().bytes(), C2.as_bytes());
+            assert_eq!(replay.provenance().input().sha256(), digest);
+            let mut fresh = runtime(&root)?;
+            let (fresh_base, _) = fresh.view(scope, "harmonics", None, 2)?;
+            let (fresh_narrow, _) = fresh.view(scope, "harmonics", Some("narrow"), 2)?;
+            assert_eq!((first(&fresh_base), first(&fresh_narrow)), (18, 18));
+            assert_eq!(fresh_base.provenance().source_sha256(), source);
+            assert_ne!(fresh_base.provenance().input().sha256(), digest);
+            let mut changed = Vec::new();
+            let edited_data: serde_json::Value = serde_json::from_str(&edited)?;
+            for ((n, value, _), (m, new, _)) in original_rows.iter().zip(intervals(&fresh_base)) {
+                assert_eq!(*n, m);
+                if value.to_bits() != new.to_bits() {
+                    changed.push(m);
+                }
+                let a = edited_data["series"][(m - 1) as usize]["frequency_hz"]
+                    .as_f64()
+                    .unwrap();
+                let b = edited_data["series"][m as usize]["frequency_hz"]
+                    .as_f64()
+                    .unwrap();
+                let oracle = 1200. * (b / a).ln() / 2.0_f64.ln();
+                assert!((new - oracle).abs() < 1e-9);
+            }
+            assert_eq!(changed, [17, 18]);
+            let mut expected = data;
+            expected["series"][17]["frequency_hz"] =
+                edited_data["series"][17]["frequency_hz"].clone();
+            assert_eq!(expected, edited_data);
+            let row = replay.column("interval").unwrap().row(17).unwrap();
+            let mathscribe::DocumentOrigin::Field(field) = row.operands()[0].origin() else {
+                anyhow::bail!("missing field")
+            };
+            assert_eq!(field.value(), old);
+            assert_eq!(original.resolver.captures_read, 1);
+            assert_eq!(
+                (
+                    original.counts.base,
+                    original.counts.replay,
+                    original.counts.display
+                ),
+                (1, 1, 2)
+            );
+            assert_eq!(fresh.resolver.captures_read, 1);
+            assert_eq!((fresh.counts.base, fresh.counts.replay), (1, 1));
+            Ok(())
+        })();
+        fs::remove_dir_all(root)?;
+        result
+    }
+}

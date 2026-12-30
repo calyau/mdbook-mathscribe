@@ -77,13 +77,15 @@ mdbook build "$book"
 
 Files under `src/` may be copied into the HTML book. Set a book-relative
 `data-root` to mirror the source-relative definition layout outside `src/`.
-Here the promoted document still asks for `../part1/data/c2.json` from its
-`maths/` directory, so the private file belongs at
+The promoted C2 document asks for `../part1/data/c2.json` from its
+`maths/` directory, so its private file belongs at
 `private/part1/data/c2.json`.
 
 ```sh
 mkdir -p "$book/private/part1/data"
-mv "$book/src/part1/data/c2.json" "$book/private/part1/data/c2.json"
+for input in c2.json population.json irregular.json; do
+  mv "$book/src/part1/data/$input" "$book/private/part1/data/$input"
+done
 awk '
   { print }
   $0 == "[preprocessor.mathscribe]" { print "data-root = \"private\"" }
@@ -92,7 +94,9 @@ cp "$work/book.toml" "$book/book.toml"
 mdbook build "$book"
 grep -o '<math[^>]*>.*</math>' "$book/book/part1/second.html" > "$work/private.math"
 cmp "$work/before.math" "$work/private.math"
-test ! -e "$book/book/part1/data/c2.json"
+for input in c2.json population.json irregular.json; do
+  test ! -e "$book/book/part1/data/$input" || exit 1
+done
 test ! -e "$book/book/private"
 ```
 

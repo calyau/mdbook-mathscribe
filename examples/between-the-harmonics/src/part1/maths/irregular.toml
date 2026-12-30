@@ -1,0 +1,16 @@
+schema = 1
+id = "irregular"
+
+[data]
+source = "../data/irregular.json"
+records = ""
+order-by = "n"
+
+[symbols]
+n = "n"
+value = "v"
+ratio = "R"
+
+[derive.ratio]
+expression = "log2(next(value) / value)"
+description = "Log ratio to the next observation"

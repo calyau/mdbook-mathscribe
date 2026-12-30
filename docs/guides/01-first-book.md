@@ -6,8 +6,8 @@ temporary directory, preserving your existing mdBook installation.
 
 ```sh
 work=$(mktemp -d)
-cargo +1.95.0 install mdbook --version 0.5.4 --locked --root "$work/install"
-cargo +1.95.0 install --path . --locked --root "$work/install"
+cargo +1.95.0 install mdbook --version 0.5.4 --locked --offline --root "$work/install"
+cargo +1.95.0 install --path . --locked --offline --root "$work/install"
 export PATH="$work/install/bin:$PATH"
 mdbook --version
 cp -R examples/between-the-harmonics "$work/book"
@@ -33,6 +33,14 @@ src/part1/beyond.md
 src/part1/maths/ideal.toml
 src/part1/maths/successor.toml
 src/part1/data/c2.json
+src/part1/data/population.json
+src/part1/data/irregular.json
+src/part1/maths/population.toml
+src/part1/maths/irregular.toml
+src/part1/population.md
+src/part1/irregular.md
+src/part1/evidence.md
+src/companion.rs
 ```
 
 The configuration enables the plugin after mdBook's index and links
@@ -78,3 +86,7 @@ the precision comparison. Open `part1/pairs/index.html` for the keyboard
 viewport. Open `part1/beyond.html` to compare the final supplied observation
 with the generated domains. The ideal formula works at 128, while a formula
 using `next(n)` ends at 127. The source note records each input kind.
+
+The population page compares growth per day and shows an absent match at a
+lower cutoff. The uneven observations use the next actual key. The evidence
+appendix links the runnable Rust companion and explains the source notes.

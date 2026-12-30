@@ -14,4 +14,10 @@ threshold = 95
 [preprocessor.mathscribe.variants.precise]
 threshold = 98.953
 
+[preprocessor.mathscribe.variants.cutoff]
+threshold = 0.60
+
+[preprocessor.mathscribe.variants.scaled]
+scale = 2
+
 [output.html]

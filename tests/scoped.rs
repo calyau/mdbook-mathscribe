@@ -387,6 +387,13 @@ fn real_host_private_inputs_do_not_ship() {
     )
     .unwrap();
     fs::remove_file(book.join("src/part1/data/c2.json")).unwrap();
+    for name in ["population.json", "irregular.json"] {
+        fs::rename(
+            book.join("src/part1/data").join(name),
+            book.join("private/part1/data").join(name),
+        )
+        .unwrap();
+    }
     let host = std::env::var_os("MDBOOK_054")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
@@ -414,6 +421,9 @@ fn real_host_private_inputs_do_not_ship() {
     let html = fs::read_to_string(book.join("book/part1/second.html")).unwrap();
     assert!(math(&html).contains("<mfrac><msub><mi>f</mi>"));
     assert!(!book.join("book/private").exists() && !book.join("book/part1/data/c2.json").exists());
+    for name in ["population.json", "irregular.json"] {
+        assert!(!book.join("book/part1/data").join(name).exists());
+    }
     assert!(!html.contains("PRIVATE_PAYLOAD_SENTINEL"));
 }
 
@@ -1757,4 +1767,177 @@ fn real_host_distinguishes_numeric_variants_from_authored_tables() {
         );
         assert!(!error.contains("private::Number"));
     }
+}
+
+#[test]
+fn real_rebuild_observes_input_edit_and_repair() {
+    let t = Temp::new();
+    let book = t.0.join("book");
+    copy_tree(
+        &Path::new(env!("CARGO_MANIFEST_DIR")).join("examples/between-the-harmonics"),
+        &book,
+    );
+    let host = std::env::var_os("MDBOOK_054")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| {
+            PathBuf::from("/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook")
+        });
+    let bin = Path::new(env!("CARGO_BIN_EXE_mdbook-mathscribe"))
+        .parent()
+        .unwrap();
+    let path = std::env::join_paths(
+        std::iter::once(bin.to_owned())
+            .chain(std::env::split_paths(&std::env::var_os("PATH").unwrap())),
+    )
+    .unwrap();
+    let build = || {
+        let out = Command::new(&host)
+            .arg("build")
+            .arg(&book)
+            .arg("--dest-dir")
+            .arg(t.0.join("html"))
+            .env("PATH", &path)
+            .output()
+            .unwrap();
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+    };
+    let explain = |reference: &str| {
+        let out = Command::new(env!("CARGO_BIN_EXE_mdbook-mathscribe"))
+            .current_dir(&book)
+            .args(["explain", reference, "--from", "src/part1/second.md"])
+            .output()
+            .unwrap();
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        String::from_utf8(out.stdout).unwrap()
+    };
+    let read = |file: &str| fs::read_to_string(t.0.join("html/part1").join(file)).unwrap();
+    let data_path = book.join("src/part1/data/c2.json");
+    let original = fs::read_to_string(&data_path).unwrap();
+    let data: serde_json::Value = serde_json::from_str(&original).unwrap();
+    let old = data["series"][17]["frequency_hz"].as_f64().unwrap();
+    let replacement = (old * 1.01).to_string();
+    let edited = original.replacen("1177.3150438526939", &replacement, 1);
+    assert_ne!(original, edited);
+    let mut states = Vec::new();
+    let mut raw_tables = Vec::new();
+    for (bytes, selected) in [(&original, 17), (&edited, 18), (&original, 17)] {
+        fs::write(&data_path, bytes).unwrap();
+        build();
+        let html = read("second.html");
+        let beyond = read("beyond.html");
+        let tables: Vec<_> = beyond
+            .match_indices("<table>")
+            .map(|(i, _)| table_rows(&beyond[i..]))
+            .collect();
+        assert_eq!(
+            tables.iter().map(Vec::len).collect::<Vec<_>>(),
+            [1, 2, 1, 33, 32, 128]
+        );
+        raw_tables.push(tables[3].clone());
+        let population = read("population.html");
+        let pop_rows = table_rows(&population);
+        assert_eq!(
+            pop_rows[0].1,
+            [
+                "1",
+                "0",
+                "10",
+                "1.000000",
+                "1.000000 days",
+                "1.000000 log units per day"
+            ]
+        );
+        assert_eq!(
+            pop_rows[1].1,
+            [
+                "2",
+                "1",
+                "20",
+                "2.000000",
+                "3.000000 days",
+                "0.666667 log units per day"
+            ]
+        );
+        assert_eq!(population.matches("no match in D").count(), 2);
+        let irregular = read("irregular.html");
+        assert!(irregular.contains(">succ</mi>") && irregular.contains("<mn>20</mn>"));
+        assert_eq!(
+            table_rows(&irregular)
+                .iter()
+                .map(|r| r.0)
+                .collect::<Vec<_>>(),
+            [2, 5]
+        );
+        let rows = table_rows(&html);
+        assert_eq!(
+            rows.iter().map(|r| r.0).collect::<Vec<_>>(),
+            [16, 17, 18, 19]
+        );
+        let parsed: serde_json::Value = serde_json::from_str(bytes).unwrap();
+        let f = |n: usize| parsed["series"][n - 1]["frequency_hz"].as_f64().unwrap();
+        let oracle = |n: usize| 1200. * (f(n + 1) / f(n)).ln() / 2.0_f64.ln();
+        for (n, cells) in rows {
+            let n = n as usize;
+            assert_eq!(cells[1], format!("{:.2}", f(n)));
+            assert_eq!(cells[2], format!("{:.2} cents", oracle(n)));
+        }
+        let trace = explain("harmonics::first-below result:interval");
+        assert!(trace.contains(&format!("first coordinate: {selected}")));
+        assert!(
+            trace.contains(&format!("Raw: {}", oracle(selected)))
+                || trace.lines().any(|l| l
+                    .strip_prefix("Raw: ")
+                    .and_then(|v| v.parse::<f64>().ok())
+                    .is_some_and(|v| (v - oracle(selected)).abs() < 1e-9))
+        );
+        let narrow = explain("harmonics::first-below result:interval variant=narrow");
+        let expected_narrow = if selected == 18 { 18 } else { 19 };
+        assert!(narrow.contains(&format!("first coordinate: {expected_narrow}")));
+        let fixed = explain("harmonics::17 result:interval");
+        let maths: Vec<_> = html
+            .match_indices("<math ")
+            .map(|(i, _)| xml_block(&html[i..], "<math ", "</math>"))
+            .collect();
+        // The fixed worked example includes actual substituted frequency values.
+        assert!(maths.last().unwrap().contains("1111.908652527544"));
+        let expected_frequency = if selected == 18 {
+            &replacement[..]
+        } else {
+            "1177.3150438526939"
+        };
+        assert!(maths.last().unwrap().contains(expected_frequency));
+        assert!(
+            maths
+                .last()
+                .unwrap()
+                .contains(&format!("{:.6}", oracle(17)))
+        );
+        let provenance = definition_fields(&html);
+        assert!(trace.contains(&provenance["Input SHA-256"]));
+        assert!(trace.contains(&provenance["Source SHA-256"]));
+        states.push((
+            provenance["Input SHA-256"].clone(),
+            provenance["Source SHA-256"].clone(),
+            fixed,
+        ));
+    }
+    assert_eq!(raw_tables[0], raw_tables[2]);
+    let changed_raw: Vec<_> = raw_tables[0]
+        .iter()
+        .zip(&raw_tables[1])
+        .filter_map(|(a, b)| (a != b).then_some(a.0))
+        .collect();
+    assert_eq!(changed_raw, [18]);
+    assert_eq!(states[0], states[2]);
+    assert_ne!(states[0].0, states[1].0);
+    assert_eq!(states[0].1, states[1].1);
+    assert_ne!(states[0].2, states[1].2);
 }
