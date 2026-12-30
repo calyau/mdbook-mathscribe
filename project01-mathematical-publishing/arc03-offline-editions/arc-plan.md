@@ -1,8 +1,8 @@
 # Arc 03 · Offline editions and distribution
 
-**v1.4 · Awaiting fresh composition · 30 December 2026**
+**v1.5 · Closed locally · 30 December 2026**
 
-Deliver the complete third roadmap outcome: offline HTML and EPUB with usable mathematics, reproducible packaged installation, complete author route and actual sibling composition. Project execution authorization and unchanged original design/ledger govern. Source46a5f80 on feature/offline-editions; canonical orphan planning is separate. CDC and CC ownership/settings follow the project authorization. No remote/integration/project-close action.
+Deliver the complete third roadmap outcome: offline HTML and EPUB with usable mathematics, reproducible packaged installation, complete author route and actual sibling composition. Project execution authorization and unchanged original design/ledger govern. Source starts at46a5f80 and closes at b443cc188ba3570aa04c103b6d450a85abbbb2d1 on feature/offline-editions; canonical orphan planning is separate. CDC and CC ownership/settings follow the project authorization. No remote/integration/project-close action.
 
 | Slice | Useful outcome | Inputs |
 |---|---|---|
@@ -26,7 +26,7 @@ All child rows independently closed, then fresh no-history CDC composition at fr
 
 - v1.0 · 2026-12-30 · Opened original Arc03 scope, three usable increments, documented native-plus-text EPUB and explicit archive finishing route for known renderer gaps.
 
-## Current execution
+## Earlier execution through Slice02
 
 Slice01 originally closed at5536654; its E4 print670 portion is now reopened and owned by Slice03, with other5 rows accepted. Slice02 independently closed at d9cd0b81, all6 rows, with a fresh identical archive/registry install and real single/both-order consumer/edit/neighbor proof. Source baseline for final Slice03 is d9cd0b81. Slice03 now owns final guides/skill/help plus bounded print repair; original3-slice scope unchanged.
 
@@ -40,8 +40,16 @@ The850px print-media check did not expose a real670px population-table overflow.
 
 - v1.3 · 2026-12-30 · Closed packaged/paired Slice02 at d9cd0b81 and opened final guide/skill/print increment with actual source-grounded tutorial and print countercase oracles.
 
-## Frozen candidate
+## Frozen candidate before the fresh gate
 
 All3 slices/18 rows are independently accepted at final source b443cc188ba3570aa04c103b6d450a85abbbb2d1. S01 E4 is independently reclosed through S03's exact print countercase repair. Actual final51-member package, all130 registry origins, guide21-block/non-shell copy tasks, base/90 EPUBCheck/reader/layout and real sibling both orders/edits support composition readiness. Source/index clean and mutation held. A4–A7 remain open for the fresh no-history gate and final governance reconciliation; no project acceptance or external action.
 
 - v1.4 · 2026-12-30 · Closed final Slice03/print follow-through at b443cc1 and froze complete assembled candidate for mandatory fresh independent composition.
+
+## Final local outcome
+
+Fresh independent no-history composition CDC `/root/cdc03/composition_arc03`, approved OpenAI gpt-6.1-sol high, passed the exact frozen b443cc1 source. Its [verification](cdc-verification.md) independently reproduces archive-only installation, all21 shipped guide shell bodies/four copied Markdown examples, actual dual editions, source/input/restoration and full-domain oracles, both real sibling orders, safety/typed targets, EPUBCheck and genuine point-of-use checks. Retained reader/neighbor/replay evidence is explicitly attributed and applicable to unchanged contracts.
+
+All18 child and7 arc rows are done. The final [closing report](closing-report.md) and [retrospective](cdc-retrospective.md) incorporate the fresh judgment and complete A7 governance; the reviewer did not claim to accept those later unwritten acts. All15 project rows were walked without changing criteria: P3/P4/P11/P15 now done, prior10 done rows preserved, P5 open for separate whole-project independent acceptance and Duncan's decision. The original three-slice and three-arc roadmap is exhausted without adding scope. No source mutation after the freeze, main integration, remote/release action or project acceptance follows.
+
+- v1.5 · 2026-12-30 · Closed all7 arc rows at b443cc1 after fresh independent composition and final retrospective/complete project bubble-up; P5 remains open.

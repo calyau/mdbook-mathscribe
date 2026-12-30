@@ -1,27 +1,70 @@
 # Arc03 · Offline editions and distribution
 
-**Assembly ready at b443cc188ba3570aa04c103b6d450a85abbbb2d1 · fresh independent composition pending**
+**Closed locally at source `b443cc188ba3570aa04c103b6d450a85abbbb2d1` · 30 December2026**
 
-The complete authorized outcome is implemented and independently accepted at child scale: offline HTML and EPUB with faithful native/readable mathematics, safe explicit archive finishing, reproducible registry-only package installation, actual sibling both orders and complete author routes. This report assembles readiness; it does not sign off its own higher-scale composition or close the project.
+CDC assembler `/root/cdc03`, approved OpenAI gpt-6.1-sol high. Source is `feature/offline-editions` in `.worktrees/arc03`, descended from accepted Arc02/main46a5f80. Canonical records remain the separate orphan planning worktree. The [fresh no-history composition verification](cdc-verification.md), approved gpt-6.1-sol high, passed this exact clean frozen source with no material unresolved product defect. This report incorporates that judgment and completes subsequent parent-owned A7 governance; it does not claim the reviewer accepted later unwritten acts or the whole project.
 
-| Slice | Outcome and source | Independent record |
+## Delivered outcome and child closure
+
+An author can install the clean registry-only archive and build the same mathematical book offline in HTML and EPUB using actual0.5.4 prerequisites, then explicitly finish a new EPUB without altering its input. Native MathML, visible structural reading, optional copyable LaTeX, semantic tables and prose retain the same core evaluations. Local styles, nested links and companion teaching content work in the named reader/layout matrix. Complete guides and a short skill lead through a meaningful source edit, fresh input change, diagnostics/repairs, private inputs and real paired HTML composition.
+
+| Slice | Accepted source and useful outcome | Independent record |
 |---|---|---|
-|01 offline publication | Native EPUB/text/finisher/styles delivered5536654; later print670 countercase explicitly reopened and repaired/reverified by S03 at b443cc1 | [S01 verification](slice01-offline-publication/cdc-verification.md),6/6 rows |
-|02 packaged composition | Complete clean archive/registry install, safe staged helper and actual sibling single/both-order/edit/neighbor consumers d9cd0b81 | [S02 verification](slice02-packaged-composition/cdc-verification.md),6/6 rows |
-|03 author routes | Five guides/skill/README/help and exact print repair;21 shell blocks plus actual copied Markdown and genuine base/90 edition checks b443cc1 | [S03 verification](slice03-author-routes/cdc-verification.md),6/6 rows |
+|01 offline publication |5536654 native EPUB/readable projection/finisher/styles; E4 print670 was later explicitly reopened and repaired through S03 at b443cc1 | [Verification](slice01-offline-publication/cdc-verification.md), [ledger](slice01-offline-publication/ledger.md), [return](slice01-offline-publication/closing-report.md), [retrospective](slice01-offline-publication/cdc-retrospective.md) |
+|02 packaged composition |d9cd0b81 clean archive/registry install, safe staged helper and actual sibling single/both-order/edit consumers | [Verification](slice02-packaged-composition/cdc-verification.md), [ledger](slice02-packaged-composition/ledger.md), [return](slice02-packaged-composition/closing-report.md), [retrospective](slice02-packaged-composition/cdc-retrospective.md) |
+|03 author routes |b443cc1 five guides/skill/README/help, exact print repair and complete installed author routes | [Verification](slice03-author-routes/cdc-verification.md), [ledger](slice03-author-routes/ledger.md), [return](slice03-author-routes/closing-report.md), [retrospective](slice03-author-routes/cdc-retrospective.md) |
 
-All3 planned slices/18 rows remain present and accepted. Original failed metadata/semantic-package, print, packaging-policy and tutorial specimens are preserved with repairs. There are no deferred/no-op rows or unassigned promised capabilities. Each child has a CDC retrospective. The [arc plan](arc-plan.md) versions preserve the native-plus-text/explicit-finish decision, exact source/roles, bounded print reassignment and final freeze; the three-slice roadmap was retained.
+The full18-row child walk is:
 
-## Composition readiness walk
+| Row | Accepted result |
+|---|---|
+| E1 | Strict html/epub support and genuine version-before-Book diagnostics preserve the protocol. |
+| E2 | Native notation and same-object structural alternative preserve operands/grouping/units/domains and meaningful absence without duplicate accessible readings. |
+| E3 | Explicit bounded archive finishing preserves input, validates typed/local targets, repairs known metadata/mathml omissions and produces EPUBCheck-clean output. |
+| E4 | Actual offline nested book, local styles, narrow/wide/themes/focus/scroll/reader and corrected670/850 print layout are usable. |
+| E5 | Current Rust/companion/protocol/literal/CLI/data safety and source/input edits preserve previous contracts. |
+| E6 | Copyable edition route, tested matrix and honest independent return remain complete. |
+| D1 | Clean complete source/example/docs/skill/CSS/helper archive has registry origins and excludes generated/private/build content. |
+| D2 | Independent extracted-archive installation builds/finishes both actual editions and reconciles threshold/input changes. |
+| D3 | Actual pinned sibling alone and both legal orders consume the same external source in disposable stages. |
+| D4 | All33 MIDI/32 interval values, global selections, hidden successor25 and real source/input edits reconcile in both orders. |
+| D5 | Real neighbor outcomes and source-context limits are explicit; no fake plugin or music rendering substitutes for integration. |
+| D6 | Safe new-output/space/symlink/descendant staging, registry package and current gates preserve repository boundaries. |
+| G1 | The inherited real print670 population826-inside640 countercase is repaired without hiding data; screen/EPUB remain correct. |
+| G2 | All four existing author guides execute installed first-build/edit/scope/private/CLI/repair workflows. |
+| G3 | Fifth publication/package/paired guide executes real tools and states the tested compatibility matrix. |
+| G4 | README, short skill, all23 local links and HELP route to actual tasks and distinguish book commands from path-based finishing. |
+| G5 | Installed source/input edits, restoration and expected failures/repairs establish fresh consumers rather than expanded Markdown. |
+| G6 | Current full Rust/package/EPUBCheck and genuine base/edited point-of-use checks compose. |
 
-A1/A2/A3 close through independently verified child ledgers. A4/A5 have current source/consumer readiness witnesses in those records: actual0.5.4 dual output, final51-member .crate SHA256 f8dabc8dd3b82d55c213a95b2389ae83c9fa2cd5e885b712c52742b803cee49b,130 registry dependency origins, archive-only offline installation, EPUBCheck0errors,10-chapter genuine base/90 reading and all-page print670 fitting, real shared-file Plotters alone and both orders plus numerical/data-edit oracles and all author tasks. A6 requires the fresh no-history approved reviewer to reproduce assembled behavior at this exact pin. A7 still needs the review result, final retrospective follow-through and complete project-row bubble-up. These composition rows stay open until those acts occur.
+All3 planned slices and18 rows are done; no row or promised capability was dropped, deferred or converted to a no-op. Original failed metadata/typed-target, package-policy, print and tutorial specimens, prompts and corrections remain preserved. Each child has its required retrospective.
 
-## Boundaries and current limits
+## Fresh composition and seven arc rows
 
-Source remains feature/offline-editions, planning on separate orphan planning. Main was previously merged/pushed through Arc02 by root under Duncan's separate request; no later main/sibling/OTH mutation, push, merge, PR, tag, registry publication, global install or personal-library action follows from this arc. Two-Contributor Autonomous/Expedited settings stayed approved OpenAI gpt-6.1-sol high CDC/independent composition and gpt-6-luna high CC, with fresh implementer contexts for headroom and sole source/index ownership.
+The [independent gate](cdc-verification.md) owns exact commands, actual source extents, own archive identities, numerical oracles, safety witnesses, harness corrections, retained evidence and limits. It independently produced the **51-member** .crate SHA256 `f8dabc8dd3b82d55c213a95b2389ae83c9fa2cd5e885b712c52742b803cee49b`, verified the exact VCS pin and **130 non-root registry origins**, installed extracted files only and ran all **63 current tests**, fmt, strict Clippy, docs and the executable companion.
 
-HTML uses native MathML; EPUB uses tested mdbook-epub0.5.4 plus explicit bounded finishing and a visible structural alternative from the same evaluation. Conformance evidence is independent EPUBCheck, not a claim that finishing validates every schema. Actual reader evidence is EPUB.js0.3.93/JSZip3.10.2/WKWebView and CSS print-media checks, not universal AT/reader/physical-pagination certification. Paired Plotters is HTML-only. Earlier external preprocessors remain unsupported by author CLI. Actual Admonish1.20 fails; the legacy OTH helper is inert on0.5 items while the tested nested PNG works in the current native renderer. These limits are documented and no fake compatibility was substituted.
+All **21 shipped shell bodies** and all **four copied guide02 Markdown examples** were freshly consumed, including the fixed outer teaching fence. Actual standalone base/90/frequency/restored consumers reconcile full33/32/128 domains, native operands, structural alternatives, materialized LaTeX, prose/tables/CLI and digests. Fresh base,90 and frequency EPUBs each pass EPUBCheck5.4.0 with zero findings. Ten spine chapters,20 native expressions/20 alternatives/10 tables,55 EPUB references and361 HTML references resolve. Genuine EPUB.js0.3.93/JSZip3.10.2/WKWebView base390 and edited850, nested click, representative navy/light screens and the exact print670 countercase were personally checked by the fresh reviewer; broader unchanged-byte root checks are explicitly retained.
 
-## Bubble-up to project · pending fresh gate
+Actual sibling86db201 is independently archived/installed, tested alone and in both orders with base/90/frequency/permutation/whitespace/restore, active JSON and full-domain oracles; real SVG and viewport/successor behavior agree. New/space/symlink/descendant/atomic failures preserve source. No upstream, core or sibling adaptation was used.
 
-The final roadmap outcome is ready for its mandatory independent arc gate. Once accepted, P3/P4/P11/P15 can reconcile the complete edition/package/paired/point-of-use/author obligations against current evidence. All previously done project rows keep their original criteria and current preservation witnesses. P5 and Duncan's whole-project decision remain open; neither local arc closure nor this readiness report is project acceptance or publication authority. The fresh gate must judge this silent-drop/bubble-up accounting before final closure.
+| Arc row | Final disposition |
+|---|---|
+| A1 | Done: E1–E6 independently closed, including exact later E4 print reclosure. |
+| A2 | Done: D1–D6 independently closed and fresh archive/sibling composition reproduced. |
+| A3 | Done: G1–G6 independently closed and complete actual author routes freshly reproduced. |
+| A4 | Done: fresh valid/usable package, typed declarations, references, actual reader/edit/screens and repaired print evidence. |
+| A5 | Done: fresh archive-only dual editions, full-domain/input/source consumers and actual sibling both orders. |
+| A6 | Done: approved fresh no-history independent judgment preserves the original whole arc scope and earlier contracts. |
+| A7 | Done after that source verdict: parent read the complete report, finalized this assembly and retrospective, walked all7/18 arc/child and15 project rows and retained the remaining project gate. This later governance is inspected parent follow-through, not a fabricated fresh-review act. |
+
+## Corrections, retrospective and project bubble-up
+
+Original dense alternatives/long domains became readable; real semantic identifier/nav targets replaced existence-only acceptance. Explicit authored package inclusion replaced broad rules that could ship generated/private sentinels. Real print670 overturned the earlier850-only result and reopened E4 honestly. Copied Markdown revealed a live equation escaping its teaching fence despite shell execution succeeding; it is repaired and independently retested. Tool/cwd, representation/count and reviewer-cache mistakes remain attributed as harness/setup effects. The [final retrospective](cdc-retrospective.md) analyzes these mechanisms and final independent follow-through separately from the product verdict.
+
+Every original [project ledger](../ledger.md) row was walked with its criterion intact. P3/P4/P11/P15 now close on actual full edition/package/real-sibling/reader/author evidence. Previously done P1/P2/P6/P7/P8/P9/P10/P12/P13/P14 retain independent earlier evidence plus current preservation. **P5 stays open** for separate whole-project independent acceptance and Duncan's decision. Fourteen project rows are done; this is local Arc03 closure, not project-final acceptance. The original three-arc roadmap needs no extra capability arc.
+
+## Final local disposition and limits
+
+The complete authorized local Arc03 endpoint is fulfilled at clean b443cc1, source/index unchanged since freeze. Main remains46a5f80, previously integrated/pushed through Arc02 by root; no later main/other-repository mutation, remote update, merge, PR, tag, publication, global install or personal-library action occurred. Source and planning commits remain local pending a later authorized integration decision.
+
+Support is tested mdBook/mdbook-epub0.5.4 with explicit finishing; finishing is not a universal conformance validator. Paired Plotters is HTML-only. Earlier external processors remain unsupported by the author CLI. Actual Mermaid succeeds with a known version warning; Admonish1.20 fails. The legacy OTH helper is inert on0.5 items while the tested current renderer handles the nested PNG natively. Native reader and programmatic focus/scroll/CSS print observations do not establish universal AT/reader compatibility, physical Tab-key operation or printer pagination. Source/tests/guides and canonical records preserve reproducible evidence; temporary consumers remain disposable.

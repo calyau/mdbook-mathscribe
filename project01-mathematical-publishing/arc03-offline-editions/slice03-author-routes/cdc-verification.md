@@ -26,7 +26,9 @@ I compared final3 base/90 ZIP member sets and bytes to the root-reviewed CC9b ar
 | G2 | done | Full current guides read, all21 shell bodies executed, all4 copyable Markdown bodies and repaired literal recipe actually consumed; actual expected failures/repairs. |
 | G3 | done | Own archive installation/editions, actual pinned sibling source install and both orders/edits in guide replay; supported matrix agrees with independently observed S02 tool evidence. |
 | G4 | done |23 relative author links, short complete skill router, README/HELP and full task-route replay. |
-| G5 | done | Actual source/input/replay/private/scope/CLI/literal edits and restore through installed current consumers; no expanded-source substitute. |
+| G5 | done | Actual installed source/input/private/scope/CLI/literal edits and restore; immutable replay/counters preserved by current regressions and separately retained earlier installed checks. No expanded-source substitute. |
 | G6 | done | Current63/strict Rust/companion/package gates,51-member registry-only archive, fresh EPUBCheck and independently attributed real reader/print/content checks. |
 
 All6 rows, plus the explicitly reopened S01 E4, are accounted for; no deferred/no-op/silent drop. CC bubble-up honestly distinguishes local source acceptance from remaining fresh arc composition and project/Operator/release gates. Supporting tracked artifacts: none; first-class evidence and reproducible source remain canonical. [CDC retrospective](cdc-retrospective.md) completes closing follow-through.
+
+Final attribution clarification after the fresh arc gate: the21 guide bodies and fresh installed consumers establish fresh source/input reads; they do not expose a new installed replay command. Current regression execution and explicitly retained Arc02 installed evidence support immutable replay, as the fresh arc record distinguishes. No product, criterion or accepted result changed.
