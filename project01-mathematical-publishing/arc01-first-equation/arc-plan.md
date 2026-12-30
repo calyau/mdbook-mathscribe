@@ -1,6 +1,6 @@
 # Arc 01 · One equation in a real book
 
-**v1.4 · Corrected composition recheck pending · 30 December 2026**
+**v1.5 · Closed locally · 30 December 2026**
 
 Deliver the project roadmap’s Rust preprocessor, a documented `book.toml` entry and nested HTML specimen, first for generated data and then for embedded/file-backed C2. Equations use Mathscribe’s native MathML. Definitions disappear while unrelated bytes and chapter metadata remain intact. Physical directories govern visibility independently of narrative order.
 
@@ -14,6 +14,7 @@ See the project’s Arc 01 execution authorization for roles/settings, branches 
 |---|---|---|
 | 01 · `slice01-generated-equation` | Registry-backed Rust binary, actual mdBook JSON protocol, scoped external generated calculation, nested README HTML equation, literal controls, first guide and skill | clean main and cached pinned dependencies |
 | 02 · `slice02-scoped-definitions` | Unified embedded/external two-pass definitions, forward references, disjoint IDs and rejected collisions, bounded contained C2 resolver, extraction guide | independently accepted Slice 01 |
+| 03 · `slice03-host-version-diagnostic` · added remediation | Clear actual unsupported-host rejection before version-specific Book decoding | initial fresh A5 finding at fcf5fa4; Operator-relay approval |
 
 The original two delivery slices retain implementation/review headroom; the fresh composition finding adds one narrowly scoped remediation slice below. Each has a separate local source commit on the dedicated branch; no integration or release claim follows.
 
@@ -34,7 +35,7 @@ The original two-slice delivery is preserved above. **Added Slice 03 · `slice03
 
 ## Current execution
 
-Slice 01 is independently closed at source `f70d3c4`; its retrospective preserves an intake-order lapse and a targeted pre-edit follow-through for Slice 02. No decomposition or scope change. Slice 02 is independently closed at `fcf5fa4`. Source mutation ownership has returned to CDC; source is frozen for fresh composition review. All child retrospectives are complete. No next arc is authorized.
+All three slices are independently closed: original delivery commits f70d3c4 and fcf5fa4, followed by focused remediation a8ba138. The original fresh gate remained open for the actual 0.4 host diagnostic; that evidence is preserved. The same fresh independent context accepted the corrected composition at `a8ba1382c10ef15a3e21494a81eea3324388e67e`. All 15 child rows and all seven amended arc rows are done, with all three slice retrospectives and the arc retrospective complete. Source is clean on the dedicated local branch; planning and source changes are committed locally. Main integration, further remote actions and release remain Duncan's decisions. Arc 02 is not opened or authorized.
 
 ## Composition and exit
 
@@ -72,3 +73,8 @@ Same fresh approved reviewer `/root/cdc/composition`, OpenAI gpt-6.1-sol high. C
 Read the complete two-file delta from fcf5fa4 (src/main.rs and tests/protocol.rs), all Slice 03 open/close/verification/retrospective records, amended arc plan/ledger and current closing report/arc retrospective. Keep previously loaded scope/skills in force. Judge retained unaffected scanner/index/resolver/guide/XML evidence with explicit applicability reasons; input selection changed, so rerun full tests and actual supported-host composition. Rebuild/reinstall the current plugin into your owned scratch roots, test genuine actual 0.4.52 plus a true sections payload for the required/received message with nonzero/empty stdout, malformed supported payloads, and actual 0.5.4 generated+C2 HTML with relevant XML operands/literal/reader prose. Unchanged host tools need no reinstall. Required Rust fmt/check/test/strict Clippy remains. Inspect both actual source and effects; no repair or scope change.
 
 Write only arc cdc-verification.md, identifying new source/planning state, actual author and current A1–A7 dispositions including the added remediation child. Confirm F1 resolved or keep it open with evidence. Child closures/retrospectives and final bubble-up must reconcile all three slices. Retain the original reviews' source/time and distinguish fresh checks from applicable retained evidence. All prior authority and no remote/main/Arc 02 boundaries remain; CDC owns index/ledgers/source mutation and will commit your released report. Return concise verdict and report path, then release report ownership.
+
+
+## Closure follow-through
+
+- v1.5 · 2026-12-30 · Fresh correction review accepted a8ba138 and resolved F1. Reconciled all three slices, 15 child rows and A1–A7; completed project bubble-up without opening Arc 02. Initial failed and successful independent evidence remains preserved.

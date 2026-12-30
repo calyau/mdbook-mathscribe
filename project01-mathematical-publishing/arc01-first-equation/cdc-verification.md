@@ -1,5 +1,11 @@
 # Arc 01 · Independent composition CDC verification
 
+**Current verdict: accepted locally at a8ba138 · F1 resolved · A1–A7 satisfied · 30 December 2026.**
+
+The appended correction review governs the current candidate. The complete initial failed review below is preserved as historical evidence.
+
+## Initial review · fcf5fa4 · historical open gate
+
 **Gate open · one blocking compatibility diagnostic finding · 30 December 2026**
 
 Reviewer: `/root/cdc/composition`, the fresh independent composition context assigned in the preserved **Independent composition assignment · issued 30 December 2026** in [arc-plan.md](arc-plan.md). Operator-approved provider/model/setting: OpenAI `gpt-6.1-sol`, high, as recorded in the project authorization and dispatch. This runtime does not supply an independent backend identity attestation. The reviewer authored no source and did not assemble the closing packet. CC was `/root/cdc/cc`; CDC assembler/planning owner is `/root/cdc`. This is the authorized Two-Contributor/Autonomous workflow's independent arc gate, not a manufactured CRC role.
@@ -122,3 +128,87 @@ No promised generated/C2, physical scope, forward-reference or author-route capa
 P1 is supported by the current nested equation evidence but final Arc 01 closure waits for F1. P6/P7/P12/P15 have reproduced Arc 01 portions, with F1 explicitly attached to P6's host boundary; their later-arc coverage remains open. No P2–P5, P8–P11, P13 or P14 closure follows. In particular actual sibling integration, full many-reading syntax/CLI/cache behavior, packaged distribution, EPUB and reader acceptance, release/publication and Duncan's project acceptance stay open. Live list/quote fences and definition-file/directory symlink aliases are documented limitations. Safe chapter aliases are covered by the existing physical-identity test. No visual-reader, narrow-screen or assistive-technology claim is made from static HTML/XML inspection.
 
 At final verification before writing, source was still clean at fcf5fa4 and planning still clean at af26f63. Only this report is authored by this reviewer; no index or ledger mutation, source repair, remote action or next-arc work was performed.
+
+## Correction review · a8ba138 · 30 December 2026
+
+**Accepted locally. F1 resolved; A1–A7 satisfied for the current Arc 01 candidate.** The initial fcf5fa4 gate failure and all its evidence above remain historical findings, not relabelled successful runs.
+
+Same actual reviewer `/root/cdc/composition`, approved OpenAI `gpt-6.1-sol` high setting and independent nonauthor role; no backend-attestation claim is added. Executed the preserved **Independent composition correction assignment · issued 30 December 2026**. Current source is clean **`a8ba1382c10ef15a3e21494a81eea3324388e67e`** on `feature/first-equation` in the same source worktree. Planning was clean **`b77a6679e6e83e6960ec69853d576ff93b13d950`** before this report update. Source and planning identities were checked again immediately before writing.
+
+Read the complete two-file delta from fcf5fa4 (`src/main.rs`, `tests/protocol.rs`) with surrounding input-boundary code, the complete Slice 03 prompt/plan/ledger/CC closing report/CDC verification/retrospective, amended whole arc plan and A1–A7 ledger, current closing report and extended arc retrospective. Previously loaded project/design contracts and skills remain in force. Slice 03 has two accepted rows K1/K2 and is an expressly approved remediation of the original contract, not old-host support or new arc scope. The current close packet accounts for all three slices and preserves the initial gate failure.
+
+### Source judgment and fresh reproduction
+
+The input boundary now deserializes upstream `PreprocessorContext` together with a raw `serde_json::Value`, checks exact version and renderer, and only then deserializes upstream 0.5.4 `Book`. No alternate 0.4 Book schema or compatibility alias is introduced. Context validation remains typed, and supported Book/Chapter metadata still uses upstream types. Definition collection, processing, rendering and final buffered output remain unchanged. The changed test uses true `sections` input, checks both version numbers and absence of missing-items error, rejects malformed supported `sections` and string-items payloads, and retains a nearby valid supported Book.
+
+Independently ran the same Rust gates with a **new** owned build root `/tmp/mathscribe-composition-vfDcSs/correction-target`:
+
+```sh
+CARGO_TARGET_DIR=/tmp/mathscribe-composition-vfDcSs/correction-target cargo +1.95.0 fmt --check
+CARGO_TARGET_DIR=/tmp/mathscribe-composition-vfDcSs/correction-target cargo +1.95.0 check --offline --locked
+CARGO_TARGET_DIR=/tmp/mathscribe-composition-vfDcSs/correction-target \
+  MDBOOK_054=/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook \
+  cargo +1.95.0 test --offline --locked
+CARGO_TARGET_DIR=/tmp/mathscribe-composition-vfDcSs/correction-target \
+  cargo +1.95.0 clippy --offline --locked --all-targets -- -D warnings
+```
+
+**All pass: 18 tests, zero failures or ignored tests**, including both real supported-host integration tests, source-path/metadata/literal tests and private-input build. Formatting, check and strict Clippy each exit zero. Rebuilt and installed the actual current source into a separate root, leaving the initial reviewed binary intact:
+
+```sh
+cargo +1.95.0 install --path . --offline --locked \
+  --root /tmp/mathscribe-composition-vfDcSs/correction-install \
+  --target-dir /tmp/mathscribe-composition-vfDcSs/correction-release
+```
+
+Installation succeeds. Reused the independently installed unchanged mdBook 0.5.4 host; no reinstall of the host or dependency change was needed. Copied the current source example into a **new external consumer** `/tmp/mathscribe-composition-vfDcSs/correction-book` and put `correction-install/bin` first on PATH:
+
+```sh
+PATH=/tmp/mathscribe-composition-vfDcSs/correction-install/bin:$PATH \
+  /Users/oubiwann/.cargo/bin/mdbook build \
+  /tmp/mathscribe-composition-vfDcSs/correction-book \
+  --dest-dir /tmp/mathscribe-composition-vfDcSs/correction-book/correction-old-output
+PATH=/tmp/mathscribe-composition-vfDcSs/correction-install/bin:$PATH \
+  /tmp/mathscribe-composition-vfDcSs/install/bin/mdbook build \
+  /tmp/mathscribe-composition-vfDcSs/correction-book \
+  --dest-dir /tmp/mathscribe-composition-vfDcSs/correction-book/book
+```
+
+Both actual host versions were checked immediately before their builds. Real **0.4.52** exits **101**, stdout **0 bytes**, plugin stderr exactly:
+
+```text
+mdbook-mathscribe: requires mdBook 0.5.4, received 0.4.52
+```
+
+The host then reports preprocessor failure; missing-items internals are absent. Real **0.5.4** exits **0** and creates the fresh HTML book. This demonstrates the desired correction without accepting the old host.
+
+Separate direct production-binary checks confirm:
+
+- True old `sections` payload and an old-context/null payload both exit 1 with empty stdout and the required/received version message before supported Book decoding.
+- Supported-version `sections`, string `items`, and a Chapter with numeric rather than string content each exit 1 with empty stdout and `invalid mdBook 0.5.4 Book`.
+- Malformed JSON, missing context version and a short pair reject with empty stdout and `invalid preprocessor input`; unsupported renderer still rejects explicitly.
+- A valid supported generated-equation request succeeds with exactly one JSON Book and no stderr. Restoring only changed chapter content makes the returned Book equal to the original, including all source/output-path, numbering and parent metadata. The original literal listing remains.
+
+Read the complete current `index.html`, `second.html` and `definition.html` with the HTML parser and inspected their relevant XML nodes again. The generated equation has factor 1200, log subscript 2, grouped `(n+1)` numerator and `n` denominator; C2 has `f` with `n+1` subscript over `f` with `n` subscript. Each page has exactly one live MathML equation where requested and the same accessible bounded region. The complete original teaching listing survives. The definition page has its explanatory prose and no live definition/TOML listing. These are current-candidate observations, not inherited XML claims.
+
+### Explicit retention judgment
+
+The complete diff is only 17 additions and five deletions in the two input-boundary/test files. A separate `git diff --exit-code fcf5fa4 HEAD -- src/data.rs src/index.rs src/markdown.rs tests/scoped.rs Cargo.toml Cargo.lock README.md docs skills examples` returns zero. Thus scanner/index/resolver, fixture bytes, guides/skill, example sources, locked dependencies and their semantics are unchanged. The actual host versions are unchanged. The new input path still feeds the same upstream typed Book into the same processing pipeline, and current full tests plus the fresh installed 0.5.4 consumer directly confirm that path.
+
+Accordingly retain the **30 December fcf5fa4** independent guide-install/sharing replay, identical extraction/promotion/private MathML comparisons, unchanged references, private non-copying checks, complete collision/disjoint/forward/reversed direct matrix, immutable C2/dependency projection and hostile-path/literal controls recorded above. Their original date, source and reviewer identity stay attached; they are **not claimed as newly executed guide runs at a8ba138**. Current tests additionally rerun the scoped/resolver/private-root controls. The old genuine-0.4 failure is retained only as historical F1 evidence and is superseded for current acceptance by the fresh corrected-host checks. No unresolved finding undermines the retained successful methods or inputs.
+
+### Current A1–A7 dispositions and final bubble-up
+
+| Row | Current verdict and evidence |
+|---|---|
+| **A1** | **Accepted done.** Slice 01's original independent six-row closure retained; generated/protocol preservation is freshly rerun on the corrected candidate. |
+| **A2** | **Accepted done.** Slice 02's original independent seven-row closure retained; scoped/resolver/private-input suite freshly passes and unchanged guide evidence remains applicable. |
+| **A3** | **Accepted done, reproduced.** Fresh installed a8ba138 plugin and actual 0.5.4 external consumer render nested generated+C2 HTML with current XML operands, literal listing and reader prose. |
+| **A4** | **Accepted done.** Explicitly retained independent complete guide extraction/promotion and scope matrix, justified by unchanged index/scanner/resolver/fixtures and current full scoped tests through the new input boundary. |
+| **A5** | **Accepted done.** F1 is resolved by real old-host and true old-shape checks. Malformed supported data, renderer/metadata and atomic-output checks freshly pass; unaffected containment/literal/author-route evidence is retained with the reasons above. |
+| **A6** | **Accepted done.** Fresh independent gate now passes, all three child retrospectives are present, final arc retrospective acknowledges the original authoring/proof gap, and the close packet accurately includes the remediation and preserves broader project boundaries. |
+| **A7** | **Accepted done.** Slice 03's independent K1/K2 closure read; this reviewer separately reproduces both actual hosts, true old shape, malformed supported input and all current Rust/composition gates. |
+
+No further blocking finding remains in Arc 01's authorized scope. The original delivery promise composes after the explicitly approved remediation; neither acceptance nor host support was weakened. The three-slice close is honest about why the additional slice was necessary. P1 may now close through CDC's planning reconciliation. P6/P7/P12/P15 have their Arc 01 portions supported, with F1 resolved; their later-arc portions and every broader open obligation named in the initial report remain open. No EPUB/visual-reader/distribution/sibling or project-acceptance inference is added. Duncan's integration/release/project acceptance authority and the no-main/no-remote/no-Arc-02 boundary remain unchanged.
+
+Only this report is changed by this reviewer. Source remains clean at a8ba138; no index/ledger/source mutation or commit was performed. Report ownership is released to CDC for final ledger/close-packet reconciliation and the authorized planning commit.

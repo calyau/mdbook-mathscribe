@@ -1,11 +1,11 @@
 # Publishing mathematical explanations in mdBook
 
-**Project 01 · v1.3 · Arc 01 active · 30 December 2026**
+**Project 01 · v1.4 · Arc 01 closed locally · 30 December 2026**
 
 | Field | Value |
 |---|---|
 | project | `project01-mathematical-publishing` |
-| status | Active: Arc 01 in authorized Autonomous Mode. Arc 02 and Arc 03 remain unopened. |
+| status | Active project: Arc 01 independently closed locally at a8ba138. Arc 02 and Arc 03 remain unopened. |
 | depends-on | Mathscribe 0.1.0, an mdBook host and, for EPUB, a tested renderer and reader. See [compatibility](design.md#compatibility-and-distribution). |
 | blocks | The first documented, independently reproducible mathematical publishing workflow for OTH |
 | related | calyau/mathscribe Project 01, calyau/mdbook-plotters Project 01, music-comp/mdbook-fermata, cnbb/open-tone-harmony Chapter 65 |
@@ -119,11 +119,19 @@ Duncan requested: “let’s commit and push the planning branch, and then let�
 |---|---|---|
 | CDC | OpenAI gpt-6.1-sol, high | `/root/cdc`: planning/index owner and independent slice verifier |
 | CC | OpenAI gpt-6-luna, high | Fresh implementing context; sole source/index mutation owner during assignments |
-| Independent composition CDC | OpenAI gpt-6.1-sol, high | Fresh context at arc gate; records `cdc-verification.md` |
+| Independent composition CDC | OpenAI gpt-6.1-sol, high | `/root/cdc/composition`, completed fresh gate and correction recheck in `cdc-verification.md` |
 
 These are the explicit Mathscribe settings Duncan carried forward; their source is `../mathscribe/.worktrees/planning/project01-calculations/project-plan.md`, Arc 01 authorization. Two-Contributor Workflow, Autonomous/Expedited execution, local commits, preserved numbered prompts, independent slice checks, five-iteration limit and slice/arc retrospectives apply. Dedicated source worktree `.worktrees/arc01`, branch `feature/first-equation`, starts from clean main `5bacc9cbe7d8ae73c3539d99c91197bdf8100143`. Canonical planning remains `.worktrees/planning` on orphan `planning`. Local changes trigger no external CI. Further push, PR, merge, publication, default-branch edits and Arc 02 are outside authority.
 
 Preflight refreshed the stale dependency availability assumption: cached registry `mathscribe =0.1.0` is now published and its `.cargo_vcs_info.json` identifies `d11eb10090bcd088b8a8013c26255ede0318c147`. Use the registry dependency and offline Cargo directly; no sibling path patch is needed. Rust `+1.95.0`; host `/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook` is verified v0.5.4. Scope remains the v1.2 Arc 01 outcome; discovery details are selected at arc opening in the arc plan. Main and other repositories remain protected.
+
+## Arc 01 local outcome
+
+Arc 01 is independently closed at source `a8ba1382c10ef15a3e21494a81eea3324388e67e` on local branch `feature/first-equation`, source worktree `.worktrees/arc01`. The [closing report](arc01-first-equation/closing-report.md), [fresh independent gate](arc01-first-equation/cdc-verification.md), [arc ledger](arc01-first-equation/ledger.md) and [retrospective](arc01-first-equation/cdc-retrospective.md) reconcile all three slices, 15 child rows and seven amended arc rows. Original delivery commits f70d3c4/fcf5fa4 were followed by a focused a8ba138 remediation after actual 0.4 Book.sections bypassed the intended version diagnostic. The failed gate and its corrected evidence are preserved; the same fresh reviewer accepted the final candidate.
+
+A second author can install the local Rust preprocessor against published registry Mathscribe 0.1.0 and build generated/C2 equations in nested mdBook 0.5.4 HTML chapters. Native embedded and external TOML share physical directory visibility; extraction/promotion preserves references and results. Bounded source/private-input resolution, forward references, rejected collisions, literal/metadata preservation and actionable failure paths are independently reproduced. Both shipped guides and the wayfinding skill are in source. All 18 tests and Rust checks pass; the real unsupported 0.4.52 host now gives the required/received corrective version message.
+
+P1 is done. P6/P7/P12/P15 have their Arc 01 portions reproduced while later-arc obligations stay open. Remaining project rows retain their full original guarantees, including actual sibling composition, many readings/CLI/replay behavior, EPUB, independent packaged consumer and Duncan's final project decision. The roadmap needs no new capability arc. Local Arc 01 authority is complete: no Arc 02 open set or implementation, no main integration and no further remote/release action is implied.
 
 ## Version History
 
@@ -131,3 +139,5 @@ Preflight refreshed the stale dependency availability assumption: cached registr
 - v1.1 · 2026-12-30 · Reviewed the original vision against Mathscribe 0.1.0 and real mdBook builds. Replaced the assumed core reader and untyped shorthand in the proposal, specified the three arcs’ inputs and exits, retained the sibling requirement and added measurable coverage. No implementation or acceptance status changed.
 - v1.2 · 2026-12-30 · Recorded Duncan’s authoring decisions, the CLI proposals and the guide and skill deliverables. Added prospective checks P12–P15. No arc opened or acceptance granted.
 - v1.3 · 2026-12-30 · Arc 01 opening: recorded Duncan’s Autonomous Mode endpoint, carried-forward role settings, dedicated feature worktree and verified published dependency; no roadmap expansion.
+
+- v1.4 · 2026-12-30 · Arc 01 closed locally at a8ba138 after all three child closures, fresh independent correction acceptance, complete retrospectives and project bubble-up. The original host-version promise was repaired without changing the roadmap or authorizing Arc 02.
