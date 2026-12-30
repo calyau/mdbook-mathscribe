@@ -1,6 +1,6 @@
 # Arc 01 · One equation in a real book
 
-**v1.2 · Fresh composition gate pending · 30 December 2026**
+**v1.3 · Host-version remediation active · 30 December 2026**
 
 Deliver the project roadmap’s Rust preprocessor, a documented `book.toml` entry and nested HTML specimen, first for generated data and then for embedded/file-backed C2. Equations use Mathscribe’s native MathML. Definitions disappear while unrelated bytes and chapter metadata remain intact. Physical directories govern visibility independently of narrative order.
 
@@ -15,7 +15,11 @@ See the project’s Arc 01 execution authorization for roles/settings, branches 
 | 01 · `slice01-generated-equation` | Registry-backed Rust binary, actual mdBook JSON protocol, scoped external generated calculation, nested README HTML equation, literal controls, first guide and skill | clean main and cached pinned dependencies |
 | 02 · `slice02-scoped-definitions` | Unified embedded/external two-pass definitions, forward references, disjoint IDs and rejected collisions, bounded contained C2 resolver, extraction guide | independently accepted Slice 01 |
 
-Two cohesive slices retain implementation/review headroom. Each has a separate local source commit on the dedicated branch; no integration or release claim follows.
+The original two delivery slices retain implementation/review headroom; the fresh composition finding adds one narrowly scoped remediation slice below. Each has a separate local source commit on the dedicated branch; no integration or release claim follows.
+
+## Fresh-gate remediation
+
+The original two-slice delivery is preserved above. **Added Slice 03 · `slice03-host-version-diagnostic`:** reject a true unsupported host version before deserializing its version-specific Book shape, retaining all 0.5.4 behavior. Fresh review of fcf5fa4 confirmed A5 remains open: actual mdBook 0.4.52 fails with missing `items` before the explicit version check. Root/operator relay approved a corrective version-specific message and independent checks with both actual hosts and the true 0.4 shape. This fixes an original Arc 01 promise; it does not authorize 0.4 support or future-arc scope. Source remains frozen until the initial reviewer releases ownership, then CC owns this correction. The final slice count is now three, including remediation.
 
 ## Binding opening details
 
@@ -53,3 +57,5 @@ Load collaboration-framework, project-management and code-review entrypoints plu
 Independently run Rust fmt/check/test/strict Clippy with Rust +1.95.0 and offline locked registry dependencies. The real-host test accepts MDBOOK_054; known 0.5.4 executable is `/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook` (default PATH mdbook is 0.4.52). Use a fresh external consuming book with actual current plugin binary/installed source: generated and C2 MathML structure/operands, original listing, visible definition-page prose, extraction/promotion with unchanged references, forward/reversed order, collision and disjoint ID controls, containment/private input and atomic failure behavior. At least one fresh assembled real-host demonstration is mandatory; child records alone do not close A3–A5. Follow actual guide/skill paths rather than copied summaries. Inspect complete reader HTML/MathML at relevant nodes; no EPUB/visual-reader claim is needed now.
 
 Write arc `cdc-verification.md` identifying actual reviewer context/model setting, exact source/planning state, scope read, commands/results, A1–A6 row walk, direct versus retained evidence, findings, honest bubble-up verdict and remaining boundaries. Mark overall accepted only if the current Arc 01 capability composes. If material issues remain, keep gate open and return actionable source-grounded findings to CDC; no self-repair or scope reduction. No push, merge, publication, main edit or Arc 02. Repo/build writes require require_escalated; temporary scratch roots under /tmp are available. Independent tests may write only their owned disposable build/temp roots. Return a concise verdict and record path.
+
+- v1.3 · 2026-12-30 · Fresh composition A5 finding at fcf5fa4 added Slice 03 after root/operator relay approval. Real 0.4-shaped input had bypassed the intended version diagnostic; original two deliveries and all historical reviews are preserved.
