@@ -1,6 +1,6 @@
 # Arc 03 · Offline editions and distribution
 
-**v1.0 · Active · 30 December 2026**
+**v1.1 · Active · 30 December 2026**
 
 Deliver the complete third roadmap outcome: offline HTML and EPUB with usable mathematics, reproducible packaged installation, complete author route and actual sibling composition. Project execution authorization and unchanged original design/ledger govern. Source46a5f80 on feature/offline-editions; canonical orphan planning is separate. CDC and CC ownership/settings follow the project authorization. No remote/integration/project-close action.
 
@@ -25,3 +25,9 @@ All child rows independently closed, then fresh no-history CDC composition at fr
 ## Version History
 
 - v1.0 · 2026-12-30 · Opened original Arc03 scope, three usable increments, documented native-plus-text EPUB and explicit archive finishing route for known renderer gaps.
+
+## Current execution
+
+Slice01 independently closed at5536654, all6 rows. Actual EPUBCheck and reader/native/text/style/navigation route passed after narrow semantic-reference corrections. Only OPF differs from the fully observed candidate2; final XHTML/CSS retention is explicit. Slice02 now owns clean package/archive installation and actual sibling composition; original3-slice scope unchanged.
+
+- v1.1 · 2026-12-30 · Slice01 closed after actual authored metadata, reader typography and semantic identifier/nav findings; opened packaged/paired useful increment without changing roadmap obligations.

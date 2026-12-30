@@ -1,6 +1,6 @@
 # Slice 01 · An offline publication a reader can use
 
-**v1.0 · Active** · Source46a5f80 in `.worktrees/arc03` / `feature/offline-editions`.
+**v1.1 · Independently closed** · Source46a5f80 in `.worktrees/arc03` / `feature/offline-editions`.
 
 Implement arc-plan edition decision through installed binary and full example; include local styles, tested route and actual EPUB validation. CC owns source/index only, plus this slice closing-report and artifacts. CDC owns all other planning. Root supplies actual reading-system checks. Durable optional evidence belongs in `artifacts/`; intake/readback and command evidence can stay in closing-report without extra files. Deliverable source/docs/examples/skill stay in source.
 
@@ -12,8 +12,12 @@ Inspected main/prepared/runtime/views/host/CLI, protocol tests, Cargo manifest, 
 
 - 2026-12-30 · `cc-prompt.md`, initial, superseded before first candidate return by iteration01.
 - 2026-12-30 · `cc-prompt-iteration01.md`, predecessor cc-prompt.md, returned proposed-done at968babe, E3 returned by CDC: demonstrated creator-role correction and readable domain/companion fidelity.
-- 2026-12-30 · `cc-prompt-iteration02.md`, predecessor iteration01, active: reproduced wrong unique-identifier/nav media semantics and report-source reconciliation. Current assignment: `cc-prompt-iteration02.md`.
+- 2026-12-30 · `cc-prompt-iteration02.md`, predecessor iteration01, accepted at5536654: reproduced wrong unique-identifier/nav media semantics corrected, report-source reconciled. Current assignment: `cc-prompt-iteration02.md` (accepted).
 
 ## Exit
 
 E1–E6 independently accepted; CC proposed-done is not acceptance. Actual reader gate may be supplied by root while CC completes other work. Five corrective iterations max; no new scope or remote action.
+
+## Version History
+
+- v1.1 · 2026-12-30 · Closed E1–E6 after two preserved refinements and independent actual edition/reader/archive reproduction at5536654.

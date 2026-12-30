@@ -1,6 +1,6 @@
 # Slice 01 · CDC verification
 
-**Reviewer `/root/cdc03`, approved OpenAI gpt-6.1-sol high · 30 December 2026 · Current verdict: pending final candidate**
+**Reviewer `/root/cdc03`, approved OpenAI gpt-6.1-sol high · 30 December 2026 · Current verdict: accepted5536654**
 
 ## First in-progress publication check
 
@@ -21,3 +21,22 @@ Two concrete malformed packages nevertheless pass `finish-epub` successfully: ch
 The CC report also describes MDBOOK_EPUB_054 discovery/version checks absent from committed tests/editions.rs. Current code supports MDBOOK_054/PATH; the actually used tools were independently verified as0.5.4, so current run evidence stands. Return documentation must match committed source or implement and test the claimed override. E1/E2/E4/E5 currently have reproduced support and may be retained when the narrow archive/test-report correction leaves their inputs/code unchanged; E6's final independent installed route and the full close remain pending.
 
 Root's improved candidate2 reading/layout evidence is pinned to SHA256 `dd8dd67fb6bd2edc8489c2060f802ae5383f980e5c5fe7f101f691afd2dedcbb`. At390/850 it covers all10 spine chapters,20 visible MathML/20 separately labelled alternatives,10 tables, no page overflow, all9 overflowing region endpoints, and actual nested-link navigation. HTML on `/private/tmp/arc03-cc/final-book/book/html/part1/second.html` covers navy390/light1280/print850, true CSS print matchMedia, all5 region focus/endpoints and visual inspection. This is supplied root evidence, separately attributed; no physical-print, speech/AT or universal-reader claim. Metadata-only correction need not repeat unchanged visual observations; compare the final XHTML/CSS bytes and inspect final package/EPUBCheck separately.
+
+## Final iteration02 · Accepted5536654
+
+Reviewed the complete968babe→553665482630ac3b11f85eb8bd4d4d7542e78176 delta:22 archive semantic-check lines, actual-production package mutation tests and truthful README conformance boundary. Source/index clean; CC ownership idle. The unique identifier now requires a direct nonempty metadata DC identifier, nav requires XHTML media and html root, without guessing repairs. Both exact independently produced bad-unique/bad-nav-media witnesses now exit1 with the expected semantic diagnostic, empty stdout, no new output and byte-identical input. Full actual-package negative mutations (empty/wrong identifier, non-XHTML nav root), duplicate ZIP/unsafe path/XML/URI/fragment/existing-output controls and valid positives pass.
+
+Independently reran all63 all-target tests (9+12+2+8+29+3), fmt, strict Clippy, docs and executable companion at5536654 with Rust+1.95.0/offline/locked and actual0.5.4 host/renderer. No skipped tests. Installed current source into `/private/tmp/arc03-cdc/s01-install`, copied the full example into a separate consumer, ran installed check/explain, actual dual build and finish. EPUBCheck5.4.0 independently reports zero errors/warnings on that separately built archive. A complete HTML local URI/fragment crawl checks361 references across14 pages, including nested README paths and companion chapter/source. The crawler initially treated the default404 home '/' as a filesystem root; correcting it to the served book root resolves that harness error, with no product change.
+
+Independently checked final candidate3 EPUBCheck0errors/warnings and compared its complete member set/bytes with candidate2: only OEBPS/content.opf differs, while all11 XHTML documents and CSS match exactly. Root's separately attributed actual-reader/layout/focus/scroll/navigation checks above therefore remain applicable to those unchanged bytes; no new accessibility or reader-generalization claim follows. This is explicit retention, not a fresh visual run. Own current consumer semantics are independently regenerated; new metadata is validated afresh.
+
+| Row | Final status | Independent basis |
+|---|---|---|
+| E1 | done | Source routing/version guard, actual supports and all protocol/host gates in63 tests; actual two renderer invocations. |
+| E2 | done | Complete projection code, structural/grouping/unknown-tag tests, actual decoded/native C2/ideal/irregular/no-match/unit/domain/source+input edits; root reading of same final XHTML. |
+| E3 | done | Actual raw9-error→finished0-error route; all exact corrected semantic witnesses and bounded/archive/XML/URI/atomic controls; input unchanged and deterministic member packaging. |
+| E4 | done | Own complete actual390px spine reading and regenerated nested-link/archive crawl; retained root390/850 EPUB and HTML navy390/light1280/print850/endpoints/navigation on byte-identical content. |
+| E5 | done | Current63 tests and strict Rust/companion gates; full native/text threshold/input/restore oracles and unchanged inherited scoped/literal/CLI/private-data contracts. |
+| E6 | done | Independently installed current source and executed the minimal README dual-edition/finish/CLI route; explicit renderer1.96 build prerequisite and bounded finisher/EPUBCheck distinction. Full old-guide rewrite remains assigned Slice03. |
+
+All6 rows and both issued refinements accounted for; no deferral/no-op/silent drop. CC return/bubble-up is honest after the corrected discovery claim and E3 repairs. Supporting tracked artifacts: none; first-class reports/prompts preserved, temporary reader/build specimens serve current checks. Scope remains original Arc03; package/paired consumers and complete guides remain next increments, so project P3/P4/P11/P15 are not prematurely closed. Arc-plan must record completed edition delivery and discovered renderer/semantic-reference constraints before Slice02. [CDC retrospective](cdc-retrospective.md) completes the closing duty.
