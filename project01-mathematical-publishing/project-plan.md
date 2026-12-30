@@ -1,6 +1,6 @@
 # Publishing mathematical explanations in mdBook
 
-**Project 01 · v1.1 · Proposed for review · 30 December 2026**
+**Project 01 · v1.2 · Authoring decisions recorded · 30 December 2026**
 
 | Field | Value |
 |---|---|
@@ -15,42 +15,50 @@
 
 An author asks when consecutive partials first come within a semitone. Another chapter asks when consecutive partials first round to the same piano key. Let readers skip a derivation or follow it all the way from a sentence to the two frequencies that produced the result. The book author owns the interpretation.
 
-Here is a complete proposed passage for a chapter beside `calculations/`. [Authoring and implementation design](design.md) defines the notation and gives the other views. The spelling is a proposal for this plugin. These are not existing Mathscribe commands.
+Start with the [embedded C2 definition](design.md#six-fences) in `01-overtones.md`. Write the following in `02-partials.md` in the same directory. The author can introduce the maths wherever the question arises. The [inline reference grammar](design.md#inline-references) and six fence names are agreed for implementation.
 
 ````markdown
-The first interval below {{#mathscribe calculations/harmonics.toml param:threshold}} cents
-begins at partial {{#mathscribe calculations/harmonics.toml first:first-below}}.
-The pair spans {{#mathscribe calculations/harmonics.toml result:first-below:interval}}.
+The first two partials less than {{#ms harmonics param:threshold precision=0}} cents
+apart are {{#ms harmonics::first-below coordinate}} and
+{{#ms harmonics::first-below next:partial}}. Their separation is
+approximately {{#ms harmonics::first-below result:interval}}.
 
-```mathscribe
-calculation = "calculations/harmonics.toml"
+The first two consecutive partials that round to the same piano key are
+{{#ms harmonics::first-repeated-key coordinate}} and
+{{#ms harmonics::first-repeated-key next:partial}}. Both map to
+{{#ms harmonics::first-repeated-key field:midi.name}}
+(MIDI note {{#ms harmonics::first-repeated-key field:midi.number}}).
+
+```mathscribe,equation
+calculation = "harmonics"
 expression = "interval"
-display = "equation"
 ```
 
-```mathscribe
-calculation = "calculations/harmonics.toml"
+```mathscribe,worked-example
+calculation = "harmonics"
 expression = "interval"
-display = "worked-example"
 at = "first-below"
 precision = 2
 ```
 
-```mathscribe
-calculation = "calculations/harmonics.toml"
-display = "table"
+```mathscribe,table
+calculation = "harmonics"
 caption = "Intervals between neighbouring partials"
 columns = ["coordinate", "field:midi.name", "column:interval"]
 range = [16, 19]
 precision = 2
 ```
+
+```mathscribe,provenance
+calculation = "harmonics"
+```
 ````
 
-A single edit in the authored TOML moves the answer from 17–18 at 98.95 cents to 19–20 at 88.80 cents. Both table versions have the same values. The first repeated key remains 22–23 at F♯6, MIDI 90. This is the acceptance demonstration even if we also allow named comparisons within a page.
+Changing `threshold` from 100 to 90 in the authored TOML moves the answer from 17–18 at 98.95 cents to 19–20 at 88.80 cents. Both table versions have the same values. The first repeated key remains 22–23 at F♯6, MIDI 90. This is the acceptance demonstration even if we also allow named comparisons within a page.
 
 ## Definition of done
 
-A second author installs a packaged Rust preprocessor, follows its guide and builds the same source book offline in HTML and EPUB with prerequisites cached. Prose, symbolic rules, worked substitutions, first-match statements and accessible tables agree with the same Mathscribe evaluations. The book includes generated and external data, an unrelated subject, literal examples and a reproducible change. Diagnostics explain where to fix bad input. A clean rebuild cannot silently retain an old result. A real reader can reach the mathematical content in each advertised edition.
+A second author installs a packaged Rust preprocessor, follows its guide and builds the same source book offline in HTML and EPUB with prerequisites cached. Prose, symbolic rules, worked substitutions, first-match statements and accessible tables agree with the same Mathscribe evaluations. The book includes generated and external data, an unrelated subject, literal examples and a reproducible change. Both embedded and external definitions obey the same visibility rule. An author can trace a value to its inputs, find its uses and diagnose bad input using the [author CLI](design.md#author-cli-and-diagnostics). The [guides and skill](#guides-and-skill) lead a new author through a verified build and a meaningful edit. A clean rebuild cannot silently retain an old result. A real reader can reach the mathematical content in each advertised edition.
 
 The [project ledger](ledger.md) preserves the five founding obligations, including the real sibling integration test, and adds the checks exposed by reviewing the finished library. Only independent project reproduction and Duncan’s decision close the project. Release and registry publication are separate.
 
@@ -69,18 +77,35 @@ The [project ledger](ledger.md) preserves the five founding obligations, includi
 
 | Arc | Usable outcome and destination | Actual inputs and exit evidence |
 |---|---|---|
-| **01 · One equation in a real book** | A Rust binary, documented `book.toml` entry and nested HTML sample in the source checkout. Run one generated equation first, then load the C2 JSON through the host resolver. | Start with the pinned local core, mdBook 0.5.4 and a new source branch from clean main. Prove both paths with the actual subprocess. Test renderer negotiation, code boundaries, nested README, containment, literal preservation and located failures. |
-| **02 · One calculation, many readings** | Add typed inline references, numerical and selected worked rows, selection statements, tables, comparisons, explanations of provenance and the HTML exercise book. Keep source examples and author guides alongside the binary. | Requires Arc 01’s positions, resolver and route to HTML. Rebuild after the real edit, replay and data changes. Compare semantics, markup, cache counts and a signed-off first-use example. Check every exercise in the [coverage map](design.md#the-exercise-book). |
-| **03 · Offline editions and distribution** | Package the plugin, reproducible example book, edition styles, author guide, renderer matrix and evidence for an independent consumer. Exercise both preprocessors together. | Requires an accepted HTML workflow. Test actual EPUB output and a text alternative, a real reading system, changed data, nested paths, offline rebuild and install from the archive. The real sibling is a prerequisite for the joint test only. |
+| **01 · One equation in a real book** | A Rust binary, documented `book.toml` entry and nested HTML sample in the source checkout. Run one generated equation first, then add embedded definitions, directory discovery, two-pass resolution and C2 JSON. Start the first guide and skill. | Start with the pinned local core, mdBook 0.5.4 and a new source branch from clean main. Prove both paths with the actual subprocess. Test renderer negotiation, code boundaries, nested README, containment, literal preservation, forward references, disjoint IDs and rejected shadowing. |
+| **02 · One calculation, many readings** | Add typed inline references, numerical and selected worked rows, selection statements, tables, comparisons, explanations of provenance and the HTML exercise book. Build the debugging CLI on the same resolver. Grow the guides with the examples. | Requires Arc 01’s positions, resolver and route to HTML. Rebuild after the real edit, replay and data changes. Compare semantics, markup, CLI traces, use sites, cache counts and a signed-off first-use example. Check every exercise in the [coverage map](design.md#the-exercise-book). |
+| **03 · Offline editions and distribution** | Package the plugin, reproducible example book, edition styles, tested guides, wayfinding skill, renderer matrix and evidence for an independent consumer. Exercise both preprocessors together. | Requires an accepted HTML workflow. Test actual EPUB output and a text alternative, a real reading system, changed data, nested paths, offline rebuild and install from the archive. The real sibling is a prerequisite for the joint test only. |
 
 **First usable increment.** From a fresh book build one equation for the generated `ideal.toml` in `src/part1/README.md`. Keep a literal copy in a four-backtick teaching example. Verify that the real HTML shows one typeset equation and one intact code listing. This isolates the preprocessor contract before file-backed data or more syntax enters the picture. The [opening checks](design.md#opening-checks) provide the starting fixture.
 
 ## Boundaries and decisions
 
 - Mathscribe owns parser, arithmetic, data validation, selection, precision, notation and operand origins. This plugin owns Markdown, host resolution, author diagnostics, edition rendering and accessibility. Plots belong to the [sibling project](https://github.com/calyau/mdbook-plotters). Both read the shared external calculation independently in either order.
-- No second expression language, arbitrary Rust execution in the plugin, shell directives, implicit filesystem access, remote math service or chart engine. No new music policy or changes to OTH or the library. The sensor reduction example is a Rust companion exercise. A declarative reduction syntax would need its own design.
-- External calculations are sufficient for cross-chapter sharing. A chapter-local definition such as `display = "none"` with an `@harmonics` reference still needs a namespace, lifetime and process-boundary decision. No such alias is assumed here.
-- Recommended decisions before implementation are mdBook 0.5.4 as the first tested host, typed references, and a comparison variant scoped to a single reference or fence. The design proposes an EPUB fallback and identifies the outstanding renderer issue. Adopt or revise these explicitly at arc opening.
+- No second expression language, arbitrary Rust execution in the plugin, shell directives, filesystem access outside approved roots, remote math service or chart engine. No new music policy or changes to OTH or the library. The sensor reduction example is a Rust companion exercise. A declarative reduction syntax would need its own design.
+- **Agreed.** Native TOML in a `mathscribe,define` fence or shared file, [one directory rule](design.md#where-a-calculation-is-visible) with no implicit shadowing, comma-qualified display fences, and `#ms` with explicit selectors (Option E). These replace the file-path directives in the v1.1 proposal. The same ID works before and after extraction.
+- **Proposed details.** Confirm external file discovery, the CLI flags and output, mdBook 0.5.4 as first host, comparison variants and the EPUB fallback as the relevant work opens. Keep support claims tied to demonstrated results.
+
+## Guides and skill
+
+Write for someone editing an mdBook chapter. Each guide should answer a practical question about using `mdbook-mathscribe` correctly. Teach only the native TOML needed to run the example. Link to the [Mathscribe guides](https://github.com/calyau/mathscribe/tree/d11eb10090bcd088b8a8013c26255ede0318c147/docs/guides) for schema details, mathematical semantics, numerical methods and Rust APIs. Keep the companion Rust investigations separate from the author’s path.
+
+In the source checkout, build out `docs/guides/` as features land. Reuse one small book, *Between the harmonics*, across the tasks. The initial split is provisional.
+
+| Proposed guide | What an author should be able to do |
+|---|---|
+| `01-first-book.md` | Install and configure the plugin, build a minimal book with a definition and an equation, then verify the definition disappears and the equation renders. Show how to print a literal example. |
+| `02-writing-a-chapter.md` | Insert `#ms` in prose, choose the right display fence, use units once, set precision and tell a selected result from a fixed value. Change the threshold and check what moves on the page. |
+| `03-sharing-calculations.md` | Reuse a definition from a sibling page, move it into a shared file, rebase its data path and verify the same results. Demonstrate a scope collision and its repair. |
+| `04-checking-a-book.md` | Trace a surprising number with the CLI, find affected chapters, fix a broken reference and rebuild. Check rendered text, tables, links, accessibility and which inputs ship in each supported edition. |
+
+Give each task complete copyable Markdown and commands, the relevant file layout, expected output and a common mistake with its correction. Check examples against the actual binary. Keep renderer-specific advice limited to combinations we have verified.
+
+Use the [core skill](https://github.com/calyau/mathscribe/blob/d11eb10090bcd088b8a8013c26255ede0318c147/skills/mathscribe/SKILL.md) as a structural example. Keep `skills/mdbook-mathscribe/SKILL.md` short, with metadata, a task-to-guide table linked via `../../docs/guides/`, key conventions and checks. Point authors to the recipes from the README too. Add links as targets land. At close, follow the skill from a clean checkout and the instructions from an independent installation.
 
 ## Workflow and authority
 
@@ -90,3 +115,4 @@ Duncan requested a planning review and preparation for exercising the completed 
 
 - v1.0 · 2026-12-29 · Initial roadmap from the OTH authoring experiments. See the [project ledger](ledger.md).
 - v1.1 · 2026-12-30 · Reviewed the original vision against Mathscribe 0.1.0 and real mdBook builds. Replaced the assumed core reader and untyped shorthand in the proposal, specified the three arcs’ inputs and exits, retained the sibling requirement and added measurable coverage. No implementation or acceptance status changed.
+- v1.2 · 2026-12-30 · Recorded Duncan’s authoring decisions, the CLI proposals and the guide and skill deliverables. Added prospective checks P12–P15. No arc opened or acceptance granted.
