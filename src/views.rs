@@ -168,12 +168,41 @@ impl View {
         .unwrap_or(2)
     }
 
-    pub fn render(&self, run: &DocumentEvaluation) -> Result<String> {
+    pub fn render(&self, run: &DocumentEvaluation, epub: bool) -> Result<String> {
         let publication = run.publication();
+        let label = match self {
+            Self::Equation(v) => &v.expression,
+            Self::Worked(v) => &v.expression,
+            Self::Selection(v) => &v.selection,
+            _ => "",
+        };
+        let title = match self {
+            Self::Equation(_) => "Equation",
+            Self::Worked(_) => "Worked example",
+            Self::Selection(_) => "Selection",
+            _ => "",
+        };
+        let unit = if let Self::Equation(v) = self {
+            run.column(&v.expression)
+                .and_then(|column| column.unit())
+                .map(|u| format!(" ({u})"))
+                .unwrap_or_default()
+        } else {
+            String::new()
+        };
+        let label = format!(
+            "{title} · {} · {label}{unit}{}",
+            self.calculation(),
+            self.variant()
+                .map(|v| format!(" ({v})"))
+                .unwrap_or_default()
+        );
         match self {
             Self::Equation(v) => math(
                 publication.equation(&v.expression)?,
                 v.latex.unwrap_or(false),
+                epub,
+                &label,
             ),
             Self::Worked(v) => {
                 let coordinate = match &v.at {
@@ -188,11 +217,15 @@ impl View {
                 math(
                     publication.worked(&v.expression, coordinate)?,
                     v.latex.unwrap_or(false),
+                    epub,
+                    &label,
                 )
             }
             Self::Selection(v) => math(
                 publication.selection(&v.selection)?,
                 v.latex.unwrap_or(false),
+                epub,
+                &label,
             ),
             Self::Table(v) => {
                 let columns = v
@@ -289,11 +322,26 @@ pub fn text(s: &str) -> Result<String> {
     Ok(out)
 }
 
-fn math(m: PublishedMath, latex: bool) -> Result<String> {
+fn math(m: PublishedMath, latex: bool, epub: bool, label: &str) -> Result<String> {
+    let native = if epub {
+        m.mathml()
+            .replacen("<math ", "<math aria-hidden=\"true\" ", 1)
+    } else {
+        m.mathml().to_owned()
+    };
     let mut out = format!(
         "\n<div class=\"mathscribe-equation\" role=\"region\" aria-label=\"Mathematical expression\" tabindex=\"0\" style=\"max-width:100%;overflow-x:auto;padding:0.5em 0\">\n{}\n</div>\n",
-        m.mathml()
+        native
     );
+    if epub {
+        let reading = crate::notation::reading(&m)?;
+        writeln!(
+            out,
+            "<div class=\"mathscribe-reading\"><p class=\"mathscribe-reading-title\"><strong>{}</strong></p><p>{}</p></div>",
+            text(label)?,
+            text(&reading)?
+        )?;
+    }
     if latex {
         write!(
             out,

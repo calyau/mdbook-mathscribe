@@ -90,10 +90,19 @@ fn negotiation_and_bad_input() {
         .unwrap();
     assert!(supported.status.success() && supported.stdout.is_empty());
     assert!(
-        !Command::new(bin)
+        Command::new(bin)
             .args(["supports", "epub"])
-            .status()
+            .output()
             .unwrap()
+            .status
+            .success()
+    );
+    assert!(
+        !Command::new(bin)
+            .args(["supports", "pdf"])
+            .output()
+            .unwrap()
+            .status
             .success()
     );
     assert!(!Command::new(bin).arg("bad").status().unwrap().success());
@@ -121,6 +130,8 @@ fn negotiation_and_bad_input() {
     success(&valid);
     request[1] = valid[1].clone();
     request[0]["renderer"] = "epub".into();
+    success(&request);
+    request[0]["renderer"] = "pdf".into();
     failure(&request, "unsupported renderer");
 }
 
@@ -286,9 +297,7 @@ fn escaping_symlink_and_nonregular_definition() {
 fn real_host_builds_html() {
     let host = std::env::var_os("MDBOOK_054")
         .map(PathBuf::from)
-        .unwrap_or_else(|| {
-            PathBuf::from("/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook")
-        });
+        .unwrap_or_else(|| PathBuf::from("mdbook"));
     let version = Command::new(&host)
         .arg("--version")
         .output()
@@ -320,18 +329,18 @@ fn real_host_builds_html() {
         "{}",
         String::from_utf8_lossy(&out.stderr)
     );
-    let html = fs::read_to_string(t.0.join("book/part1/index.html")).unwrap();
+    let html = fs::read_to_string(t.0.join("book/html/part1/index.html")).unwrap();
     assert_eq!(html.matches("<math").count(), 1);
     assert!(html.contains("<mfrac") && html.contains("<msub") && html.contains(">2</mn>"));
     assert_eq!(html.matches("mathscribe,equation").count(), 1);
     assert!(html.contains("calculation = "));
-    let c2 = fs::read_to_string(t.0.join("book/part1/second.html")).unwrap();
+    let c2 = fs::read_to_string(t.0.join("book/html/part1/second.html")).unwrap();
     assert_eq!(c2.matches("<math ").count(), 4);
     assert!(c2.contains("<mfrac><msub><mi>f</mi>") && c2.contains("<mo>+</mo><mn>1</mn>"));
-    let definition = fs::read_to_string(t.0.join("book/part1/definition.html")).unwrap();
+    let definition = fs::read_to_string(t.0.join("book/html/part1/definition.html")).unwrap();
     assert!(!definition.contains("mathscribe,define"));
     assert_eq!(
-        fs::read(t.0.join("book/part1/data/c2.json")).unwrap(),
+        fs::read(t.0.join("book/html/part1/data/c2.json")).unwrap(),
         include_bytes!("../examples/between-the-harmonics/src/part1/data/c2.json")
     );
 }

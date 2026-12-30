@@ -31,7 +31,7 @@ columns = ["coordinate", "field:value", "column:ratio"]
 calculation = "irregular"
 ```
 
-Use the CLI commands in [Reading the evidence](evidence.md) to see the
+Use the CLI commands in [Reading the evidence](evidence.html) to see the
 original and ordered positions. Declaring step 1 for these keys fails
-validation. The [evidence appendix](evidence.md)
+validation. The [evidence appendix](evidence.html)
 describes the separate failure control.

@@ -396,9 +396,7 @@ fn real_host_private_inputs_do_not_ship() {
     }
     let host = std::env::var_os("MDBOOK_054")
         .map(PathBuf::from)
-        .unwrap_or_else(|| {
-            PathBuf::from("/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook")
-        });
+        .unwrap_or_else(|| PathBuf::from("mdbook"));
     let bin = Path::new(env!("CARGO_BIN_EXE_mdbook-mathscribe"))
         .parent()
         .unwrap();
@@ -418,11 +416,14 @@ fn real_host_private_inputs_do_not_ship() {
         "{}",
         String::from_utf8_lossy(&output.stderr)
     );
-    let html = fs::read_to_string(book.join("book/part1/second.html")).unwrap();
+    let html = fs::read_to_string(book.join("book/html/part1/second.html")).unwrap();
     assert!(math(&html).contains("<mfrac><msub><mi>f</mi>"));
-    assert!(!book.join("book/private").exists() && !book.join("book/part1/data/c2.json").exists());
+    assert!(
+        !book.join("book/html/private").exists()
+            && !book.join("book/html/part1/data/c2.json").exists()
+    );
     for name in ["population.json", "irregular.json"] {
-        assert!(!book.join("book/part1/data").join(name).exists());
+        assert!(!book.join("book/html/part1/data").join(name).exists());
     }
     assert!(!html.contains("PRIVATE_PAYLOAD_SENTINEL"));
 }
@@ -726,9 +727,7 @@ fn real_html_preserves_hostile_text_and_eight_values() {
     .unwrap();
     let host = std::env::var_os("MDBOOK_054")
         .map(PathBuf::from)
-        .unwrap_or_else(|| {
-            PathBuf::from("/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook")
-        });
+        .unwrap_or_else(|| PathBuf::from("mdbook"));
     let bin = Path::new(env!("CARGO_BIN_EXE_mdbook-mathscribe"))
         .parent()
         .unwrap();
@@ -751,7 +750,7 @@ fn real_html_preserves_hostile_text_and_eight_values() {
             "{}",
             String::from_utf8_lossy(&output.stderr)
         );
-        fs::read_to_string(t.0.join(dest).join("part1/second.html")).unwrap()
+        fs::read_to_string(t.0.join(dest).join("html/part1/second.html")).unwrap()
     };
     let html = build("html-before");
     let actual = values(&html);
@@ -928,9 +927,7 @@ fn real_host_preserves_explicit_and_implicit_link_targets() {
     fs::write(source, page).unwrap();
     let host = std::env::var_os("MDBOOK_054")
         .map(PathBuf::from)
-        .unwrap_or_else(|| {
-            PathBuf::from("/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook")
-        });
+        .unwrap_or_else(|| PathBuf::from("mdbook"));
     let bin = Path::new(env!("CARGO_BIN_EXE_mdbook-mathscribe"))
         .parent()
         .unwrap();
@@ -950,7 +947,7 @@ fn real_host_preserves_explicit_and_implicit_link_targets() {
         "{}",
         String::from_utf8_lossy(&output.stderr)
     );
-    let html = fs::read_to_string(book.join("book/part1/second.html")).unwrap();
+    let html = fs::read_to_string(book.join("book/html/part1/second.html")).unwrap();
     for target in ["inline", "reference"] {
         let start = html
             .find(&format!("<a href=\"https://example.org/{target}\">"))
@@ -1385,9 +1382,7 @@ fn real_host_exercise_book_views_and_literal_routes() {
     fs::write(page, source).unwrap();
     let host = std::env::var_os("MDBOOK_054")
         .map(PathBuf::from)
-        .unwrap_or_else(|| {
-            PathBuf::from("/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook")
-        });
+        .unwrap_or_else(|| PathBuf::from("mdbook"));
     let bin = Path::new(env!("CARGO_BIN_EXE_mdbook-mathscribe"))
         .parent()
         .unwrap();
@@ -1409,7 +1404,7 @@ fn real_host_exercise_book_views_and_literal_routes() {
         "{}",
         String::from_utf8_lossy(&output.stderr)
     );
-    let read = |p: &str| fs::read_to_string(t.0.join("html").join(p)).unwrap();
+    let read = |p: &str| fs::read_to_string(t.0.join("html/html").join(p)).unwrap();
     let first = read("part1/second.html");
     assert!(first.contains("{{#ms unknown param:x}}"));
     assert!(first.contains("mathscribe,selection"));
@@ -1476,9 +1471,7 @@ fn real_host_exercise_book_views_and_literal_routes() {
     fs::write(book.join("src/part1/beyond.md"), successor).unwrap();
     let host = std::env::var_os("MDBOOK_054")
         .map(PathBuf::from)
-        .unwrap_or_else(|| {
-            PathBuf::from("/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook")
-        });
+        .unwrap_or_else(|| PathBuf::from("mdbook"));
     let path = std::env::join_paths(
         std::iter::once(bin.to_owned())
             .chain(std::env::split_paths(&std::env::var_os("PATH").unwrap())),
@@ -1593,9 +1586,7 @@ fn real_host_escapes_publication_text_once() {
     fs::write(page, source).unwrap();
     let host = std::env::var_os("MDBOOK_054")
         .map(PathBuf::from)
-        .unwrap_or_else(|| {
-            PathBuf::from("/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook")
-        });
+        .unwrap_or_else(|| PathBuf::from("mdbook"));
     let bin = Path::new(env!("CARGO_BIN_EXE_mdbook-mathscribe"))
         .parent()
         .unwrap();
@@ -1617,7 +1608,7 @@ fn real_host_escapes_publication_text_once() {
         "{}",
         String::from_utf8_lossy(&out.stderr)
     );
-    let html = fs::read_to_string(t.0.join("html/part1/second.html")).unwrap();
+    let html = fs::read_to_string(t.0.join("html/html/part1/second.html")).unwrap();
     assert!(!html.contains("<script>x</script>"));
     let table = html.match_indices("<table>").last().unwrap().0;
     let block = xml_block(&html[table..], "<table>", "</table>");
@@ -1712,9 +1703,7 @@ fn real_host_distinguishes_numeric_variants_from_authored_tables() {
     let original = fs::read_to_string(&config_path).unwrap();
     let host = std::env::var_os("MDBOOK_054")
         .map(PathBuf::from)
-        .unwrap_or_else(|| {
-            PathBuf::from("/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook")
-        });
+        .unwrap_or_else(|| PathBuf::from("mdbook"));
     let bin = Path::new(env!("CARGO_BIN_EXE_mdbook-mathscribe"))
         .parent()
         .unwrap();
@@ -1739,7 +1728,7 @@ fn real_host_distinguishes_numeric_variants_from_authored_tables() {
         "{}",
         String::from_utf8_lossy(&valid.stderr)
     );
-    let html = fs::read_to_string(t.0.join("valid/part1/precision.html")).unwrap();
+    let html = fs::read_to_string(t.0.join("valid/html/part1/precision.html")).unwrap();
     assert_eq!(values(&html).last().unwrap(), "18");
     for (i, invalid) in [
         "{ \"$serde_json::private::Number\" = \"90\" }",
@@ -1779,9 +1768,7 @@ fn real_rebuild_observes_input_edit_and_repair() {
     );
     let host = std::env::var_os("MDBOOK_054")
         .map(PathBuf::from)
-        .unwrap_or_else(|| {
-            PathBuf::from("/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook")
-        });
+        .unwrap_or_else(|| PathBuf::from("mdbook"));
     let bin = Path::new(env!("CARGO_BIN_EXE_mdbook-mathscribe"))
         .parent()
         .unwrap();
@@ -1818,7 +1805,7 @@ fn real_rebuild_observes_input_edit_and_repair() {
         );
         String::from_utf8(out.stdout).unwrap()
     };
-    let read = |file: &str| fs::read_to_string(t.0.join("html/part1").join(file)).unwrap();
+    let read = |file: &str| fs::read_to_string(t.0.join("html/html/part1").join(file)).unwrap();
     let data_path = book.join("src/part1/data/c2.json");
     let original = fs::read_to_string(&data_path).unwrap();
     let data: serde_json::Value = serde_json::from_str(&original).unwrap();

@@ -9,3 +9,4 @@
   - [Counting doublings](part1/population.md)
   - [Uneven observations](part1/irregular.md)
   - [Reading the evidence](part1/evidence.md)
+  - [Rust companion](part1/companion.md)

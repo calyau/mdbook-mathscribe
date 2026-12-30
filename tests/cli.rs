@@ -350,9 +350,7 @@ fn actual_host_agrees_on_transformed_literals_and_bom() {
     assert_eq!(refs.matches("  inline").count(), 1);
     let host = std::env::var_os("MDBOOK_054")
         .map(PathBuf::from)
-        .unwrap_or_else(|| {
-            PathBuf::from("/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook")
-        });
+        .unwrap_or_else(|| PathBuf::from("mdbook"));
     let bin = Path::new(env!("CARGO_BIN_EXE_mdbook-mathscribe"))
         .parent()
         .unwrap();
@@ -423,9 +421,7 @@ fn native_environment_and_private_root() {
     assert_eq!(before, b.snapshot());
     let host = std::env::var_os("MDBOOK_054")
         .map(PathBuf::from)
-        .unwrap_or_else(|| {
-            PathBuf::from("/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook")
-        });
+        .unwrap_or_else(|| PathBuf::from("mdbook"));
     let bin = Path::new(env!("CARGO_BIN_EXE_mdbook-mathscribe"))
         .parent()
         .unwrap();
@@ -451,7 +447,7 @@ fn native_environment_and_private_root() {
         "{}",
         String::from_utf8_lossy(&host_out.stderr)
     );
-    let html = fs::read_to_string(b.0.join("rendered/part1/second.html")).unwrap();
+    let html = fs::read_to_string(b.0.join("rendered/html/part1/second.html")).unwrap();
     assert!(html.contains(r#"class="mathscribe-value">93.60 cents"#));
 }
 
@@ -538,9 +534,7 @@ fn native_toml_syntax_and_ancestor_environment() {
     );
     let host = std::env::var_os("MDBOOK_054")
         .map(PathBuf::from)
-        .unwrap_or_else(|| {
-            PathBuf::from("/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook")
-        });
+        .unwrap_or_else(|| PathBuf::from("mdbook"));
     let bin = Path::new(env!("CARGO_BIN_EXE_mdbook-mathscribe"))
         .parent()
         .unwrap();

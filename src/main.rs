@@ -1,8 +1,10 @@
+mod archive;
 mod cli;
 mod data;
 mod host;
 mod index;
 mod markdown;
+mod notation;
 mod prepared;
 mod request;
 mod runtime;
@@ -41,8 +43,14 @@ fn run() -> Result<()> {
         .collect::<Result<_>>()?;
     match args.as_slice() {
         [command, renderer] if command == "supports" => {
-            ensure!(renderer == "html", "unsupported renderer");
+            ensure!(
+                matches!(renderer.as_str(), "html" | "epub"),
+                "unsupported renderer"
+            );
             return Ok(());
+        }
+        [command, input, output] if command == "finish-epub" => {
+            return archive::finish(input, output);
         }
         [] => {}
         _ => return cli::run(&args),
@@ -61,7 +69,7 @@ fn run() -> Result<()> {
         header.mdbook_version
     );
     ensure!(
-        header.renderer == "html",
+        matches!(header.renderer.as_str(), "html" | "epub"),
         "unsupported renderer {}",
         header.renderer
     );

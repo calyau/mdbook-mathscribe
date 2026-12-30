@@ -157,7 +157,9 @@ fn process_items(
                     ensure!(end <= block.range.start, "overlapping Markdown requests");
                     let replacement = match block.operation {
                         markdown::Operation::Define { .. } => Ok(String::new()),
-                        markdown::Operation::View(view) => runtime.publish(scope, &view),
+                        markdown::Operation::View(view) => {
+                            runtime.publish_edition(scope, &view, renderer == "epub")
+                        }
                         markdown::Operation::Inline(request) => runtime.inline(scope, &request),
                     }
                     .with_context(|| format!("{renderer} {}:{line}:{column}", label.display()))?;

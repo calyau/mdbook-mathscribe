@@ -1,0 +1,23 @@
+.mathscribe-equation, .mathscribe-table {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: .5em 0;
+}
+.mathscribe-equation:focus-visible, .mathscribe-table:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.mathscribe-reading {
+  border-inline-start: .2em solid currentColor;
+  padding-inline-start: .8em;
+  overflow-wrap: anywhere;
+}
+@media print {
+  .mathscribe-equation, .mathscribe-table { overflow: visible; }
+  .mathscribe-table table { width: 100%; }
+  .mathscribe-reading, .mathscribe-equation { break-inside: avoid; }
+}
+
+.mathscribe-reading { line-height: 1.5; margin-block: 1em; }
+.mathscribe-reading p { margin-block: .4em; }
+.mathscribe-reading-title { break-after: avoid; }

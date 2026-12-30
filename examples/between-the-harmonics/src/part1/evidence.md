@@ -1,6 +1,6 @@
 # Reading the evidence
 
-Start with the [runnable Rust companion](../companion.rs). From the repository
+Start with the [runnable Rust companion](companion.html). From the repository
 root, with Rust 1.95 and the locked dependencies cached, run
 
 ```sh
@@ -53,6 +53,6 @@ let reference = "{{#ms harmonics param:threshold}}";
 
 Open the LaTeX source disclosure beside an equation or worked example to copy
 the materialised expression. The provenance notes identify the source and
-captured input by digest. The [checking exercise](population.md) uses synthetic
+captured input by digest. The [checking exercise](population.html) uses synthetic
 counts; the C2 frequencies are supplied teaching data, not measurements made
 by this book.

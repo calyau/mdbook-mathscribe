@@ -205,8 +205,12 @@ impl Runtime {
     }
 
     pub fn publish(&mut self, scope: &Path, view: &View) -> Result<String> {
+        self.publish_edition(scope, view, false)
+    }
+
+    pub fn publish_edition(&mut self, scope: &Path, view: &View, epub: bool) -> Result<String> {
         let (run, key) = self.view(scope, view.calculation(), view.variant(), view.precision())?;
-        view.render(&run)
+        view.render(&run, epub)
             .with_context(|| format!("definition {}", self.index.definition(key).origin))
     }
 
