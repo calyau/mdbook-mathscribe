@@ -75,7 +75,17 @@ python3 "$package/scripts/stage-paired-example.py" \
   --mathscribe "$pub/install/bin/mdbook-mathscribe" \
   --plotters "$pub/plotters-install/bin/mdbook-plotters" --mdbook "$(command -v mdbook)" \
   --output "$pub/plotters-first" --order plotters-first
-(cd "$pub/mathscribe-first" && mdbook-mathscribe check && mdbook-mathscribe list)
+(cd "$pub/mathscribe-first" &&
+  mdbook-mathscribe check &&
+  mdbook-mathscribe list &&
+  mdbook-mathscribe explain 'harmonics::first-below result:interval' --from src/part1/second.md &&
+  mdbook-mathscribe references harmonics)
+if (cd "$pub/plotters-first" && mdbook-mathscribe check); then
+  echo 'Unexpected CLI success' >&2
+  exit 1
+else
+  echo 'Expected earlier external preprocessor diagnostic'
+fi
 ```
 
 Open each staged `book/index.html` and `book/part1/second.html` under its
@@ -88,12 +98,45 @@ because they cannot reproduce its transformed source. Use Mathscribe first
 for check, list, explain and references.
 
 The helper moves the shared definition to `src/part1/maths/harmonics.toml`.
-To change the threshold, edit its `threshold = 100` to `threshold = 90`
-in a fresh staged copy and run `mdbook build` on that copy. Check the figure
-annotation, prose and table against the new first pair 19–20 / 88.80 cents.
-The fixed 16–19 table and repeated key remain unchanged. The linked projected
-values are public. Edit the source JSON and rebuild to reconcile changed
-figure values with the actual inputs.
+Use the Mathscribe-first copy to change the shared source and rebuild.
+The helper rebases the data path to the original copied JSON. The figure
+annotation, prose and fixed table then use the same source.
+
+```sh
+sed 's/^threshold = 100$/threshold = 90/' "$pub/mathscribe-first/src/part1/maths/harmonics.toml" > "$pub/harmonics.toml"
+cp "$pub/harmonics.toml" "$pub/mathscribe-first/src/part1/maths/harmonics.toml"
+mdbook build "$pub/mathscribe-first"
+(cd "$pub/mathscribe-first" && mdbook-mathscribe explain 'harmonics::first-below result:interval' --from src/part1/second.md)
+```
+
+The new annotation is 19–20 / 88.80 cents. The fixed 16–19 table and repeated
+22–23 key remain unchanged. To test a changed input, restore the threshold and
+change only frequency 18. The following edit changes intervals 17 and 18.
+
+```sh
+cp "$package/examples/between-the-harmonics/src/part1/data/c2.json" "$pub/original-c2.json"
+cp "$package/examples/between-the-harmonics/src/part1/data/c2.json" "$pub/mathscribe-first/src/part1/data/c2.json"
+sed 's/^threshold = 90$/threshold = 100/' "$pub/mathscribe-first/src/part1/maths/harmonics.toml" > "$pub/harmonics-base.toml"
+cp "$pub/harmonics-base.toml" "$pub/mathscribe-first/src/part1/maths/harmonics.toml"
+python3 - "$pub/mathscribe-first/src/part1/data/c2.json" <<'PYTHON'
+import json, sys
+from pathlib import Path
+path = Path(sys.argv[1])
+source = path.read_text()
+frequency = json.loads(source)["series"][17]["frequency_hz"]
+old = "1177.3150438526939"
+assert source.count(old) == 1
+path.write_text(source.replace(old, str(frequency * 1.01), 1))
+PYTHON
+mdbook build "$pub/mathscribe-first"
+(cd "$pub/mathscribe-first" && mdbook-mathscribe explain 'harmonics::first-below result:interval' --from src/part1/second.md)
+cp "$pub/original-c2.json" "$pub/mathscribe-first/src/part1/data/c2.json"
+mdbook build "$pub/mathscribe-first"
+```
+
+The changed first pair is 18–19 at 76.38 cents. The restored source returns
+to 17–18 at 98.95 cents. Follow the current figure's download link to inspect
+the public projected values, and compare the prose, table and annotation.
 
 ## Tool and method matrix
 
