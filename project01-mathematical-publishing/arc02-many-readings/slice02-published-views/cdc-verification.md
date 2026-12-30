@@ -1,0 +1,7 @@
+# CDC verification · Slice 02
+
+Initial candidate 7b8adbc858f17ce13239699409b6e15aadf58079 remains unaccepted pending correction01. CDC independently installed offline into /tmp/mathscribe-a02s02-cdc-install, reproduced all36 tests (2unit/8protocol/26scoped), fmt/check/strictClippy, and built actual0.5.4 from a fresh example copy. Independent Python logarithmic ratio oracles covered all33 source rows,32 intervals,128 ideal and127 successor coordinates within1e-9; semantic tables/MathML/closedLaTeX/provenance and actual100→90 source edit reconcile, equal-key22→23 remains fixed, native0.4.52 rejected specifically. Plain two-backslash/code/outer-fence author literals survived actual host.
+
+CDC probe correction: initial independent helper wrongly required every inline value on the nested MIDI page to remain fixed. That page also deliberately includes the changing first-below selection. Corrected the oracle to require the five equal-key values fixed while the selected value moves; no product source change was needed.
+
+Actual0.5.4 accepted `threshold = { "$serde_json::private::Number" = "90" }` in variants.narrow. This is an authored table, not a numeric scalar, and violates the configuration shape contract. Issued preserved correction01; no row is marked done yet. Initial CC report explicitly discloses incomplete pre-edit skill entrypoint reads recovered after implementation; acceptance will not claim correct initial timing.
