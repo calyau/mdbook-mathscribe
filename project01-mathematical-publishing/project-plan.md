@@ -1,11 +1,11 @@
 # Publishing mathematical explanations in mdBook
 
-**Project 01 · v1.8 · Arc 02 active · 30 December 2026**
+**Project 01 · v1.9 · Arc 02 locally closed · 30 December 2026**
 
 | Field | Value |
 |---|---|
 | project | `project01-mathematical-publishing` |
-| status | Active: Arc 02 authorized Autonomous Mode from accepted Arc 01 a8ba138. Arc 03 remains unopened. |
+| status | Active project: Arc 02 locally closed at46a5f80 after fresh composition. Arc 03 remains unopened; later edition/consumer/project decisions remain open. |
 | depends-on | Mathscribe 0.1.0, an mdBook host and, for EPUB, a tested renderer and reader. See [compatibility](design.md#compatibility-and-distribution). |
 | blocks | The first documented, independently reproducible mathematical publishing workflow for OTH |
 | related | calyau/mathscribe Project 01, calyau/mdbook-plotters Project 01, music-comp/mdbook-fermata, cnbb/open-tone-harmony Chapter 65 |
@@ -88,13 +88,13 @@ The [project ledger](ledger.md) preserves the five founding obligations, includi
 - Mathscribe owns parser, arithmetic, data validation, selection, precision, notation and operand origins. This plugin owns Markdown, host resolution, author diagnostics, edition rendering and accessibility. Plots belong to the [sibling project](https://github.com/calyau/mdbook-plotters). Both read the shared external calculation independently in either order.
 - No second expression language, arbitrary Rust execution in the plugin, shell directives, filesystem access outside approved roots, remote math service or chart engine. No new music policy or changes to OTH or the library. The sensor reduction example is a Rust companion exercise. A declarative reduction syntax would need its own design.
 - **Agreed.** Native TOML in a `mathscribe,define` fence or shared file, [one directory rule](design.md#where-a-calculation-is-visible) with no implicit shadowing, comma-qualified display fences, and `#ms` with explicit selectors (Option E). These replace the file-path directives in the v1.1 proposal. The same ID works before and after extraction.
-- **Proposed details.** Confirm external file discovery, the CLI flags and output, mdBook 0.5.4 as first host, comparison variants and the EPUB fallback as the relevant work opens. Keep support claims tied to demonstrated results.
+- **Settled through Arc 02.** External discovery defaults to one `maths/` directory component, mdBook 0.5.4 HTML is the host, named scalar variants and check/list/explain/references are implemented with documented source-context limits. The EPUB fallback/edition decision remains for Arc 03. Keep support claims tied to demonstrated results.
 
 ## Guides and skill
 
 Write for someone editing an mdBook chapter. Each guide should answer a practical question about using `mdbook-mathscribe` correctly. Teach only the native TOML needed to run the example. Link to the [Mathscribe guides](https://github.com/calyau/mathscribe/tree/d11eb10090bcd088b8a8013c26255ede0318c147/docs/guides) for schema details, mathematical semantics, numerical methods and Rust APIs. Keep the companion Rust investigations separate from the author’s path.
 
-In the source checkout, build out `docs/guides/` as features land. Reuse one small book, *Between the harmonics*, across the tasks. The initial split is provisional.
+In the source checkout, build out `docs/guides/` as features land. Reuse one small book, *Between the harmonics*, across the tasks. The four current source guides landed across Arcs 01–02; later supported-edition routes must be verified as that work opens.
 
 | Proposed guide | What an author should be able to do |
 |---|---|
@@ -147,6 +147,12 @@ Two-Contributor Autonomous/Expedited execution carries forward, including local 
 
 Use Rust +1.95.0, registry Mathscribe =0.1.0 (provider d11eb10) and actual mdBook 0.5.4 at `/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook`. The default mdbook remains 0.4.52; its corrective rejection is a retained real-host gate. Arc opening selects the proposed variants and CLI shapes in the arc plan; existing confirmed syntax, one directory rule and arithmetic ownership are binding. Keep source docs/examples/skill with each useful increment, supporting records compact and role/evidence separation intact.
 
+## Arc 02 local outcome
+
+Source `feature/many-readings` at `46a5f802d15865c6e8de622aa76b5fc75a6fb913` completes the authorized local arc. Four child slices/24 rows and all nine arc rows independently close. The [fresh no-history composition gate](arc02-many-readings/cdc-verification.md) and [arc retrospective](arc02-many-readings/cdc-retrospective.md) record installed actual0.5.4 consumers,55 all-target tests/strict gates, independent full-domain numerical oracles, actual source/input edit and restore, immutable replay/counters, complete HTML exercise book, linked runnable companion, shared CLI and all four guide/skill routes. Actual0.4.52 retains the version-specific correction. Preserved failed findings and corrected intake follow-through are explicit, not erased.
+
+The project ledger closes P2/P6/P7/P8/P9/P10/P12/P13/P14, while P1 remains accepted from Arc 01. P3/P4/P5/P11/P15 retain edition/reader, packaged and real sibling, project/operator and later guide obligations, with current HTML portions separately evidenced. The original three-arc roadmap remains unchanged. Arc 03 is unopened. No further remote update, integration, release or other-repository change occurred or is authorized by this closure.
+
 ## Version History
 
 - v1.0 · 2026-12-29 · Initial roadmap from the OTH authoring experiments. See the [project ledger](ledger.md).
@@ -163,3 +169,5 @@ Use Rust +1.95.0, registry Mathscribe =0.1.0 (provider d11eb10) and actual mdBoo
 - v1.7 · 2026-12-30 · Arc02 Slice03 author CLI independently closed locally at fcf4a64; final transfer/evidence slice active. Full arc composition and project obligations remain open.
 
 - v1.8 · 2026-12-30 · All Arc02 children independently closed locally through46a5f80; fresh independent composition gate active. Complete arc/project bubble-up remains pending that gate.
+
+- v1.9 · 2026-12-30 · Arc02 locally closed at46a5f80 after fresh independent composition, complete retrospectives and full scoped project ledger walk. Ten project rows done, five retain their full remaining guarantees; no Arc03/integration/release authority added.
