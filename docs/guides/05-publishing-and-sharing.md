@@ -8,6 +8,7 @@ dependencies must be cached for offline installation.
 ## Install the archive
 
 ```sh
+cd "$ROOT"
 pub=$(mktemp -d)
 cargo +1.95.0 package --offline --locked --target-dir "$pub/target"
 mkdir "$pub/unpacked"

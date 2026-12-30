@@ -190,3 +190,38 @@ variant = "cutoff"
 For the other control, add `step = 1` under `[data]` in the copied
 `src/part1/maths/irregular.toml`. The keys 2, 5 and 9 fail the declared-step
 check. Remove the line and run `check` again.
+
+Run the controls on the copied book from the input exercise above.
+
+~~~sh
+cd "$book"
+cp src/part1/population.md "$work/population-original.md"
+cat >> src/part1/population.md <<'MARKDOWN'
+
+```mathscribe,worked-example
+calculation = "population"
+expression = "rate"
+at = "slow"
+variant = "cutoff"
+```
+MARKDOWN
+if mdbook-mathscribe check; then
+  echo 'Unexpected match' >&2
+  exit 1
+else
+  echo 'Expected missing match'
+fi
+cp "$work/population-original.md" src/part1/population.md
+cp src/part1/maths/irregular.toml "$work/irregular-original.toml"
+awk '{print; if ($0 == "[data]") print "step = 1"}' \
+  "$work/irregular-original.toml" > src/part1/maths/irregular.toml
+if mdbook-mathscribe check; then
+  echo 'Unexpected valid step' >&2
+  exit 1
+else
+  echo 'Expected step diagnostic'
+fi
+cp "$work/irregular-original.toml" src/part1/maths/irregular.toml
+mdbook-mathscribe check
+mdbook build
+~~~
