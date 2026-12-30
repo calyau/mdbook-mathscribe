@@ -1,6 +1,6 @@
 use crate::request::Request;
 use anyhow::{Context, Result, bail, ensure};
-use pulldown_cmark::{CodeBlockKind, Event, Parser, Tag, TagEnd};
+use pulldown_cmark::{CodeBlockKind, Event, LinkType, Parser, Tag, TagEnd};
 use serde::Deserialize;
 use std::ops::Range;
 
@@ -161,21 +161,23 @@ pub fn blocks(text: &str) -> Result<Vec<Block>> {
 }
 
 // Restrict the source scan to parser-recognized paragraphs. Literal ranges are
-// taken from the same offset stream, including complete image/link tokens.
+// taken from the same offset stream. Images and implicit links stay literal.
 fn inline(text: &str) -> Result<Vec<Block>> {
     let mut paragraphs = Vec::new();
     let mut paragraph: Option<(Range<usize>, bool)> = None;
     let mut protected: Vec<Range<usize>> = Vec::new();
     let mut html_stack: Vec<String> = Vec::new();
     let mut depth = 0usize;
-    let mut links = 0usize;
+    let mut links = Vec::new();
     let mut images = 0usize;
     let mut link_ranges: Vec<Range<usize>> = Vec::new();
     let mut labels: Vec<Range<usize>> = Vec::new();
     for (event, range) in Parser::new(text).into_offset_iter() {
         match &event {
-            Event::Start(Tag::Link { .. }) => links += 1,
-            Event::End(TagEnd::Link) => links -= 1,
+            Event::Start(Tag::Link { link_type, .. }) => links.push(explicit_link(*link_type)),
+            Event::End(TagEnd::Link) => {
+                links.pop();
+            }
             Event::Start(Tag::Image { .. }) => images += 1,
             Event::End(TagEnd::Image) => images -= 1,
             _ => {}
@@ -212,10 +214,20 @@ fn inline(text: &str) -> Result<Vec<Block>> {
                     paragraphs.push((span, container, std::mem::take(&mut protected)));
                 }
             }
-            Event::Start(Tag::Link { .. }) if paragraph.is_some() => link_ranges.push(range),
+            Event::Start(Tag::Link { link_type, .. }) if paragraph.is_some() => {
+                if explicit_link(link_type) {
+                    link_ranges.push(range);
+                } else {
+                    protected.push(range);
+                }
+            }
             Event::Start(Tag::Image { .. }) if paragraph.is_some() => protected.push(range),
-            Event::Text(_)
-                if paragraph.is_some() && links > 0 && images == 0 && html_stack.is_empty() =>
+            Event::Text(_) | Event::SoftBreak | Event::HardBreak
+                if paragraph.is_some()
+                    && !links.is_empty()
+                    && links.iter().all(|eligible| *eligible)
+                    && images == 0
+                    && html_stack.is_empty() =>
             {
                 labels.push(range)
             }
@@ -235,7 +247,7 @@ fn inline(text: &str) -> Result<Vec<Block>> {
             Event::Text(_)
                 if paragraph.is_none()
                     && depth > 0
-                    && links == 0
+                    && links.iter().all(|eligible| *eligible)
                     && images == 0
                     && html_stack.is_empty() =>
             {
@@ -352,4 +364,10 @@ fn html_tag(raw: &str) -> Option<(bool, String)> {
         return None;
     }
     Some((closing, tag.to_ascii_lowercase()))
+}
+
+// Only links with an independently authored destination or reference key
+// have editable label prose. Other link kinds use the label as a target.
+fn explicit_link(link_type: LinkType) -> bool {
+    matches!(link_type, LinkType::Inline | LinkType::Reference)
 }

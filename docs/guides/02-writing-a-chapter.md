@@ -66,19 +66,19 @@ The example's `book.toml` declares the named comparison.
 threshold = 90
 ```
 
-`{{#ms harmonics::first-below coordinate variant=narrow}} selects the first
+`{{#ms harmonics::first-below coordinate variant=narrow}}` selects the first
 match with that override. Each comparison begins with the same captured base.
-A fixed reference such as `{{#ms harmonics::17 result:interval}} remains
+A fixed reference such as `{{#ms harmonics::17 result:interval}}` remains
 98.95 cents.
 
 Change the actual definition and rebuild. The following command edits the
-copied source file and checks the expected values in the new page.
+copied source file. Reopen the rebuilt page to check the values.
 
 ```sh
 sed 's/^threshold = 100$/threshold = 90/' "$book/src/part1/definition.md" > "$work/definition.md"
 cp "$work/definition.md" "$book/src/part1/definition.md"
 mdbook build "$book"
-grep -o '<span class="mathscribe-value">[^<]*</span>' "$book/book/part1/second.html"
+open "$book/book/part1/second.html"
 ```
 
 The default now selects 19–20 at 88.80 cents. The named narrow comparison
@@ -92,7 +92,10 @@ under `preprocessor.mathscribe.variants`. The diagnostic identifies the
 chapter and source position.
 
 Live references work in prose paragraphs, including ordinary emphasis.
-Code spans, code blocks, link destinations, images, raw HTML and escaped openers remain
+Explicit link labels can contain live references. Autolinks, email links and
+collapsed or shortcut reference labels remain literal because they supply the
+target or lookup key. Code spans, code blocks, link destinations, images, raw
+HTML and escaped openers remain
 literal. Live references in lists and block quotes are unsupported. Use a
 standalone paragraph and a longer outer fence to teach literal syntax.
 

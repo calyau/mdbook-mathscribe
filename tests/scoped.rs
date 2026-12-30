@@ -847,3 +847,115 @@ fn forbidden_xml_text_fails_without_leaking_payload() {
     let err = fail(&t.request(vec![page, def], None), "forbidden in XML");
     assert!(err.contains("part1/use.md:1:1") && !err.contains("private"));
 }
+
+#[test]
+fn link_classes_share_inline_eligibility_in_every_container() {
+    let t = Temp::new();
+    t.write("src/part1/data/c2.json", C2);
+    let def = t.chapter("part1/definition.md", &define(body()));
+    let directive = "{{#ms harmonics param:threshold precision=0}}";
+    let implicit = format!(
+        "<https://example.org/{{{{#ms}}}}> <person@example.org>\n\n\
+         [{directive}][] and [{directive}]\n\n\
+         [{directive}]: https://example.org/implicit\n"
+    );
+    let literals = concat!(
+        "- `{{#ms invalid param:x}}`\n",
+        "- [label](https://example.org/{{#ms}})\n",
+        "- ![{{#ms invalid param:x}}](https://example.org/image)\n",
+        "- <em>{{#ms invalid param:x}}</em>\n"
+    );
+    let source = format!(
+        "é 🎵 Before {{{{#ms\r\nharmonics param:threshold precision=0}}}} after.\r\n\r\n\
+         [{{{{#ms\nharmonics param:threshold precision=0}}}}](https://example.org/inline) and \
+         [{{{{#ms  \nharmonics param:threshold precision=0}}}}][key].\n\n\
+         [key]: https://example.org/reference\n\n{implicit}\n{literals}"
+    );
+    let page = t.chapter("part1/use.md", &source);
+    let result = ok(&t.request(vec![page, def.clone()], None));
+    let out = content(&result, 0);
+    assert_eq!(values(out), ["100", "100", "100"]);
+    assert!(out.contains(&implicit) && out.ends_with(literals));
+    assert!(out.contains("](https://example.org/inline)") && out.contains("][key]"));
+    assert!(out.starts_with("é 🎵 Before "));
+    for prefix in ["- ", "- item\n\n  ", "> ", "> item\n>\n> "] {
+        for link in [
+            format!("[{directive}](https://example.org/)"),
+            format!("[{directive}][key]"),
+            "[{{#ms\nharmonics param:threshold precision=0}}](https://example.org/)".to_owned(),
+        ] {
+            let source = format!("é 🎵\n\n{prefix}{link}\n\n[key]: https://example.org/\n");
+            let page = t.chapter("part1/use.md", &source);
+            let error = fail(
+                &t.request(vec![page, def.clone()], None),
+                "inside lists or quotes",
+            );
+            assert!(
+                error.contains("part1/use.md") && error.contains("inline request at"),
+                "{error}"
+            );
+        }
+    }
+}
+
+#[test]
+fn real_host_preserves_explicit_and_implicit_link_targets() {
+    let t = Temp::new();
+    let example = Path::new(env!("CARGO_MANIFEST_DIR")).join("examples/between-the-harmonics");
+    let book = t.0.join("book");
+    copy_tree(&example, &book);
+    let source = book.join("src/part1/second.md");
+    let mut page = fs::read_to_string(&source).unwrap();
+    let directive = "{{#ms harmonics param:threshold precision=0}}";
+    page.push_str(&format!(
+        "\n[{{{{#ms\nharmonics param:threshold precision=0}}}}](https://example.org/inline) \
+         and [{directive}][key].\n\n\
+         [{directive}][] and [{directive}].\n\n\
+         <https://example.org/{{{{#ms}}}}> <person@example.org>\n\n\
+         [key]: https://example.org/reference\n\
+         [{directive}]: https://example.org/implicit\n"
+    ));
+    fs::write(source, page).unwrap();
+    let host = std::env::var_os("MDBOOK_054")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| {
+            PathBuf::from("/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook")
+        });
+    let bin = Path::new(env!("CARGO_BIN_EXE_mdbook-mathscribe"))
+        .parent()
+        .unwrap();
+    let path = std::env::join_paths(
+        std::iter::once(bin.to_owned())
+            .chain(std::env::split_paths(&std::env::var_os("PATH").unwrap())),
+    )
+    .unwrap();
+    let output = Command::new(host)
+        .arg("build")
+        .arg(&book)
+        .env("PATH", path)
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let html = fs::read_to_string(book.join("book/part1/second.html")).unwrap();
+    for target in ["inline", "reference"] {
+        let start = html
+            .find(&format!("<a href=\"https://example.org/{target}\">"))
+            .unwrap();
+        let end = html[start..].find("</a>").unwrap() + start;
+        assert_eq!(values(&html[start..end]), ["100"]);
+    }
+    let implicit: Vec<_> = html
+        .match_indices("<a href=\"https://example.org/implicit\">")
+        .collect();
+    assert_eq!(implicit.len(), 2);
+    for (start, _) in implicit {
+        let end = html[start..].find("</a>").unwrap() + start;
+        assert!(html[start..end].contains(directive));
+        assert!(values(&html[start..end]).is_empty());
+    }
+    assert!(html.contains("href=\"mailto:person@example.org\""));
+}
