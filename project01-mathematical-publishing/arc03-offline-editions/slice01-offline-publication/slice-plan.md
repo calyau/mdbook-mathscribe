@@ -10,7 +10,8 @@ Inspected main/prepared/runtime/views/host/CLI, protocol tests, Cargo manifest, 
 
 ## Assignment history
 
-- 2026-12-30 · `cc-prompt.md`, initial, active. Current assignment: `cc-prompt.md`.
+- 2026-12-30 · `cc-prompt.md`, initial, superseded before first candidate return by iteration01.
+- 2026-12-30 · `cc-prompt-iteration01.md`, predecessor cc-prompt.md, active: demonstrated creator-role metadata correction and readable domain/companion fidelity. Current assignment: `cc-prompt-iteration01.md`.
 
 ## Exit
 

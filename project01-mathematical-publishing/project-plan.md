@@ -5,11 +5,11 @@
 | Field | Value |
 |---|---|
 | project | `project01-mathematical-publishing` |
-| status | Active project: Arc 02 locally closed at46a5f80 after fresh composition. Arc 03 remains unopened; later edition/consumer/project decisions remain open. |
+| status | Active project: Arc 03 executing locally on feature/offline-editions from accepted46a5f80. Arc01/02 locally closed; project-final and release decisions remain open. |
 | depends-on | Mathscribe 0.1.0, an mdBook host and, for EPUB, a tested renderer and reader. See [compatibility](design.md#compatibility-and-distribution). |
 | blocks | The first documented, independently reproducible mathematical publishing workflow for OTH |
 | related | calyau/mathscribe Project 01, calyau/mdbook-plotters Project 01, music-comp/mdbook-fermata, cnbb/open-tone-harmony Chapter 65 |
-| source | `calyau/mdbook-mathscribe` main `5bacc9cbe7d8ae73c3539d99c91197bdf8100143`. Original planning sketch `823038e19f1fd3fd7e9963584c565c22bbb99904`. |
+| source | `calyau/mdbook-mathscribe` accepted main `46a5f802d15865c6e8de622aa76b5fc75a6fb913`; founding main was `5bacc9cbe7d8ae73c3539d99c91197bdf8100143`. Original planning sketch `823038e19f1fd3fd7e9963584c565c22bbb99904`. |
 
 ## The page we want to write
 
