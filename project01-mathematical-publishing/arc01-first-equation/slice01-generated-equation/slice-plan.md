@@ -1,6 +1,6 @@
 # Slice 01 · Generated equation
 
-**v1.0 · Open · 30 December 2026**
+**v1.0 · Closed locally · 30 December 2026**
 
 Current assignment: `cc-prompt.md`. Source `.worktrees/arc01`, branch `feature/first-equation`, baseline `5bacc9cbe7d8ae73c3539d99c91197bdf8100143`. CC owns source and index; CDC owns planning and independent review. Two-Contributor Autonomous/Expedited work; see arc/project authority.
 

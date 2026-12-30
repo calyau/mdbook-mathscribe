@@ -1,6 +1,6 @@
 # Arc 01 · One equation in a real book
 
-**v1.0 · Active · 30 December 2026**
+**v1.1 · Slice 02 active · 30 December 2026**
 
 Deliver the project roadmap’s Rust preprocessor, a documented `book.toml` entry and nested HTML specimen, first for generated data and then for embedded/file-backed C2. Equations use Mathscribe’s native MathML. Definitions disappear while unrelated bytes and chapter metadata remain intact. Physical directories govern visibility independently of narrative order.
 
@@ -28,6 +28,10 @@ Two cohesive slices retain implementation/review headroom. Each has a separate l
 - CommonMark fence boundaries are authoritative. Leave code spans, indented listings, HTML comments and longer outer fences literal. Replace original byte ranges, not a reserialized Markdown AST; preserve CRLF, Unicode and unrelated code bytes. Handle nested list/quote contexts responsibly or reject active unsupported container placements with a precise diagnostic instead of corrupting them.
 - Diagnostics show renderer, book-relative request chapter/line/column, definition location and actionable cause. Preserve known versus unavailable coordinates; never invent token spans. Avoid unrelated payload and absolute path disclosure. stdout is exactly one Book on success and empty on failure.
 
+## Current execution
+
+Slice 01 is independently closed at source `f70d3c4`; its retrospective preserves an intake-order lapse and a targeted pre-edit follow-through for Slice 02. No decomposition or scope change. Slice 02 now owns the remaining embedded/C2 increment. Source/index ownership returns to CC at its next dispatch.
+
 ## Composition and exit
 
 Run actual subprocess checks and a fresh external consuming book with the known 0.5.4 host. Demonstrate generated and C2 equations, extraction/promotion with unchanged references, reversed chapters, disjoint IDs and failing collisions/escapes beside successes. Inspect rendered MathML and literal listing, metadata, stderr/exit status and dependency origin. Follow the shipped skill and guides. Arc ledger rows must all receive independently reproduced evidence. Retain broader project obligations open.
@@ -35,3 +39,5 @@ Run actual subprocess checks and a fresh external consuming book with the known 
 ## Version History
 
 - v1.0 · 2026-12-30 · Opened under Duncan’s Arc 01 authorization; selected documented discovery/configuration details and two usable increments without changing the v1.2 roadmap.
+
+- v1.1 · 2026-12-30 · Slice 01 independently closed and Slice 02 opened; retained original two-slice scope after bubble-up review.
