@@ -4,14 +4,44 @@ use crate::{
     request::{self, Request},
     views::View,
 };
-use anyhow::{Context, Result, bail, ensure};
+use anyhow::{Context, Result, ensure};
 use mathscribe::{DisplaySettings, DocumentEvaluation, PublicationError, PublishedCell};
 use std::{collections::BTreeMap, path::Path, rc::Rc};
 
 type Bindings = Vec<(String, u64)>;
 type Variants = BTreeMap<String, BTreeMap<String, f64>>;
 
-pub type VariantConfig = toml::Value;
+pub type VariantConfig = BTreeMap<String, BTreeMap<String, f64>>;
+
+// Project the original protocol JSON before mdBook's Config deserialization
+// can erase the distinction between a number and an authored object.
+#[derive(serde::Deserialize)]
+struct ProtocolContext {
+    config: ProtocolConfig,
+}
+#[derive(serde::Deserialize)]
+struct ProtocolConfig {
+    preprocessor: Option<ProtocolPreprocessors>,
+}
+#[derive(serde::Deserialize)]
+struct ProtocolPreprocessors {
+    mathscribe: Option<ProtocolMathscribe>,
+}
+#[derive(serde::Deserialize)]
+struct ProtocolMathscribe {
+    variants: Option<VariantConfig>,
+}
+
+pub fn protocol_variants(context: &str) -> Result<Option<VariantConfig>> {
+    let context: ProtocolContext = serde_json::from_str(context).map_err(|_| {
+        anyhow::anyhow!("invalid Mathscribe configuration: variants require numeric overrides")
+    })?;
+    Ok(context
+        .config
+        .preprocessor
+        .and_then(|p| p.mathscribe)
+        .and_then(|m| m.variants))
+}
 
 pub struct Runtime {
     index: Index,
@@ -40,33 +70,15 @@ impl Runtime {
     ) -> Result<Self> {
         let mut variants = BTreeMap::new();
         if let Some(config) = config {
-            let table = config.as_table().context("variants must be a table")?;
-            for (variant, value) in table {
-                let fields = value.as_table().context("each variant must be a table")?;
-                ensure!(request::identifier(variant), "invalid variant name");
-                let mut overrides = BTreeMap::new();
-                for (name, value) in fields {
-                    // mdBook's JSON protocol can deserialize a fractional number
-                    // into serde_json's arbitrary-precision number representation.
-                    let number = match value {
-                        toml::Value::Integer(n) => *n as f64,
-                        toml::Value::Float(n) => *n,
-                        toml::Value::Table(t) if t.len() == 1 => t
-                            .get("$serde_json::private::Number")
-                            .and_then(toml::Value::as_str)
-                            .and_then(|s| s.parse::<f64>().ok())
-                            .with_context(|| {
-                                format!("variant {variant} requires numeric overrides")
-                            })?,
-                        _ => bail!("variant {variant} requires numeric overrides"),
-                    };
+            for (variant, fields) in config {
+                ensure!(request::identifier(&variant), "invalid variant name");
+                for number in fields.values() {
                     ensure!(
                         number.is_finite(),
                         "variant {variant} requires finite overrides"
                     );
-                    overrides.insert(name.clone(), number);
                 }
-                variants.insert(variant.clone(), overrides);
+                variants.insert(variant, fields);
             }
         }
         Ok(Self {

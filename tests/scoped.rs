@@ -1624,3 +1624,137 @@ fn real_host_escapes_publication_text_once() {
     assert!(cells[1].text().unwrap().ends_with(unit));
     assert!(cells.iter().all(|n| n.children().all(|c| c.is_text())));
 }
+
+#[test]
+fn numeric_variant_configuration_rejects_objects_at_protocol_boundary() {
+    let t = Temp::new();
+    t.write("src/part1/data/c2.json", C2);
+    let definition = t.chapter("part1/definition.md", &define(body()));
+    let page = t.chapter(
+        "part1/use.md",
+        "{{#ms harmonics::first-below coordinate variant=precise}}",
+    );
+    let mut request = t.request(vec![page, definition], None);
+    for value in [
+        serde_json::json!({"$serde_json::private::Number":"90"}),
+        serde_json::json!({"number":90}),
+        serde_json::json!("sensitive-override-payload"),
+        serde_json::json!(true),
+        serde_json::json!([90]),
+        serde_json::Value::Null,
+    ] {
+        request[0]["config"]["preprocessor"] = serde_json::json!({
+            "mathscribe":{"variants":{"precise":{"threshold":value}}}
+        });
+        let error = fail(&request, "invalid Mathscribe configuration");
+        assert!(
+            !error.contains("private::Number") && !error.contains("sensitive-override-payload")
+        );
+    }
+    let mut old = request.clone();
+    old[0]["mdbook_version"] = "0.4.52".into();
+    fail(&old, "requires mdBook 0.5.4, received 0.4.52");
+    for (threshold, expected) in [(90.0, "19"), (98.953, "18"), (100.0, "17")] {
+        request[0]["config"]["preprocessor"] = serde_json::json!({
+            "mathscribe":{"variants":{"precise":{"threshold":threshold}}}
+        });
+        assert_eq!(values(content(&ok(&request), 0)), [expected]);
+    }
+    for variants in [
+        serde_json::json!(["bad"]),
+        serde_json::json!({"precise": 90}),
+        serde_json::json!({"precise": {"threshold": {"nested": 90}}}),
+    ] {
+        request[0]["config"]["preprocessor"] =
+            serde_json::json!({"mathscribe":{"variants":variants}});
+        fail(&request, "invalid Mathscribe configuration");
+    }
+}
+
+#[test]
+fn real_host_distinguishes_numeric_variants_from_authored_tables() {
+    use mdbook_preprocessor::config::Config;
+    use std::collections::BTreeMap;
+    // Native Config.get sees the original TOML types. The preprocessor
+    // protocol separately checks its original JSON numeric tokens.
+    let config: Config =
+        "[book]\ntitle='Test'\n[preprocessor.mathscribe.variants.precise]\nthreshold=98.953\n"
+            .parse()
+            .unwrap();
+    let variants: BTreeMap<String, BTreeMap<String, f64>> = config
+        .get("preprocessor.mathscribe.variants")
+        .unwrap()
+        .unwrap();
+    assert_eq!(variants["precise"]["threshold"], 98.953);
+    let config: Config = "[book]\ntitle='Test'\n[preprocessor.mathscribe.variants.precise]\nthreshold={ \"$serde_json::private::Number\" = \"90\" }\n"
+        .parse().unwrap();
+    assert!(
+        config
+            .get::<BTreeMap<String, BTreeMap<String, f64>>>("preprocessor.mathscribe.variants")
+            .is_err()
+    );
+
+    let t = Temp::new();
+    let example = Path::new(env!("CARGO_MANIFEST_DIR")).join("examples/between-the-harmonics");
+    let book = t.0.join("book");
+    copy_tree(&example, &book);
+    let config_path = book.join("book.toml");
+    let original = fs::read_to_string(&config_path).unwrap();
+    let host = std::env::var_os("MDBOOK_054")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| {
+            PathBuf::from("/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook")
+        });
+    let bin = Path::new(env!("CARGO_BIN_EXE_mdbook-mathscribe"))
+        .parent()
+        .unwrap();
+    let path = std::env::join_paths(
+        std::iter::once(bin.to_owned())
+            .chain(std::env::split_paths(&std::env::var_os("PATH").unwrap())),
+    )
+    .unwrap();
+    let build = |dest: &str| {
+        Command::new(&host)
+            .arg("build")
+            .arg(&book)
+            .arg("--dest-dir")
+            .arg(t.0.join(dest))
+            .env("PATH", &path)
+            .output()
+            .unwrap()
+    };
+    let valid = build("valid");
+    assert!(
+        valid.status.success(),
+        "{}",
+        String::from_utf8_lossy(&valid.stderr)
+    );
+    let html = fs::read_to_string(t.0.join("valid/part1/precision.html")).unwrap();
+    assert_eq!(values(&html).last().unwrap(), "18");
+    for (i, invalid) in [
+        "{ \"$serde_json::private::Number\" = \"90\" }",
+        "\"90\"",
+        "true",
+        "[90]",
+        "{ nested = 90 }",
+        "nan",
+        "inf",
+        "-inf",
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let config = original.replace("threshold = 98.953", &format!("threshold = {invalid}"));
+        fs::write(&config_path, config).unwrap();
+        let result = build(&format!("invalid-{i}"));
+        assert!(!result.status.success(), "accepted invalid variant {i}");
+        let error = String::from_utf8_lossy(&result.stderr);
+        assert!(
+            error.contains("Mathscribe configuration")
+                || error.contains("preprocessor input")
+                || error.contains("preprocessor context"),
+            "{error}"
+        );
+        assert!(!error.contains("private::Number"));
+    }
+}

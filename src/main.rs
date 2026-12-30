@@ -16,6 +16,12 @@ use std::{
     process::ExitCode,
 };
 
+#[derive(serde::Deserialize)]
+struct HostHeader {
+    mdbook_version: String,
+    renderer: String,
+}
+
 fn main() -> ExitCode {
     match run() {
         Ok(()) => ExitCode::SUCCESS,
@@ -44,19 +50,27 @@ fn run() -> Result<()> {
     }
     // The Book schema varies by host version. Check the typed context before
     // interpreting the second tuple member as this version's Book.
-    let (ctx, raw_book): (PreprocessorContext, serde_json::Value) =
-        serde_json::from_reader(io::stdin().lock()).context("invalid preprocessor input")?;
+    let (raw_context, raw_book): (
+        Box<serde_json::value::RawValue>,
+        Box<serde_json::value::RawValue>,
+    ) = serde_json::from_reader(io::stdin().lock()).context("invalid preprocessor input")?;
+    let header: HostHeader =
+        serde_json::from_str(raw_context.get()).context("invalid preprocessor context")?;
     ensure!(
-        ctx.mdbook_version == MDBOOK_VERSION && MDBOOK_VERSION == "0.5.4",
+        header.mdbook_version == MDBOOK_VERSION && MDBOOK_VERSION == "0.5.4",
         "requires mdBook 0.5.4, received {}",
-        ctx.mdbook_version
+        header.mdbook_version
     );
     ensure!(
-        ctx.renderer == "html",
+        header.renderer == "html",
         "unsupported renderer {}",
-        ctx.renderer
+        header.renderer
     );
-    let mut book: Book = serde_json::from_value(raw_book).context("invalid mdBook 0.5.4 Book")?;
+    let variants = runtime::protocol_variants(raw_context.get())?;
+    let ctx: PreprocessorContext =
+        serde_json::from_str(raw_context.get()).context("invalid preprocessor context")?;
+    let mut book: Book =
+        serde_json::from_str(raw_book.get()).context("invalid mdBook 0.5.4 Book")?;
     let directory: Option<String> = ctx.config.get("preprocessor.mathscribe.directory")?;
     let directory = directory.as_deref().unwrap_or("maths");
     ensure!(
@@ -124,8 +138,6 @@ fn run() -> Result<()> {
     index
         .validate()
         .with_context(|| format!("{} definition validation", ctx.renderer))?;
-    let variants: Option<runtime::VariantConfig> =
-        ctx.config.get("preprocessor.mathscribe.variants")?;
     let mut runtime = runtime::Runtime::new(index, data::HostResolver::new(data_root), variants)
         .context("invalid Mathscribe configuration")?;
     process_items(
