@@ -595,3 +595,42 @@ fn environment_can_repair_a_malformed_native_processor() {
         String::from_utf8_lossy(&out.stderr)
     );
 }
+
+#[test]
+fn references_scope_errors_identify_known_context_without_partial_output() {
+    let b = Book::example();
+    let valid = b.good(&["references", "harmonics", "--from", "src/part1/second.md"]);
+    assert!(valid.contains("src/part1/second.md:") && valid.contains("scope=src/part1"));
+
+    let summary = fs::read_to_string(b.0.join("src/SUMMARY.md")).unwrap();
+    b.write(
+        "src/SUMMARY.md",
+        &format!("{summary}\n- [Outside](outside.md)\n"),
+    );
+    b.write(
+        "src/outside.md",
+        "# Outside\n\n{{#ms harmonics::17 result:interval}}\n",
+    );
+    let before = b.snapshot();
+    let error = b.bad(&["references", "harmonics"], "src/outside.md:3:1");
+    assert!(error.contains("references inline") && error.contains("preprocessor input"));
+    let error = b.bad(
+        &["references", "harmonics", "--from", "src/outside.md"],
+        "references --from src/outside.md",
+    );
+    assert!(
+        error.contains("src/outside.md: unknown calculation") && !error.contains("outside.md:3:1"),
+        "{error}"
+    );
+    let error = b.bad(
+        &[
+            "explain",
+            "harmonics::17 result:interval",
+            "--from",
+            "src/outside.md",
+        ],
+        "explain from src/outside.md",
+    );
+    assert!(!error.contains("outside.md:3:1"));
+    assert_eq!(before, b.snapshot());
+}

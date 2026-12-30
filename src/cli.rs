@@ -116,7 +116,11 @@ pub(crate) fn run(args: &[String]) -> Result<()> {
             let index = prepared.index_runtime.index();
             let keys: Vec<usize> = if let Some(from) = from {
                 let path = chapter_scope(&host.book.items, &source, prefix, from)?;
-                vec![index.lookup(path.parent().unwrap_or(Path::new("")), id)?]
+                vec![
+                    index
+                        .lookup(path.parent().unwrap_or(Path::new("")), id)
+                        .with_context(|| format!("references --from {}", from.escape_debug()))?,
+                ]
             } else {
                 index
                     .definitions()
@@ -146,8 +150,13 @@ pub(crate) fn run(args: &[String]) -> Result<()> {
                         if doc != id {
                             continue;
                         }
-                        let key = index.lookup(scope, doc)?;
                         let (line, col) = markdown::position(&chapter.content, block.range.start);
+                        let key = index.lookup(scope, doc).with_context(|| {
+                            format!(
+                                "references {operation} at {}:{line}:{col} (preprocessor input)",
+                                book_path(prefix, label)
+                            )
+                        })?;
                         uses.entry(key)
                             .or_default()
                             .push((label.clone(), line, col, operation));
