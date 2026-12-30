@@ -1,5 +1,5 @@
 use crate::{
-    data::{HostResolver, TOML_LIMIT, read_file},
+    data::{TOML_LIMIT, read_file},
     markdown,
 };
 use anyhow::{Context, Result, bail, ensure};
@@ -10,7 +10,7 @@ use std::{
 };
 
 #[derive(Debug, Clone)]
-struct Origin {
+pub struct Origin {
     path: PathBuf,
     line: usize,
     column: usize,
@@ -21,10 +21,10 @@ impl fmt::Display for Origin {
     }
 }
 
-struct Definition {
+pub struct Definition {
     scope: PathBuf,
-    origin: Origin,
-    document: Document,
+    pub origin: Origin,
+    pub document: Document,
 }
 
 pub struct Index {
@@ -142,43 +142,28 @@ impl Index {
         Ok(())
     }
 
-    pub fn render(
-        &self,
-        scope: &Path,
-        calculation: &str,
-        expression: &str,
-        resolver: &mut HostResolver,
-    ) -> Result<String> {
+    pub fn lookup(&self, scope: &Path, calculation: &str) -> Result<usize> {
         let visible: Vec<_> = self
             .definitions
             .iter()
-            .filter(|d| scope.starts_with(&d.scope))
+            .enumerate()
+            .filter(|(_, d)| scope.starts_with(&d.scope))
             .collect();
-        let Some(definition) = visible.iter().find(|d| d.document.id() == calculation) else {
-            let ids: Vec<_> = visible
-                .iter()
-                .map(|d| format!("{} ({})", d.document.id(), d.origin))
-                .collect();
-            bail!(
-                "unknown calculation {calculation:?}; visible calculations: {}",
-                ids.join(", ")
-            );
-        };
-        let run = if definition.document.data_request().is_some() {
-            definition.document.evaluate(resolver, &[])
-        } else {
-            definition.document.evaluate_generated(&[])
+        if let Some((key, _)) = visible.iter().find(|(_, d)| d.document.id() == calculation) {
+            return Ok(*key);
         }
-        .map_err(|error| document_error(error, None))
-        .with_context(|| format!("evaluate definition {}", definition.origin))?;
-        let math = run.publication().equation(expression).with_context(|| {
-            format!("definition {} expression {expression:?}", definition.origin)
-        })?;
-        let label = escape(&format!("Equation: {expression}"));
-        Ok(format!(
-            "\n<div class=\"mathscribe-equation\" role=\"region\" aria-label=\"{label}\" tabindex=\"0\" style=\"max-width:100%;overflow-x:auto;padding:0.5em 0\">\n{}\n</div>\n",
-            math.mathml()
-        ))
+        let ids: Vec<_> = visible
+            .iter()
+            .map(|(_, d)| format!("{} ({})", d.document.id(), d.origin))
+            .collect();
+        bail!(
+            "unknown calculation {calculation:?}; visible calculations: {}",
+            ids.join(", ")
+        )
+    }
+
+    pub fn definition(&self, key: usize) -> &Definition {
+        &self.definitions[key]
     }
 }
 
@@ -192,7 +177,10 @@ fn scope_label(path: &Path) -> String {
 
 // Resolve errors include the author's raw reference in their Display. The
 // resolver's own error describes the policy failure without echoing that value.
-fn document_error(error: DocumentError, mapping: Option<(&str, (usize, usize))>) -> anyhow::Error {
+pub fn document_error(
+    error: DocumentError,
+    mapping: Option<(&str, (usize, usize))>,
+) -> anyhow::Error {
     match error {
         DocumentError::Resolve { error, .. } => anyhow::anyhow!("data resolution failed: {error}"),
         DocumentError::Expression { name, span, error } => {
@@ -241,7 +229,7 @@ fn document_error(error: DocumentError, mapping: Option<(&str, (usize, usize))>)
     }
 }
 
-fn escape(s: &str) -> String {
+pub fn escape(s: &str) -> String {
     s.replace('&', "&amp;")
         .replace('<', "&lt;")
         .replace('>', "&gt;")

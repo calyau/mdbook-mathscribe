@@ -63,6 +63,8 @@ block quotes currently produce a diagnostic. For content expanded by mdBook's
 links preprocessor, calculation visibility follows the containing chapter's
 source directory.
 
+[Write a chapter](02-writing-a-chapter.md) shows typed inline values and comparisons.
+
 The second chapter uses a C2 definition from the later sibling page.
 [Share and move a calculation](03-sharing-calculations.md) shows how to extract
 it, promote it and keep its input outside the published source.

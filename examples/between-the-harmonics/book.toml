@@ -5,4 +5,7 @@ title = "Between the harmonics"
 command = "mdbook-mathscribe"
 after = ["index", "links"]
 
+[preprocessor.mathscribe.variants.narrow]
+threshold = 90
+
 [output.html]

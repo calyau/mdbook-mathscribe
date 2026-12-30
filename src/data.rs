@@ -33,6 +33,8 @@ pub fn read_file(root: &Path, relative: &Path, limit: u64) -> Result<(PathBuf, V
 pub struct HostResolver {
     root: PathBuf,
     captures: HashMap<PathBuf, InputSource>,
+    #[cfg(test)]
+    pub captures_read: usize,
 }
 
 impl HostResolver {
@@ -40,6 +42,8 @@ impl HostResolver {
         Self {
             root,
             captures: HashMap::new(),
+            #[cfg(test)]
+            captures_read: 0,
         }
     }
 
@@ -63,6 +67,10 @@ impl HostResolver {
         );
         if let Some(input) = self.captures.get(&physical) {
             return Ok(input.clone());
+        }
+        #[cfg(test)]
+        {
+            self.captures_read += 1;
         }
         let (physical, bytes) = read_file(&self.root, &relative, JSON_LIMIT)?;
         let logical = physical

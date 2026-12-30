@@ -1,6 +1,8 @@
 mod data;
 mod index;
 mod markdown;
+mod request;
+mod runtime;
 
 use anyhow::{Context, Result, bail, ensure};
 use mdbook_preprocessor::{
@@ -97,8 +99,15 @@ fn run() -> Result<()> {
     let mut index = index::Index::discover(&source, directory)
         .with_context(|| format!("{} definition discovery", ctx.renderer))?;
     let mut pending = Vec::new();
-    collect_definitions(&book.items, &source, &ctx.renderer, &mut pending)
-        .with_context(|| format!("{} definition collection", ctx.renderer))?;
+    let mut plans = Vec::new();
+    collect_definitions(
+        &book.items,
+        &source,
+        &ctx.renderer,
+        &mut pending,
+        &mut plans,
+    )
+    .with_context(|| format!("{} definition collection", ctx.renderer))?;
     pending.sort_by(|a: &Pending, b| (&a.path, a.start).cmp(&(&b.path, b.start)));
     for definition in pending {
         index
@@ -114,12 +123,13 @@ fn run() -> Result<()> {
     index
         .validate()
         .with_context(|| format!("{} definition validation", ctx.renderer))?;
-    let mut resolver = data::HostResolver::new(data_root);
+    let variants: Option<toml::Value> = ctx.config.get("preprocessor.mathscribe.variants")?;
+    let mut runtime = runtime::Runtime::new(index, data::HostResolver::new(data_root), variants)
+        .context("invalid Mathscribe configuration")?;
     process_items(
         &mut book.items,
-        &source,
-        &index,
-        &mut resolver,
+        &mut plans.into_iter(),
+        &mut runtime,
         &ctx.renderer,
     )?;
     let output = serde_json::to_vec(&book).context("serialize book")?;
@@ -173,6 +183,7 @@ fn collect_definitions(
     source: &Path,
     renderer: &str,
     pending: &mut Vec<Pending>,
+    plans: &mut Vec<Option<(PathBuf, PathBuf, Vec<markdown::Block>)>>,
 ) -> Result<()> {
     for item in items {
         if let BookItem::Chapter(chapter) = item {
@@ -184,20 +195,23 @@ fn collect_definitions(
                 .with_context(|| format!("{renderer} {}", label.display()))?;
             if !blocks.is_empty() {
                 let path = chapter_location(chapter, source)?
-                    .context("active Mathscribe fence needs a chapter source path")?;
-                for block in blocks {
-                    if let markdown::Operation::Define { body, body_start } = block.operation {
+                    .context("active Mathscribe request needs a chapter source path")?;
+                for block in &blocks {
+                    if let markdown::Operation::Define { body, body_start } = &block.operation {
                         pending.push(Pending {
                             path: path.clone(),
                             chapter: chapter.content.clone(),
                             start: block.range.start,
-                            body_start,
-                            body,
+                            body_start: *body_start,
+                            body: body.clone(),
                         });
                     }
                 }
+                plans.push(Some((path, label.to_owned(), blocks)));
+            } else {
+                plans.push(None);
             }
-            collect_definitions(&chapter.sub_items, source, renderer, pending)?;
+            collect_definitions(&chapter.sub_items, source, renderer, pending, plans)?;
         }
     }
     Ok(())
@@ -205,37 +219,31 @@ fn collect_definitions(
 
 fn process_items(
     items: &mut [BookItem],
-    source: &Path,
-    index: &index::Index,
-    resolver: &mut data::HostResolver,
+    plans: &mut impl Iterator<Item = Option<(PathBuf, PathBuf, Vec<markdown::Block>)>>,
+    runtime: &mut runtime::Runtime,
     renderer: &str,
 ) -> Result<()> {
     for item in items {
         if let BookItem::Chapter(chapter) = item {
-            let blocks = markdown::blocks(&chapter.content)?;
-            if !blocks.is_empty() {
-                let path = chapter_location(chapter, source)?
-                    .context("active Mathscribe fence needs a chapter source path")?;
+            if let Some((path, label, blocks)) =
+                plans.next().context("missing chapter scan plan")?
+            {
                 let scope = path.parent().unwrap_or_else(|| Path::new(""));
-                let label = chapter
-                    .source_path
-                    .as_deref()
-                    .unwrap_or_else(|| Path::new("(draft)"));
                 let mut output = String::new();
                 let mut end = 0;
                 for block in blocks {
                     let (line, column) = markdown::position(&chapter.content, block.range.start);
+                    ensure!(end <= block.range.start, "overlapping Markdown requests");
                     let replacement = match block.operation {
-                        markdown::Operation::Define { .. } => String::new(),
+                        markdown::Operation::Define { .. } => Ok(String::new()),
                         markdown::Operation::Equation {
                             calculation,
                             expression,
-                        } => index
-                            .render(scope, &calculation, &expression, resolver)
-                            .with_context(|| {
-                                format!("{renderer} {}:{line}:{column}", label.display())
-                            })?,
-                    };
+                            variant,
+                        } => runtime.equation(scope, &calculation, &expression, variant.as_deref()),
+                        markdown::Operation::Inline(request) => runtime.inline(scope, &request),
+                    }
+                    .with_context(|| format!("{renderer} {}:{line}:{column}", label.display()))?;
                     output.push_str(&chapter.content[end..block.range.start]);
                     output.push_str(&replacement);
                     end = block.range.end;
@@ -243,7 +251,7 @@ fn process_items(
                 output.push_str(&chapter.content[end..]);
                 chapter.content = output;
             }
-            process_items(&mut chapter.sub_items, source, index, resolver, renderer)?;
+            process_items(&mut chapter.sub_items, plans, runtime, renderer)?;
         }
     }
     Ok(())

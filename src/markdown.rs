@@ -1,3 +1,4 @@
+use crate::request::Request;
 use anyhow::{Context, Result, bail, ensure};
 use pulldown_cmark::{CodeBlockKind, Event, Parser, Tag, TagEnd};
 use serde::Deserialize;
@@ -9,6 +10,7 @@ pub struct Block {
 }
 
 pub enum Operation {
+    Inline(Request),
     Define {
         body: String,
         body_start: usize,
@@ -16,6 +18,7 @@ pub enum Operation {
     Equation {
         calculation: String,
         expression: String,
+        variant: Option<String>,
     },
 }
 
@@ -24,6 +27,7 @@ pub enum Operation {
 struct Options {
     calculation: String,
     expression: String,
+    variant: Option<String>,
 }
 
 enum Header {
@@ -141,6 +145,7 @@ pub fn blocks(text: &str) -> Result<Vec<Block>> {
                             Operation::Equation {
                                 calculation: options.calculation,
                                 expression: options.expression,
+                                variant: options.variant,
                             }
                         }
                     };
@@ -150,5 +155,201 @@ pub fn blocks(text: &str) -> Result<Vec<Block>> {
             _ => {}
         }
     }
+    result.extend(inline(text)?);
+    result.sort_by_key(|block| block.range.start);
     Ok(result)
+}
+
+// Restrict the source scan to parser-recognized paragraphs. Literal ranges are
+// taken from the same offset stream, including complete image/link tokens.
+fn inline(text: &str) -> Result<Vec<Block>> {
+    let mut paragraphs = Vec::new();
+    let mut paragraph: Option<(Range<usize>, bool)> = None;
+    let mut protected: Vec<Range<usize>> = Vec::new();
+    let mut html_stack: Vec<String> = Vec::new();
+    let mut depth = 0usize;
+    let mut links = 0usize;
+    let mut images = 0usize;
+    let mut link_ranges: Vec<Range<usize>> = Vec::new();
+    let mut labels: Vec<Range<usize>> = Vec::new();
+    for (event, range) in Parser::new(text).into_offset_iter() {
+        match &event {
+            Event::Start(Tag::Link { .. }) => links += 1,
+            Event::End(TagEnd::Link) => links -= 1,
+            Event::Start(Tag::Image { .. }) => images += 1,
+            Event::End(TagEnd::Image) => images -= 1,
+            _ => {}
+        }
+        match event {
+            Event::Start(Tag::Item | Tag::BlockQuote(_)) => depth += 1,
+            Event::End(TagEnd::Item | TagEnd::BlockQuote(_)) => depth -= 1,
+            Event::Start(Tag::Paragraph) => {
+                paragraph = Some((range, depth != 0));
+                protected.clear();
+                link_ranges.clear();
+                labels.clear();
+                html_stack.clear();
+            }
+            Event::End(TagEnd::Paragraph) => {
+                if let Some((span, container)) = paragraph.take() {
+                    // Protect destinations and delimiters while retaining text
+                    // ranges in link labels as ordinary prose.
+                    for link in &link_ranges {
+                        let mut cursor = link.start;
+                        for label in labels
+                            .iter()
+                            .filter(|r| r.start >= link.start && r.end <= link.end)
+                        {
+                            if cursor < label.start {
+                                protected.push(cursor..label.start);
+                            }
+                            cursor = cursor.max(label.end);
+                        }
+                        if cursor < link.end {
+                            protected.push(cursor..link.end);
+                        }
+                    }
+                    paragraphs.push((span, container, std::mem::take(&mut protected)));
+                }
+            }
+            Event::Start(Tag::Link { .. }) if paragraph.is_some() => link_ranges.push(range),
+            Event::Start(Tag::Image { .. }) if paragraph.is_some() => protected.push(range),
+            Event::Text(_)
+                if paragraph.is_some() && links > 0 && images == 0 && html_stack.is_empty() =>
+            {
+                labels.push(range)
+            }
+            Event::Code(_) if paragraph.is_some() => protected.push(range),
+            Event::InlineHtml(raw) if paragraph.is_some() || depth > 0 => {
+                protected.push(range.clone());
+                if let Some((closing, tag)) = html_tag(&raw) {
+                    if closing {
+                        if let Some(i) = html_stack.iter().rposition(|n| n == &tag) {
+                            html_stack.truncate(i);
+                        }
+                    } else {
+                        html_stack.push(tag);
+                    }
+                }
+            }
+            Event::Text(_)
+                if paragraph.is_none()
+                    && depth > 0
+                    && links == 0
+                    && images == 0
+                    && html_stack.is_empty() =>
+            {
+                // Tight list items have no Paragraph events.
+                for (offset, _) in text[range.clone()].match_indices("{{#ms") {
+                    let start = range.start + offset;
+                    let after = start + "{{#ms".len();
+                    let escaped =
+                        text[..start].bytes().rev().take_while(|b| *b == 92).count() % 2 != 0;
+                    if !escaped
+                        && !text[after..]
+                            .chars()
+                            .next()
+                            .is_some_and(|c| c.is_alphanumeric() || c == '_' || c == '-')
+                    {
+                        let (line, column) = position(text, start);
+                        bail!(
+                            "inline request at {line}:{column}: live requests inside lists or quotes are unsupported"
+                        );
+                    }
+                }
+            }
+            Event::Text(_) | Event::SoftBreak | Event::HardBreak
+                if paragraph.is_some() && !html_stack.is_empty() =>
+            {
+                protected.push(range);
+            }
+            _ => {}
+        }
+    }
+    let mut result = Vec::new();
+    for (span, container, protected) in paragraphs {
+        let mut cursor = span.start;
+        while let Some(relative) = text[cursor..span.end].find("{{#ms") {
+            let start = cursor + relative;
+            let after = start + "{{#ms".len();
+            cursor = after;
+            if text[after..span.end]
+                .chars()
+                .next()
+                .is_some_and(|c| c.is_alphanumeric() || c == '_' || c == '-')
+            {
+                continue;
+            }
+            let backslashes = text[..start]
+                .bytes()
+                .rev()
+                .take_while(|b| *b == b'\\')
+                .count();
+            if backslashes % 2 == 1 || protected.iter().any(|r| r.contains(&start)) {
+                continue;
+            }
+            let (line, column) = position(text, start);
+            ensure!(
+                !container,
+                "inline request at {line}:{column}: live requests inside lists or quotes are unsupported"
+            );
+            let end = text[after..span.end]
+                .find("}}")
+                .map(|i| after + i + 2)
+                .filter(|end| !protected.iter().any(|r| r.start < *end && r.end > start))
+                .with_context(|| {
+                    format!("inline request at {line}:{column}: missing closing }}}}")
+                })?;
+            let body = &text[after..end - 2];
+            ensure!(
+                body.starts_with(char::is_whitespace),
+                "inline request at {line}:{column}: expected space after #ms"
+            );
+            let request = Request::parse(body)
+                .with_context(|| format!("inline request at {line}:{column}"))?;
+            result.push(Block {
+                range: start..end,
+                operation: Operation::Inline(request),
+            });
+            cursor = end;
+        }
+    }
+    Ok(result)
+}
+
+// Classify individual parser-provided HTML tokens. Comments and void elements
+// do not open a text region. Unpaired opening tags conservatively protect text
+// until a matching close or the end of this paragraph.
+fn html_tag(raw: &str) -> Option<(bool, String)> {
+    let raw = raw.strip_prefix('<')?.strip_suffix('>')?;
+    if raw.starts_with(['!', '?']) || raw.ends_with('/') {
+        return None;
+    }
+    let (closing, raw) = raw.strip_prefix('/').map_or((false, raw), |s| (true, s));
+    let tag: String = raw
+        .chars()
+        .take_while(|c| c.is_ascii_alphanumeric() || *c == '-')
+        .collect();
+    if tag.is_empty()
+        || matches!(
+            tag.to_ascii_lowercase().as_str(),
+            "area"
+                | "base"
+                | "br"
+                | "col"
+                | "embed"
+                | "hr"
+                | "img"
+                | "input"
+                | "link"
+                | "meta"
+                | "param"
+                | "source"
+                | "track"
+                | "wbr"
+        )
+    {
+        return None;
+    }
+    Some((closing, tag.to_ascii_lowercase()))
 }
