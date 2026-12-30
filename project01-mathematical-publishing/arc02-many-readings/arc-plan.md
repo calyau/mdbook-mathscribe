@@ -1,6 +1,6 @@
 # Arc 02 · One calculation, many readings
 
-**v1.4 · Slice 04 active · 30 December 2026**
+**v1.5 · Fresh composition gate active · 30 December 2026**
 
 Deliver the full Arc 02 roadmap: typed inline values, all five display views, variants/replay, traceable provenance, shared evaluation reuse, author CLI and guides/skill, the HTML exercise book and separately executable Rust companion. The same captured meanings must survive a real threshold edit, new input bytes, extraction/promotion and unrelated applications. Mathscribe owns arithmetic/validation/notation; the plugin owns source spans, scopes, host inputs, publication placement and diagnostics.
 
@@ -32,9 +32,7 @@ Each increment includes its tests/docs and a real consuming check, not a separat
 
 ## Current execution
 
-Slices01–03 are independently closed through fcf4a64, with focused corrections and retrospectives retained. All 49 tests and independent installed CLI/build/guide checks pass. Shared Prepared/index/runtime serves both entry points. The read-only loader reproduces native SUMMARY/index/links context, labels transformed locations and rejects unsupported earlier expansion. Original-token protocol and native parsed/environment numeric adapters preserve authored types despite dependency feature differences. The initial Slice02 intake timing defect stays disclosed; Slice03's bounded intake preceded acknowledgment/edits.
-
-Slice04 now completes the population/irregular questions, captured-versus-fresh data edits, tested scalar/tied-reduction companion and full HTML evidence appendix. One linked Rust source owner under the example-book source tree may be declared as a Cargo example. Every newly added external input must also be mirrored by the global private-root guide. Fresh independent composition follows this last useful increment; project edition/sibling/package/final-operator obligations stay open.
+All four child slices are independently closed through46a5f80, with original failed findings, corrections and retrospectives retained. The complete HTML exercise book/linked Rust companion, shared CLI and author routes are implemented. Independent55 all-target gates at aeb4716 plus targeted current prose/HTML and full final guide replay support Slice04 closure; production/tests/fixtures are unchanged by the final docs correction. Source freezes for a fresh no-history approved gpt-6.1-sol high composition reviewer under composition-prompt.md. A5–A9 remain open until that independent gate and CDC arc retrospective/project bubble-up complete. No later-arc/project acceptance is implied.
 
 ## Confirmed composed-host literal context
 
@@ -55,3 +53,5 @@ All child ledgers must independently close and all four increments compose throu
 - v1.3 · 2026-12-30 · Closed Slice02 after numeric-type correction and independent actual-host reproduction; opened source-grounded shared-runtime author CLI without changing roadmap scope.
 
 - v1.4 · 2026-12-30 · Closed Slice03 after source-context diagnostic correction and independent real-host/guide reproduction; opened final transfer/evidence increment with the original full coverage map.
+
+- v1.5 · 2026-12-30 · Closed final transfer slice after independent full consumer/input/companion reproduction and docs qualification; froze46a5f80 for the mandatory fresh arc composition gate.

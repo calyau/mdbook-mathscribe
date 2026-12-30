@@ -1,6 +1,6 @@
 # Publishing mathematical explanations in mdBook
 
-**Project 01 · v1.7 · Arc 02 active · 30 December 2026**
+**Project 01 · v1.8 · Arc 02 active · 30 December 2026**
 
 | Field | Value |
 |---|---|
@@ -161,3 +161,5 @@ Use Rust +1.95.0, registry Mathscribe =0.1.0 (provider d11eb10) and actual mdBoo
 - v1.6 · 2026-12-30 · Arc02 Slices01/02 independently closed locally at5344c48 after preserved corrections; shared-value/view/domain and author literal paths reproduced, Slice03 CLI active. Project rows remain open pending complete arc composition.
 
 - v1.7 · 2026-12-30 · Arc02 Slice03 author CLI independently closed locally at fcf4a64; final transfer/evidence slice active. Full arc composition and project obligations remain open.
+
+- v1.8 · 2026-12-30 · All Arc02 children independently closed locally through46a5f80; fresh independent composition gate active. Complete arc/project bubble-up remains pending that gate.

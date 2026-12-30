@@ -41,3 +41,27 @@ Readback bound the work to native population and irregular documents, actual cap
 ## Source inventory and handoff
 
 Commit contains `Cargo.toml`, `README.md`, guides 01/03/04, `skills/mdbook-mathscribe/SKILL.md`, example book configuration and SUMMARY, `src/companion.rs` under the example book, its beyond/population/irregular/evidence pages, two new native TOML documents and two JSON inputs, `src/runtime.rs` test-only additions, `tests/{cli,scoped}.rs` and `tests/fixtures/slice04/no-match.md`. No lockfile change or supplemental artifact was needed. CDC owns independent T1–T6 verification and subsequent planning/index records. Fresh arc composition remains open.
+
+## Correction 01 · Proposed complete
+
+Read the full correction prompt and both affected documents at clean
+`aeb4716a2316c2357b582e51e94ff07daf930d7e`; CDC acknowledged the readback
+before editing. Local source commit `46a5f802d15865c6e8de622aa76b5fc75a6fb913`
+changes only the first-book guide and beyond-data chapter, with both required
+co-author trailers. Source/index are clean and ownership is released.
+
+The chapter labels agreement with the original, unmodified C2 fixture and
+points to the intentional frequency-edit exercise. The guide names Rust 1.95
+and cached crate prerequisites and explains omitting `--offline` for the
+connected first install. Existing commands remain unchanged.
+
+Using the installed current plugin and actual mdBook 0.5.4, a copied book was
+built before the input edit, after it and after restoration in
+`/private/tmp/mathscribe-s04-docfix-epDTvT`. The rendered paragraph retained
+the explicit baseline qualification in all three states. An independent
+log-ratio comparison found no differing intervals initially or after repair,
+and exactly 17 and 18 after the edit. The prose contains no new links.
+The full 55-test and strict-gate results above remain the earlier candidate's
+evidence. Production code, tests and fixtures were unchanged, so those gates
+were not rerun for this wording correction. No connected installation was run.
+Independent acceptance remains with CDC.
