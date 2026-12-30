@@ -4,6 +4,12 @@ These commands start in a checkout of mdbook-mathscribe. They use Rust 1.95
 and mdBook 0.5.4 with the HTML renderer. Both binaries install into a fresh
 temporary directory, preserving your existing mdBook installation.
 
+For the offline commands below, install the Rust 1.95 toolchain first and
+ensure the required crate sources and dependencies are cached. For a connected
+first installation, omit `--offline` from both `cargo install` commands below
+to download the prerequisites. Once the downloads are cached, repeat the
+commands with `--offline`.
+
 ```sh
 work=$(mktemp -d)
 cargo +1.95.0 install mdbook --version 0.5.4 --locked --offline --root "$work/install"

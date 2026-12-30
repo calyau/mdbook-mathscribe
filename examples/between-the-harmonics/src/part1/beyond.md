@@ -51,9 +51,12 @@ calculation = "successor"
 
 ## Compare the complete domains
 
-The supplied data have a final raw observation after the last interval. The
-first 32 ideal intervals agree with the supplied C2 intervals to within
-1e-9 cents in the accompanying tests. The ideal domain continues to 128.
+The supplied data have a final raw observation after the last interval. With
+the original, unmodified C2 fixture, the first 32 ideal intervals agree with
+the supplied intervals to within 1e-9 cents in the accompanying tests. The
+checking guide demonstrates a frequency edit that intentionally changes
+intervals 17 and 18.
+The ideal domain continues to 128.
 
 ```mathscribe,table
 calculation = "harmonics"
