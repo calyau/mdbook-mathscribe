@@ -357,12 +357,24 @@ fn repair(files: &mut Files) -> Result<()> {
             .with_context(|| format!("missing manifest resource {path}"))?;
         let media = attr(item, "media-type")?;
         let props = item.attribute("properties").unwrap_or("");
-        if props.split_whitespace().any(|p| p == "nav") {
+        let is_nav = props.split_whitespace().any(|p| p == "nav");
+        if is_nav {
             nav += 1;
+            ensure!(
+                media == "application/xhtml+xml",
+                "navigation item must be XHTML"
+            );
         }
         if media == "application/xhtml+xml" {
             xhtml_ids.insert(id);
             let page = parse(std::str::from_utf8(bytes)?, &path)?;
+            if is_nav {
+                ensure!(
+                    page.root_element()
+                        .has_tag_name(("http://www.w3.org/1999/xhtml", "html")),
+                    "navigation resource must be an XHTML document"
+                );
+            }
             let has_math = page.descendants().any(|n| n.has_tag_name((MATH, "math")));
             let has_property = props.split_whitespace().any(|p| p == "mathml");
             if has_math && !has_property {
@@ -400,8 +412,12 @@ fn repair(files: &mut Files) -> Result<()> {
     ensure!(spine_count > 0, "empty spine");
     let unique = attr(root, "unique-identifier")?;
     ensure!(
-        ids.get(unique).is_some_and(|n| n.len() == 1),
-        "invalid package identifier"
+        ids.get(unique)
+            .is_some_and(|nodes| matches!(nodes.as_slice(), [identifier]
+            if identifier.parent() == Some(metadata)
+                && identifier.has_tag_name(("http://purl.org/dc/elements/1.1/", "identifier"))
+                && identifier.text().is_some_and(|text| !text.trim().is_empty()))),
+        "package unique-identifier must reference a nonempty DC identifier"
     );
     let output = apply(source, edits)?;
     parse(&output, &opf_name)?;

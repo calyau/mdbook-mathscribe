@@ -52,8 +52,9 @@ mdbook-mathscribe finish-epub \
 Open `$WORK/book/book/html/index.html` and `$WORK/finished.epub`. The
 renderer produces the raw archive under `book/epub`. Finishing creates a
 new file and refuses to overwrite an existing path. It repairs the pinned
-renderer's metadata and MathML declarations after checking package structure.
-Run EPUBCheck 5.4.0 on the finished archive if available. The raw renderer
+renderer's metadata and MathML declarations with bounded structural checks.
+Run EPUBCheck 5.4.0 on the finished archive for independent conformance
+evidence. The finishing command does not perform full EPUB schema validation. The raw renderer
 archive requires finishing before distribution.
 
 The companion chapter provides a copyable Rust listing in both editions.

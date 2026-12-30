@@ -1,10 +1,10 @@
 use std::{
     fs,
-    io::{Cursor, Read},
+    io::{Cursor, Read, Write},
     path::{Path, PathBuf},
     process::Command,
 };
-use zip::ZipArchive;
+use zip::{CompressionMethod, ZipArchive, ZipWriter, write::SimpleFileOptions};
 
 struct Temp(PathBuf);
 impl Temp {
@@ -68,6 +68,73 @@ fn table(page: &str) -> &str {
     let start = page.find("<table>").unwrap();
     let end = page[start..].find("</table>").unwrap() + start + "</table>".len();
     &page[start..end]
+}
+
+// Mutate only the relevant XML attribute/text in an actual renderer archive.
+fn corrupt(input: &Path, output: &Path, mutation: &str) {
+    let mut archive = ZipArchive::new(Cursor::new(fs::read(input).unwrap())).unwrap();
+    let mut zip = ZipWriter::new(Cursor::new(Vec::new()));
+    for i in 0..archive.len() {
+        let mut entry = archive.by_index(i).unwrap();
+        let name = entry.name().to_owned();
+        let mut bytes = Vec::new();
+        entry.read_to_end(&mut bytes).unwrap();
+        if name == "OEBPS/content.opf" && mutation != "nav-not-xhtml" {
+            let mut xml = String::from_utf8(bytes).unwrap();
+            let doc = roxmltree::Document::parse(&xml).unwrap();
+            let range = match mutation {
+                "unique-nav" => doc
+                    .root_element()
+                    .attributes()
+                    .find(|a| a.name() == "unique-identifier")
+                    .unwrap()
+                    .range_value(),
+                "nav-media" => doc
+                    .descendants()
+                    .find(|n| {
+                        n.attribute("properties")
+                            .is_some_and(|p| p.split_whitespace().any(|v| v == "nav"))
+                    })
+                    .unwrap()
+                    .attributes()
+                    .find(|a| a.name() == "media-type")
+                    .unwrap()
+                    .range_value(),
+                "empty-id" => doc
+                    .descendants()
+                    .find(|n| n.has_tag_name(("http://purl.org/dc/elements/1.1/", "identifier")))
+                    .unwrap()
+                    .first_child()
+                    .unwrap()
+                    .range(),
+                "wrong-id-type" => doc
+                    .descendants()
+                    .find(|n| n.has_tag_name(("http://purl.org/dc/elements/1.1/", "identifier")))
+                    .unwrap()
+                    .range(),
+                _ => panic!("unknown test mutation"),
+            };
+            let replacement = match mutation {
+                "unique-nav" => "nav",
+                "nav-media" => "text/plain",
+                "empty-id" => "  ",
+                "wrong-id-type" => r#"<dc:language id="epub-id-1">en</dc:language>"#,
+                _ => unreachable!(),
+            };
+            xml.replace_range(range, replacement);
+            bytes = xml.into_bytes();
+        } else if name == "OEBPS/nav.xhtml" && mutation == "nav-not-xhtml" {
+            bytes = b"<root/>".to_vec();
+        }
+        let options = SimpleFileOptions::default().compression_method(if name == "mimetype" {
+            CompressionMethod::Stored
+        } else {
+            CompressionMethod::Deflated
+        });
+        zip.start_file(name, options).unwrap();
+        zip.write_all(&bytes).unwrap();
+    }
+    fs::write(output, zip.finish().unwrap().into_inner()).unwrap();
 }
 
 fn finish(input: &Path, output: &Path) -> std::process::Output {
@@ -162,6 +229,34 @@ fn real_editions_rebuild_from_changed_source_and_input() {
         (html, page)
     };
     let baseline = build("base");
+    let raw = temp.0.join("base/epub/Between the harmonics.epub");
+    for mutation in [
+        "unique-nav",
+        "nav-media",
+        "empty-id",
+        "wrong-id-type",
+        "nav-not-xhtml",
+    ] {
+        let bad = temp.0.join(format!("{mutation}.epub"));
+        let output = temp.0.join(format!("{mutation}-out.epub"));
+        corrupt(&raw, &bad, mutation);
+        let original = fs::read(&bad).unwrap();
+        let result = finish(&bad, &output);
+        assert!(!result.status.success(), "accepted {mutation}");
+        let expected = match mutation {
+            "nav-media" => "navigation item must be XHTML",
+            "nav-not-xhtml" => "navigation resource must be an XHTML document",
+            _ => "package unique-identifier must reference a nonempty DC identifier",
+        };
+        assert!(
+            String::from_utf8_lossy(&result.stderr).contains(expected),
+            "{mutation}: {}",
+            String::from_utf8_lossy(&result.stderr)
+        );
+        assert!(result.stdout.is_empty() && !output.exists(), "{mutation}");
+        assert_eq!(original, fs::read(&bad).unwrap());
+    }
+
     assert!(baseline.1.contains("<mo>=</mo><mn>17</mn>"));
     assert!(baseline.1.contains("<mn>98.95</mn>"));
     let base_readings = readings(&baseline.1);
