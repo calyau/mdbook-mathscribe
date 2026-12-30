@@ -1,11 +1,11 @@
 # Publishing mathematical explanations in mdBook
 
-**Project 01 · v1.2 · Authoring decisions recorded · 30 December 2026**
+**Project 01 · v1.3 · Arc 01 active · 30 December 2026**
 
 | Field | Value |
 |---|---|
 | project | `project01-mathematical-publishing` |
-| status | Planned. No active arc, issued assignment or accepted implementation. |
+| status | Active: Arc 01 in authorized Autonomous Mode. Arc 02 and Arc 03 remain unopened. |
 | depends-on | Mathscribe 0.1.0, an mdBook host and, for EPUB, a tested renderer and reader. See [compatibility](design.md#compatibility-and-distribution). |
 | blocks | The first documented, independently reproducible mathematical publishing workflow for OTH |
 | related | calyau/mathscribe Project 01, calyau/mdbook-plotters Project 01, music-comp/mdbook-fermata, cnbb/open-tone-harmony Chapter 65 |
@@ -111,8 +111,23 @@ Use the [core skill](https://github.com/calyau/mathscribe/blob/d11eb10090bcd088b
 
 Duncan requested a planning review and preparation for exercising the completed library in a book. Sofie (CDC) reviewed the draft, reconciled the API and assembled a disposable rendering rehearsal. The two-contributor workflow remains the default. CDC prepares plans and independently reviews CC’s implementation. Duncan relays assignments and retains scope, integration, release and final acceptance decisions. No implementer is assigned by this revision. When the design and first arc are agreed, open the arc plan, ledger and first slice in this planning worktree. Keep executable deliverables and user docs in source, preserve issued prompts and record independent checks in `cdc-verification.md`. Require fresh composition evidence at arc and project scale. Keep disputed changes open for Duncan. The rehearsal does not close a row or authorise an implementation run.
 
+## Arc 01 execution authorization
+
+Duncan requested: “let’s commit and push the planning branch, and then let’s dive into Arc 01 in Autonomous Mode, same models and settings as we used for mathscribe, all the way through without pausing unless we hit issues”. Planning v1.2 was committed and pushed at `bd7c41bcfb13d8ac68229c36c5456b7c81e6124b` before execution. This supersedes the founding human-relay/no-implementer wording above for local Arc 01 execution only.
+
+| Role | Approved provider/model/settings | Actual context and ownership |
+|---|---|---|
+| CDC | OpenAI gpt-6.1-sol, high | `/root/cdc`: planning/index owner and independent slice verifier |
+| CC | OpenAI gpt-6-luna, high | Fresh implementing context; sole source/index mutation owner during assignments |
+| Independent composition CDC | OpenAI gpt-6.1-sol, high | Fresh context at arc gate; records `cdc-verification.md` |
+
+These are the explicit Mathscribe settings Duncan carried forward; their source is `../mathscribe/.worktrees/planning/project01-calculations/project-plan.md`, Arc 01 authorization. Two-Contributor Workflow, Autonomous/Expedited execution, local commits, preserved numbered prompts, independent slice checks, five-iteration limit and slice/arc retrospectives apply. Dedicated source worktree `.worktrees/arc01`, branch `feature/first-equation`, starts from clean main `5bacc9cbe7d8ae73c3539d99c91197bdf8100143`. Canonical planning remains `.worktrees/planning` on orphan `planning`. Local changes trigger no external CI. Further push, PR, merge, publication, default-branch edits and Arc 02 are outside authority.
+
+Preflight refreshed the stale dependency availability assumption: cached registry `mathscribe =0.1.0` is now published and its `.cargo_vcs_info.json` identifies `d11eb10090bcd088b8a8013c26255ede0318c147`. Use the registry dependency and offline Cargo directly; no sibling path patch is needed. Rust `+1.95.0`; host `/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook` is verified v0.5.4. Scope remains the v1.2 Arc 01 outcome; discovery details are selected at arc opening in the arc plan. Main and other repositories remain protected.
+
 ## Version History
 
 - v1.0 · 2026-12-29 · Initial roadmap from the OTH authoring experiments. See the [project ledger](ledger.md).
 - v1.1 · 2026-12-30 · Reviewed the original vision against Mathscribe 0.1.0 and real mdBook builds. Replaced the assumed core reader and untyped shorthand in the proposal, specified the three arcs’ inputs and exits, retained the sibling requirement and added measurable coverage. No implementation or acceptance status changed.
 - v1.2 · 2026-12-30 · Recorded Duncan’s authoring decisions, the CLI proposals and the guide and skill deliverables. Added prospective checks P12–P15. No arc opened or acceptance granted.
+- v1.3 · 2026-12-30 · Arc 01 opening: recorded Duncan’s Autonomous Mode endpoint, carried-forward role settings, dedicated feature worktree and verified published dependency; no roadmap expansion.

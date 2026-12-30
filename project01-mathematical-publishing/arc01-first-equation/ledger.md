@@ -1,0 +1,8 @@
+| ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
+|---|---|---|---|---|---|---|---|
+| A1 | Slice 01 independently closed | Slice 01 ledger and CDC review | correctness-grade | Arc 01 | open | | |
+| A2 | Slice 02 independently closed | Slice 02 ledger and CDC review | correctness-grade | Arc 01 | open | | |
+| A3 | Generated and external C2 equations compose in nested real HTML book | Fresh consuming mdBook build and MathML inspection | correctness-grade | Arc 01 | open | | |
+| A4 | Unified directory scope, forward references and extraction/promotion work without shadowing | Composition success and collision controls | correctness-grade | Arc 01 | open | | |
+| A5 | Protocol, containment, literal preservation and author route survive composition | Actual subprocess, hostile-path controls and guide/skill replay | correctness-grade | Arc 01 | open | | |
+| A6 | Fresh independent composition gate, retrospectives and honest project bubble-up | Independent CDC review and close documents | correctness-grade | Arc 01 | open | | |
