@@ -1,6 +1,6 @@
 # Slice 02 · Scoped definitions and external data
 
-**v1.0 · Open · 30 December 2026**
+**v1.0 · Closed locally · 30 December 2026**
 
 Current assignment: `cc-prompt.md`. Source `.worktrees/arc01` on `feature/first-equation`, clean accepted baseline `f70d3c4c01549d5707cb9ed9d5505bbdd0d77258`. Same explicitly approved CC/CDC settings and Two-Contributor Autonomous/Expedited authority as project/arc. CC owns source and index during assignment and writes this slice’s closing report; CDC owns other planning and independently reviews.
 

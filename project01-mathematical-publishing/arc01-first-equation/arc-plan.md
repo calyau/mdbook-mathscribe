@@ -1,6 +1,6 @@
 # Arc 01 · One equation in a real book
 
-**v1.1 · Slice 02 active · 30 December 2026**
+**v1.2 · Fresh composition gate pending · 30 December 2026**
 
 Deliver the project roadmap’s Rust preprocessor, a documented `book.toml` entry and nested HTML specimen, first for generated data and then for embedded/file-backed C2. Equations use Mathscribe’s native MathML. Definitions disappear while unrelated bytes and chapter metadata remain intact. Physical directories govern visibility independently of narrative order.
 
@@ -30,7 +30,7 @@ Two cohesive slices retain implementation/review headroom. Each has a separate l
 
 ## Current execution
 
-Slice 01 is independently closed at source `f70d3c4`; its retrospective preserves an intake-order lapse and a targeted pre-edit follow-through for Slice 02. No decomposition or scope change. Slice 02 now owns the remaining embedded/C2 increment. Source/index ownership returns to CC at its next dispatch.
+Slice 01 is independently closed at source `f70d3c4`; its retrospective preserves an intake-order lapse and a targeted pre-edit follow-through for Slice 02. No decomposition or scope change. Slice 02 is independently closed at `fcf5fa4`. Source mutation ownership has returned to CDC; source is frozen for fresh composition review. All child retrospectives are complete. No next arc is authorized.
 
 ## Composition and exit
 
@@ -41,3 +41,15 @@ Run actual subprocess checks and a fresh external consuming book with the known 
 - v1.0 · 2026-12-30 · Opened under Duncan’s Arc 01 authorization; selected documented discovery/configuration details and two usable increments without changing the v1.2 roadmap.
 
 - v1.1 · 2026-12-30 · Slice 01 independently closed and Slice 02 opened; retained original two-slice scope after bubble-up review.
+
+- v1.2 · 2026-12-30 · Slice 02 independently closed; assembled full composition and retrospectives for the fresh gate without changing the original scope.
+
+## Independent composition assignment · issued 30 December 2026
+
+Assigned reviewer: fresh OpenAI gpt-6.1-sol high context, separate from CDC assembler and CC author. Review source `fcf5fa49e72ca7f880e8e415817323c5cd2c56cd` from clean `feature/first-equation` in `.worktrees/arc01`, planning current gate packet. Read planning-root AGENTS, project plan/ledger, applicable design sections (opening checks, visibility, definition/equation fences, errors and implementation boundaries), this whole arc plan/ledger/closing report/retrospective and both child ledgers/verification/retrospective records. Inspect all source implementation, tests, manifest/lock dependency origins, user guides/skill and example; JSON fixture coverage is whole-file identity/ingestion plus schema projection rather than prose reading.
+
+Load collaboration-framework, project-management and code-review entrypoints plus applicable independent-composition/Autonomous contracts and Rust guidance. Keep source review change-focused and apply the original Arc 01 scope; later inline operations, caches, CLI, EPUB, release packaging and sibling composition are not acceptance requirements here. Do not implement repairs, change source/index, mutate ledgers or manufacture a CRC role. You own only arc `cdc-verification.md`; CDC retains planning/index ownership and will reconcile your judgment. Report material findings before changing acceptance; source stays frozen until verdict.
+
+Independently run Rust fmt/check/test/strict Clippy with Rust +1.95.0 and offline locked registry dependencies. The real-host test accepts MDBOOK_054; known 0.5.4 executable is `/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook` (default PATH mdbook is 0.4.52). Use a fresh external consuming book with actual current plugin binary/installed source: generated and C2 MathML structure/operands, original listing, visible definition-page prose, extraction/promotion with unchanged references, forward/reversed order, collision and disjoint ID controls, containment/private input and atomic failure behavior. At least one fresh assembled real-host demonstration is mandatory; child records alone do not close A3–A5. Follow actual guide/skill paths rather than copied summaries. Inspect complete reader HTML/MathML at relevant nodes; no EPUB/visual-reader claim is needed now.
+
+Write arc `cdc-verification.md` identifying actual reviewer context/model setting, exact source/planning state, scope read, commands/results, A1–A6 row walk, direct versus retained evidence, findings, honest bubble-up verdict and remaining boundaries. Mark overall accepted only if the current Arc 01 capability composes. If material issues remain, keep gate open and return actionable source-grounded findings to CDC; no self-repair or scope reduction. No push, merge, publication, main edit or Arc 02. Repo/build writes require require_escalated; temporary scratch roots under /tmp are available. Independent tests may write only their owned disposable build/temp roots. Return a concise verdict and record path.
