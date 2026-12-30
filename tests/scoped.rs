@@ -959,3 +959,668 @@ fn real_host_preserves_explicit_and_implicit_link_targets() {
     }
     assert!(html.contains("href=\"mailto:person@example.org\""));
 }
+
+fn fence(kind: &str, body: &str) -> String {
+    format!("\n```mathscribe,{kind}\n{body}\n```\n")
+}
+fn xml_block<'a>(source: &'a str, open: &str, close: &str) -> &'a str {
+    let start = source.find(open).unwrap();
+    let end = start + source[start..].find(close).unwrap() + close.len();
+    &source[start..end]
+}
+fn table_rows(source: &str) -> Vec<(i64, Vec<String>)> {
+    let doc = roxmltree::Document::parse(xml_block(source, "<table>", "</table>")).unwrap();
+    let root = doc.root_element();
+    assert!(root.children().any(|n| n.has_tag_name("caption")));
+    for h in root
+        .descendants()
+        .filter(|n| n.has_tag_name("thead"))
+        .flat_map(|n| n.descendants())
+        .filter(|n| n.has_tag_name("th"))
+    {
+        assert_eq!(h.attribute("scope"), Some("col"));
+    }
+    root.descendants()
+        .filter(|n| n.has_tag_name("tr") && n.attribute("data-coordinate").is_some())
+        .map(|n| {
+            let coordinate = n.attribute("data-coordinate").unwrap().parse().unwrap();
+            let cells = n
+                .children()
+                .filter(|n| n.is_element())
+                .map(|n| n.text().unwrap_or_default().to_owned())
+                .collect();
+            (coordinate, cells)
+        })
+        .collect()
+}
+
+#[test]
+fn publication_domains_match_independent_logarithmic_oracles() {
+    use mathscribe::{CoordinateRange, NumericColumn, TableColumn};
+    let t = Temp::new();
+    t.write("src/part1/data/c2.json", C2);
+    let definition = t.chapter("part1/definition.md", &define(body()));
+    let ideal = include_str!("../examples/between-the-harmonics/src/part1/maths/ideal.toml");
+    t.write("src/part1/maths/ideal.toml", ideal);
+    let raw = fence(
+        "table",
+        "calculation='harmonics'\ncaption='Raw'\ncolumns=['coordinate','field:frequency_hz','field:midi.number']\nprecision=15",
+    );
+    let mixed = fence(
+        "table",
+        "calculation='harmonics'\ncaption='Mixed'\ncolumns=['coordinate','field:frequency_hz','column:interval']\nprecision=15",
+    );
+    let generated = fence(
+        "table",
+        "calculation='ideal'\ncaption='Ideal'\ncolumns=['coordinate','column:interval']\nprecision=15",
+    );
+    let page = t.chapter("part1/views.md", &(raw + &mixed + &generated));
+    let result = ok(&t.request(vec![page, definition], None));
+    let html = content(&result, 0);
+    let tables: Vec<_> = html
+        .match_indices("<table>")
+        .map(|(i, _)| table_rows(&html[i..]))
+        .collect();
+    let data: serde_json::Value = serde_json::from_str(C2).unwrap();
+    let rows = data["series"].as_array().unwrap();
+    assert_eq!(rows.len(), 33);
+    assert_eq!(tables[0].len(), 33);
+    for ((coordinate, cells), row) in tables[0].iter().zip(rows) {
+        assert_eq!(*coordinate, row["partial"].as_i64().unwrap());
+        assert!(
+            (cells[1].parse::<f64>().unwrap() - row["frequency_hz"].as_f64().unwrap()).abs() < 1e-9
+        );
+        assert_eq!(
+            cells[2].parse::<i64>().unwrap(),
+            row["midi"]["number"].as_i64().unwrap()
+        );
+    }
+    assert_eq!(tables[1].len(), 32);
+    for ((coordinate, cells), pair) in tables[1].iter().zip(rows.windows(2)) {
+        assert_eq!(*coordinate, pair[0]["partial"].as_i64().unwrap());
+        let expected = 1200.0
+            * (pair[1]["frequency_hz"].as_f64().unwrap()
+                / pair[0]["frequency_hz"].as_f64().unwrap())
+            .ln()
+            / 2.0_f64.ln();
+        let actual = cells[2]
+            .strip_suffix(" cents")
+            .unwrap()
+            .parse::<f64>()
+            .unwrap();
+        assert!(
+            (actual - expected).abs() < 1e-9,
+            "{coordinate}: {actual} != {expected}"
+        );
+    }
+    assert_eq!(tables[2].len(), 128);
+    for (coordinate, cells) in &tables[2] {
+        let expected =
+            1200.0 * ((*coordinate as f64 + 1.0) / *coordinate as f64).ln() / 2.0_f64.ln();
+        let actual = cells[1]
+            .strip_suffix(" cents")
+            .unwrap()
+            .parse::<f64>()
+            .unwrap();
+        assert!(
+            (actual - expected).abs() < 1e-9,
+            "{coordinate}: {actual} != {expected}"
+        );
+    }
+    // The same public domains and global annotation independently constrain clipping.
+    let doc = mathscribe::Document::parse("ideal.toml", ideal).unwrap();
+    let run = doc.evaluate_generated(&[]).unwrap();
+    let p = run.publication();
+    let range = Some(CoordinateRange::new(20, 24).unwrap());
+    let table = p
+        .table(
+            &[TableColumn::Coordinate, TableColumn::Column("interval")],
+            range,
+        )
+        .unwrap();
+    let series = p.series(NumericColumn::Column("interval"), range).unwrap();
+    let annotation = p
+        .annotation("first-below", NumericColumn::Column("interval"), range)
+        .unwrap();
+    assert_eq!(table.domain(), series.domain());
+    assert_eq!(table.domain().len(), 128);
+    assert_eq!(table.rows().len(), 5);
+    assert_eq!(annotation.matched().coordinate(), 17);
+    assert!(!annotation.visible());
+}
+
+#[test]
+fn publication_failures_and_empty_selection_are_distinct() {
+    let t = Temp::new();
+    t.write("src/part1/data/c2.json", C2);
+    let def = t.chapter(
+        "part1/definition.md",
+        &define(&body().replace("threshold = 100", "threshold = 0")),
+    );
+    let positive = [
+        fence("selection", "calculation='harmonics'\nselection='first-below'\nlatex=true"),
+        fence("table", "calculation='harmonics'\ncaption='Empty'\ncolumns=['coordinate','column:interval']\nrange=[50,60]"),
+    ].concat();
+    let page = t.chapter("part1/views.md", &positive);
+    let result = ok(&t.request(vec![page, def.clone()], None));
+    let html = content(&result, 0);
+    assert!(html.contains("no match in D") && html.contains("No rows in this range."));
+    assert!(table_rows(html).is_empty());
+    for (kind, body, expected) in [
+        (
+            "worked-example",
+            "calculation='harmonics'\nexpression='interval'\nat='first-below'",
+            "use a selection display",
+        ),
+        (
+            "worked-example",
+            "calculation='harmonics'\nexpression='interval'\nat='missing'",
+            "unknown selection",
+        ),
+        (
+            "worked-example",
+            "calculation='harmonics'\nexpression='interval'\nat=33",
+            "coordinate",
+        ),
+        (
+            "worked-example",
+            "calculation='harmonics'\nexpression='interval'\nat='17'",
+            "unquoted integer",
+        ),
+        (
+            "worked-example",
+            "calculation='harmonics'\nexpression='interval'\nat=17.5",
+            "invalid worked-example TOML",
+        ),
+        (
+            "worked-example",
+            "calculation='harmonics'\nexpression='interval'\nat=17\nprecision=16",
+            "precision",
+        ),
+        (
+            "selection",
+            "calculation='harmonics'\nselection='missing'",
+            "missing",
+        ),
+        (
+            "equation",
+            "calculation='harmonics'\nexpression='interval'\nprecision=2",
+            "unknown field",
+        ),
+        (
+            "equation",
+            "calculation='harmonics'\nexpression='interval'\nlatex='true'",
+            "invalid equation TOML",
+        ),
+        (
+            "table",
+            "calculation='harmonics'\ncaption='X'\ncolumns=['result:interval']",
+            "invalid table column",
+        ),
+        (
+            "table",
+            "calculation='harmonics'\ncaption='X'\ncolumns=['column:missing']",
+            "missing",
+        ),
+        (
+            "table",
+            "calculation='harmonics'\ncaption='X'\ncolumns=['coordinate']\nrange=[2,1]",
+            "range",
+        ),
+        (
+            "table",
+            "calculation='harmonics'\ncaption='X'\ncolumns=['coordinate']\nrange=[1,2,3]",
+            "range",
+        ),
+        (
+            "table",
+            "calculation='harmonics'\ncaption='X'\ncolumns=['coordinate']\nrange=[1.5,2]",
+            "invalid table TOML",
+        ),
+        (
+            "provenance",
+            "calculation='harmonics'\nlatex=true",
+            "unknown field",
+        ),
+    ] {
+        let page = t.chapter("part1/views.md", &fence(kind, body));
+        let request = t.request(vec![page, def.clone()], None);
+        let out = run(&request);
+        assert!(!out.status.success(), "unexpected success: {kind} {body}");
+        let error = fail(&request, expected);
+        assert!(
+            error.contains("part1/views.md") && error.contains("html"),
+            "{error}"
+        );
+    }
+}
+
+struct FixtureResolver;
+impl mathscribe::DataResolver for FixtureResolver {
+    type Error = mathscribe::DataError;
+    fn resolve(
+        &mut self,
+        _: &mathscribe::DataRequest,
+    ) -> Result<mathscribe::InputSource, Self::Error> {
+        mathscribe::InputSource::new("part1/data/c2.json", "unversioned", "json", C2.as_bytes())
+    }
+}
+
+fn definition_fields(html: &str) -> std::collections::BTreeMap<String, String> {
+    let doc = roxmltree::Document::parse(xml_block(html, "<dl>", "</dl>")).unwrap();
+    let mut fields = std::collections::BTreeMap::new();
+    let mut children = doc.root_element().children().filter(|n| n.is_element());
+    while let Some(label) = children.next() {
+        assert!(label.has_tag_name("dt"));
+        let value = children.next().unwrap();
+        assert!(value.has_tag_name("dd"));
+        fields.insert(
+            label.text().unwrap().into(),
+            value.text().unwrap_or_default().into(),
+        );
+    }
+    fields
+}
+
+#[test]
+fn publication_math_and_provenance_share_the_captured_run() {
+    use mathscribe::{DisplaySettings, Document};
+    let t = Temp::new();
+    t.write("src/part1/data/c2.json", C2);
+    let def = t.chapter("part1/definition.md", &define(body()));
+    let mut source = String::new();
+    for variant in ["", "variant='narrow'"] {
+        for (kind, options) in [
+            ("equation", "expression='interval'\nlatex=true"),
+            (
+                "worked-example",
+                "expression='interval'\nat='first-below'\nprecision=6\nlatex=true",
+            ),
+            ("selection", "selection='first-below'\nlatex=true"),
+            ("provenance", "precision=6"),
+        ] {
+            source.push_str(&fence(
+                kind,
+                &format!("calculation='harmonics'\n{options}\n{variant}"),
+            ));
+        }
+    }
+    let page = t.chapter("part1/views.md", &source);
+    let mut request = t.request(vec![page, def], None);
+    request[0]["config"]["preprocessor"] =
+        serde_json::json!({"mathscribe":{"variants":{"narrow":{"threshold":90}}}});
+    let result = ok(&request);
+    let html = content(&result, 0);
+    let maths: Vec<_> = html
+        .match_indices("<math ")
+        .map(|(i, _)| xml_block(&html[i..], "<math ", "</math>"))
+        .collect();
+    let codes: Vec<_> = html
+        .match_indices("<pre><code>")
+        .map(|(i, _)| {
+            let doc =
+                roxmltree::Document::parse(xml_block(&html[i..], "<pre><code>", "</pre>")).unwrap();
+            doc.root_element()
+                .first_element_child()
+                .unwrap()
+                .text()
+                .unwrap()
+                .to_owned()
+        })
+        .collect();
+    assert_eq!(maths.len(), 6);
+    assert_eq!(codes.len(), 6);
+    let doc = Document::parse("part1/definition.md", body()).unwrap();
+    let base = doc.evaluate(&mut FixtureResolver, &[]).unwrap();
+    for (offset, threshold, coordinate) in [(0, 100.0, 17), (3, 90.0, 19)] {
+        let run = base.replay(&[("threshold", threshold)]).unwrap();
+        for (index, precision) in [(0, 2), (1, 6), (2, 2)] {
+            let view = run.with_display_settings(DisplaySettings::new(precision).unwrap());
+            let p = view.publication();
+            let m = match index {
+                0 => p.equation("interval").unwrap(),
+                1 => p.worked("interval", coordinate).unwrap(),
+                _ => p.selection("first-below").unwrap(),
+            };
+            assert_eq!(maths[offset + index], m.mathml());
+            assert_eq!(codes[offset + index], m.latex());
+        }
+    }
+    let provenance: Vec<_> = html
+        .match_indices("<dl>")
+        .map(|(i, _)| definition_fields(&html[i..]))
+        .collect();
+    assert_eq!(provenance.len(), 2);
+    for (fields, threshold) in provenance.iter().zip([100.0, 90.0]) {
+        let run = base
+            .replay(&[("threshold", threshold)])
+            .unwrap()
+            .with_display_settings(DisplaySettings::new(6).unwrap());
+        let p = run.provenance();
+        assert_eq!(fields["Document"], p.document_id());
+        assert_eq!(fields["Location"], "part1/definition.md");
+        assert_eq!(fields["Source SHA-256"], p.source_sha256());
+        assert_eq!(fields["Input SHA-256"], p.input().sha256());
+        assert_eq!(fields["Input ID"], "part1/data/c2.json");
+        assert_eq!(fields["Display precision"], "6");
+        assert_eq!(fields["Run identity"], p.identity());
+        assert_eq!(fields["Parameters"], format!("threshold = {threshold}"));
+    }
+}
+
+#[test]
+fn edited_source_moves_views_without_changing_fixed_rows() {
+    let t = Temp::new();
+    t.write("src/part1/data/c2.json", C2);
+    let source = [
+        "{{#ms harmonics::first-below coordinate}}".to_owned(),
+        fence("worked-example", "calculation='harmonics'\nexpression='interval'\nat='first-below'\nlatex=true"),
+        fence("selection", "calculation='harmonics'\nselection='first-below'"),
+        fence("table", "calculation='harmonics'\ncaption='Fixed'\ncolumns=['coordinate','column:interval']\nrange=[16,19]"),
+        fence("table", "calculation='harmonics'\ncaption='All intervals'\ncolumns=['coordinate','field:frequency_hz','column:interval']\nprecision=15"),
+        fence("table", "calculation='harmonics'\ncaption='All observations'\ncolumns=['coordinate','field:frequency_hz','field:midi.number']\nprecision=15"),
+        fence("equation", "calculation='harmonics'\nexpression='interval'"),
+        fence("provenance", "calculation='harmonics'"),
+    ].concat();
+    let page = t.chapter("part1/views.md", &source);
+    let original = t.chapter("part1/definition.md", &define(body()));
+    let before = ok(&t.request(vec![page.clone(), original], None));
+    let edited = t.chapter(
+        "part1/definition.md",
+        &define(&body().replace("threshold = 100", "threshold = 90")),
+    );
+    let after = ok(&t.request(vec![page, edited], None));
+    let a = content(&before, 0);
+    let b = content(&after, 0);
+    assert_eq!(values(a), ["17"]);
+    assert_eq!(values(b), ["19"]);
+    let all_tables = |s: &str| {
+        s.match_indices("<table>")
+            .map(|(i, _)| table_rows(&s[i..]))
+            .collect::<Vec<_>>()
+    };
+    let ta = all_tables(a);
+    let tb = all_tables(b);
+    assert_eq!(ta, tb);
+    assert_eq!(ta.iter().map(Vec::len).collect::<Vec<_>>(), [4, 32, 33]);
+    assert!(a.contains("1111.908652527544") && a.contains("1177.3150438526939"));
+    assert!(b.contains("1242.7214351778434") && b.contains("1308.1278265029932"));
+    let equations = |s: &str| {
+        s.match_indices("<math ")
+            .map(|(i, _)| xml_block(&s[i..], "<math ", "</math>").to_owned())
+            .collect::<Vec<_>>()
+    };
+    let ma = equations(a);
+    let mb = equations(b);
+    assert_ne!(ma[0], mb[0]);
+    assert_ne!(ma[1], mb[1]);
+    assert_eq!(ma[2], mb[2]);
+    let pa = definition_fields(a);
+    let pb = definition_fields(b);
+    assert_ne!(pa["Source SHA-256"], pb["Source SHA-256"]);
+    assert_ne!(pa["Run identity"], pb["Run identity"]);
+    assert_eq!(pa["Input SHA-256"], pb["Input SHA-256"]);
+}
+
+#[test]
+fn real_host_exercise_book_views_and_literal_routes() {
+    let t = Temp::new();
+    let example = Path::new(env!("CARGO_MANIFEST_DIR")).join("examples/between-the-harmonics");
+    let book = t.0.join("book");
+    copy_tree(&example, &book);
+    let page = book.join("src/part1/second.md");
+    let mut source = fs::read_to_string(&page).unwrap();
+    // LinksPreprocessor consumes one backslash on the way to the plugin.
+    source.push_str("\nLiteral routes: \\\\{{#ms unknown param:x}} and `{{#ms unknown param:x}}`.\n\n````markdown\n```mathscribe,selection\nselection='unknown'\n```\n````\n");
+    fs::write(page, source).unwrap();
+    let host = std::env::var_os("MDBOOK_054")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| {
+            PathBuf::from("/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook")
+        });
+    let bin = Path::new(env!("CARGO_BIN_EXE_mdbook-mathscribe"))
+        .parent()
+        .unwrap();
+    let path = std::env::join_paths(
+        std::iter::once(bin.to_owned())
+            .chain(std::env::split_paths(&std::env::var_os("PATH").unwrap())),
+    )
+    .unwrap();
+    let output = Command::new(host)
+        .arg("build")
+        .arg(&book)
+        .arg("--dest-dir")
+        .arg(t.0.join("html"))
+        .env("PATH", path)
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let read = |p: &str| fs::read_to_string(t.0.join("html").join(p)).unwrap();
+    let first = read("part1/second.html");
+    assert!(first.contains("{{#ms unknown param:x}}"));
+    assert!(first.contains("mathscribe,selection"));
+    assert!(first.contains("pairs/index.html"));
+    assert!(values(&first).starts_with(&[
+        "100".into(),
+        "17".into(),
+        "18".into(),
+        "98.95 cents".into()
+    ]));
+    let rows = table_rows(&first);
+    assert_eq!(
+        rows.iter().map(|r| r.0).collect::<Vec<_>>(),
+        [16, 17, 18, 19]
+    );
+    let pairs = read("part1/pairs/index.html");
+    assert!(values(&pairs).starts_with(&[
+        "22".into(),
+        "23".into(),
+        "F♯6".into(),
+        "90".into(),
+        "76.96 cents".into()
+    ]));
+    let rows = table_rows(&pairs);
+    assert_eq!(
+        rows.iter().map(|r| r.0).collect::<Vec<_>>(),
+        [20, 21, 22, 23, 24]
+    );
+    let data: serde_json::Value = serde_json::from_str(C2).unwrap();
+    let f24 = data["series"][23]["frequency_hz"].as_f64().unwrap();
+    let f25 = data["series"][24]["frequency_hz"].as_f64().unwrap();
+    let expected = 1200.0 * (f25 / f24).ln() / 2.0_f64.ln();
+    assert_eq!(rows[4].1[3], format!("{expected:.2} cents"));
+    let precision = read("part1/precision.html");
+    assert_eq!(
+        values(&precision),
+        [
+            "98.95 cents",
+            "98.953",
+            "98.954592 cents",
+            "18",
+            "18",
+            "18",
+            "18"
+        ]
+    );
+    assert_eq!(definition_fields(&precision)["Display precision"], "6");
+    let beyond = read("part1/beyond.html");
+    let tables: Vec<_> = beyond
+        .match_indices("<table>")
+        .map(|(i, _)| table_rows(&beyond[i..]))
+        .collect();
+    assert_eq!(tables[0][0].0, 33);
+    assert_eq!(
+        tables[1].iter().map(|r| r.0).collect::<Vec<_>>(),
+        [127, 128]
+    );
+    assert_eq!(tables[2].iter().map(|r| r.0).collect::<Vec<_>>(), [127]);
+    let p = definition_fields(&beyond);
+    assert_eq!(p["Input"], "generated");
+    assert!(p["Generated domain"].contains("count 128"));
+    let successor = fs::read_to_string(book.join("src/part1/beyond.md")).unwrap()
+        + "\n```mathscribe,worked-example\ncalculation='successor'\nexpression='interval'\nat=128\n```\n";
+    fs::write(book.join("src/part1/beyond.md"), successor).unwrap();
+    let host = std::env::var_os("MDBOOK_054")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| {
+            PathBuf::from("/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook")
+        });
+    let path = std::env::join_paths(
+        std::iter::once(bin.to_owned())
+            .chain(std::env::split_paths(&std::env::var_os("PATH").unwrap())),
+    )
+    .unwrap();
+    let failure = Command::new(host)
+        .arg("build")
+        .arg(&book)
+        .arg("--dest-dir")
+        .arg(t.0.join("failed-html"))
+        .env("PATH", path)
+        .output()
+        .unwrap();
+    assert!(!failure.status.success());
+    assert!(String::from_utf8_lossy(&failure.stderr).contains("128"));
+}
+
+#[test]
+fn precision_and_global_selection_use_unrounded_full_capture() {
+    use mathscribe::{CoordinateRange, Document, NumericColumn, TableColumn};
+    let doc = Document::parse(
+        "part1/definition.md",
+        &body().replace("threshold = 100", "threshold = 98.953"),
+    )
+    .unwrap();
+    let run = doc.evaluate(&mut FixtureResolver, &[]).unwrap();
+    let selection = run.selection("first-below").unwrap();
+    assert_eq!(selection.first().unwrap().coordinate(), 18);
+    assert!(run.column("interval").unwrap().row(17).unwrap().value() > 98.953);
+    let data: serde_json::Value = serde_json::from_str(C2).unwrap();
+    let rows = data["series"].as_array().unwrap();
+    let matches = rows
+        .windows(2)
+        .filter(|p| p[0]["midi"]["number"] == p[1]["midi"]["number"])
+        .map(|p| p[0]["partial"].as_i64().unwrap())
+        .collect::<Vec<_>>();
+    assert_eq!(matches, [22, 25, 28, 30]);
+    let base = doc
+        .evaluate(&mut FixtureResolver, &[("threshold", 100.0)])
+        .unwrap();
+    let p = base.publication();
+    let range = Some(CoordinateRange::new(20, 24).unwrap());
+    let table = p
+        .table(
+            &[TableColumn::Coordinate, TableColumn::Column("interval")],
+            range,
+        )
+        .unwrap();
+    let series = p.series(NumericColumn::Column("interval"), range).unwrap();
+    let annotation = p
+        .annotation("first-below", NumericColumn::Column("interval"), range)
+        .unwrap();
+    assert_eq!(table.domain(), series.domain());
+    assert_eq!(table.domain().len(), 32);
+    assert_eq!(annotation.matched().coordinate(), 17);
+    assert!(!annotation.visible());
+    let last = table.rows().last().unwrap();
+    assert_eq!(last.coordinate(), 24);
+    let expected = 1200.0
+        * (rows[24]["frequency_hz"].as_f64().unwrap() / rows[23]["frequency_hz"].as_f64().unwrap())
+            .ln()
+        / 2.0_f64.ln();
+    let mathscribe::DataScalar::Number(actual) = last.cells()[1].value() else {
+        panic!("expected numeric interval");
+    };
+    assert!((*actual - expected).abs() < 1e-9);
+
+    let t = Temp::new();
+    t.write("src/part1/data/c2.json", C2);
+    let def = t.chapter(
+        "part1/definition.md",
+        &define(&body().replace("threshold = 100", "threshold = 98.953")),
+    );
+    let mut source = String::new();
+    for precision in [0, 2, 6, 15] {
+        source.push_str(&fence("worked-example",&format!("calculation='harmonics'\nexpression='interval'\nat='first-below'\nprecision={precision}\nlatex=true")));
+    }
+    let page = t.chapter("part1/views.md", &source);
+    let result = ok(&t.request(vec![page, def], None));
+    let html = content(&result, 0);
+    assert_eq!(html.matches("<math ").count(), 4);
+    for (i, _) in html.match_indices("<math ") {
+        let m = xml_block(&html[i..], "<math ", "</math>");
+        assert!(m.contains("<mn>18</mn>") && m.contains("≈"));
+    }
+}
+
+#[test]
+fn real_host_escapes_publication_text_once() {
+    let t = Temp::new();
+    let example = Path::new(env!("CARGO_MANIFEST_DIR")).join("examples/between-the-harmonics");
+    let book = t.0.join("book");
+    copy_tree(&example, &book);
+    let hostile = "<script>x</script> & *bold* `code` | {{#ms missing param:x}}\n\n# heading";
+    let mut data: serde_json::Value = serde_json::from_str(C2).unwrap();
+    data["series"][21]["midi"]["name"] = hostile.into();
+    fs::write(
+        book.join("src/part1/data/c2.json"),
+        serde_json::to_vec(&data).unwrap(),
+    )
+    .unwrap();
+    let unit = "<x> & *u* `q` |";
+    let def = book.join("src/part1/definition.md");
+    let text = fs::read_to_string(&def).unwrap().replace(
+        "unit = \"cents\"",
+        &format!("unit = {}", serde_json::to_string(unit).unwrap()),
+    );
+    fs::write(def, text).unwrap();
+    let page = book.join("src/part1/second.md");
+    let mut source = fs::read_to_string(&page).unwrap();
+    source.push_str(&fence("table",&format!("calculation='harmonics'\ncaption={}\ncolumns=['coordinate','field:midi.name','column:interval']\nrange=[22,22]",serde_json::to_string(hostile).unwrap())));
+    fs::write(page, source).unwrap();
+    let host = std::env::var_os("MDBOOK_054")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| {
+            PathBuf::from("/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook")
+        });
+    let bin = Path::new(env!("CARGO_BIN_EXE_mdbook-mathscribe"))
+        .parent()
+        .unwrap();
+    let path = std::env::join_paths(
+        std::iter::once(bin.to_owned())
+            .chain(std::env::split_paths(&std::env::var_os("PATH").unwrap())),
+    )
+    .unwrap();
+    let out = Command::new(host)
+        .arg("build")
+        .arg(&book)
+        .arg("--dest-dir")
+        .arg(t.0.join("html"))
+        .env("PATH", path)
+        .output()
+        .unwrap();
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let html = fs::read_to_string(t.0.join("html/part1/second.html")).unwrap();
+    assert!(!html.contains("<script>x</script>"));
+    let table = html.match_indices("<table>").last().unwrap().0;
+    let block = xml_block(&html[table..], "<table>", "</table>");
+    let doc = roxmltree::Document::parse(block).unwrap();
+    assert_eq!(
+        doc.descendants()
+            .find(|n| n.has_tag_name("caption"))
+            .unwrap()
+            .text(),
+        Some(hostile)
+    );
+    let cells: Vec<_> = doc.descendants().filter(|n| n.has_tag_name("td")).collect();
+    assert_eq!(cells[0].text(), Some(hostile));
+    assert!(cells[1].text().unwrap().ends_with(unit));
+    assert!(cells.iter().all(|n| n.children().all(|c| c.is_text())));
+}

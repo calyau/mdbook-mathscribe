@@ -2,6 +2,7 @@ use crate::{
     data::HostResolver,
     index::{self, Index},
     request::{self, Request},
+    views::View,
 };
 use anyhow::{Context, Result, bail, ensure};
 use mathscribe::{DisplaySettings, DocumentEvaluation, PublicationError, PublishedCell};
@@ -9,6 +10,8 @@ use std::{collections::BTreeMap, path::Path, rc::Rc};
 
 type Bindings = Vec<(String, u64)>;
 type Variants = BTreeMap<String, BTreeMap<String, f64>>;
+
+pub type VariantConfig = toml::Value;
 
 pub struct Runtime {
     index: Index,
@@ -30,18 +33,31 @@ struct Counts {
 }
 
 impl Runtime {
-    pub fn new(index: Index, resolver: HostResolver, config: Option<toml::Value>) -> Result<Self> {
+    pub fn new(
+        index: Index,
+        resolver: HostResolver,
+        config: Option<VariantConfig>,
+    ) -> Result<Self> {
         let mut variants = BTreeMap::new();
         if let Some(config) = config {
             let table = config.as_table().context("variants must be a table")?;
             for (variant, value) in table {
-                ensure!(request::identifier(variant), "invalid variant name");
                 let fields = value.as_table().context("each variant must be a table")?;
+                ensure!(request::identifier(variant), "invalid variant name");
                 let mut overrides = BTreeMap::new();
                 for (name, value) in fields {
+                    // mdBook's JSON protocol can deserialize a fractional number
+                    // into serde_json's arbitrary-precision number representation.
                     let number = match value {
                         toml::Value::Integer(n) => *n as f64,
                         toml::Value::Float(n) => *n,
+                        toml::Value::Table(t) if t.len() == 1 => t
+                            .get("$serde_json::private::Number")
+                            .and_then(toml::Value::as_str)
+                            .and_then(|s| s.parse::<f64>().ok())
+                            .with_context(|| {
+                                format!("variant {variant} requires numeric overrides")
+                            })?,
                         _ => bail!("variant {variant} requires numeric overrides"),
                     };
                     ensure!(
@@ -159,25 +175,10 @@ impl Runtime {
         Ok((view, key))
     }
 
-    pub fn equation(
-        &mut self,
-        scope: &Path,
-        id: &str,
-        expression: &str,
-        variant: Option<&str>,
-    ) -> Result<String> {
-        let (run, key) = self.view(scope, id, variant, 2)?;
-        let math = run.publication().equation(expression).with_context(|| {
-            format!(
-                "definition {} expression {expression:?}",
-                self.index.definition(key).origin
-            )
-        })?;
-        let label = index::escape(&format!("Equation: {expression}"));
-        Ok(format!(
-            "\n<div class=\"mathscribe-equation\" role=\"region\" aria-label=\"{label}\" tabindex=\"0\" style=\"max-width:100%;overflow-x:auto;padding:0.5em 0\">\n{}\n</div>\n",
-            math.mathml()
-        ))
+    pub fn publish(&mut self, scope: &Path, view: &View) -> Result<String> {
+        let (run, key) = self.view(scope, view.calculation(), view.variant(), view.precision())?;
+        view.render(&run)
+            .with_context(|| format!("definition {}", self.index.definition(key).origin))
     }
 
     pub fn inline(&mut self, scope: &Path, request: &Request) -> Result<String> {
@@ -209,22 +210,10 @@ fn render_cell(cell: &PublishedCell) -> Result<String> {
         text.push(' ');
         text.push_str(unit);
     }
-    // Numeric references prevent Markdown syntax from interpreting authored
-    // scalar text. HTML decodes them once in the final text node.
-    let mut escaped = String::from("<span class=\"mathscribe-value\">");
-    for c in text.chars() {
-        ensure!(
-            matches!(c, '\t' | '\n' | '\r' | '\u{20}'..='\u{d7ff}' | '\u{e000}'..='\u{fffd}' | '\u{10000}'..='\u{10ffff}'),
-            "value contains a character forbidden in XML"
-        );
-        if c.is_ascii_punctuation() || c.is_ascii_control() {
-            use std::fmt::Write;
-            write!(&mut escaped, "&#{};", u32::from(c))?;
-        } else {
-            escaped.push(c);
-        }
-    }
-    escaped.push_str("</span>");
+    let escaped = format!(
+        "<span class=\"mathscribe-value\">{}</span>",
+        crate::views::text(&text)?
+    );
     Ok(escaped)
 }
 
@@ -265,7 +254,7 @@ mod tests {
             }
             let mut index = Index::discover(&root, "maths")?;
             index.validate()?;
-            let config: toml::Value = toml::from_str(
+            let config: VariantConfig = toml::from_str(
                 "[narrow]\nthreshold=90\n[equivalent]\nthreshold=90\n[base]\nthreshold=100\nalpha=1\n",
             )?;
             let mut runtime = Runtime::new(index, HostResolver::new(root.clone()), Some(config))?;
@@ -305,6 +294,32 @@ mod tests {
             assert_eq!(runtime.counts.replay, 2);
             assert_eq!(runtime.counts.display, 5);
             assert_eq!(runtime.resolver.captures_read, 1);
+            for (header, body) in [
+                (
+                    "equation",
+                    "calculation='harmonics'\nexpression='interval'\nvariant='narrow'",
+                ),
+                (
+                    "worked-example",
+                    "calculation='harmonics'\nexpression='interval'\nat='first-below'\nprecision=6",
+                ),
+                (
+                    "selection",
+                    "calculation='harmonics'\nselection='first-below'\nvariant='equivalent'",
+                ),
+                (
+                    "table",
+                    "calculation='harmonics'\ncaption='Fixed'\ncolumns=['coordinate','column:interval']\nvariant='narrow'",
+                ),
+                ("provenance", "calculation='harmonics'\nprecision=6"),
+            ] {
+                let view = View::parse(header, body)?;
+                assert!(!runtime.publish(Path::new("a"), &view)?.is_empty());
+            }
+            assert_eq!(runtime.counts.base, 2);
+            assert_eq!(runtime.counts.replay, 2);
+            assert_eq!(runtime.counts.display, 5);
+            assert_eq!(runtime.resolver.captures_read, 1);
             let (replay, _) = runtime.view(Path::new("a"), "harmonics", Some("narrow"), 2)?;
             let reference = mathscribe::ValueRef::SelectedColumn {
                 selection: "first-below",
@@ -326,7 +341,7 @@ mod tests {
                 &replay_value,
                 base.publication().resolve(reference)?.value()
             );
-            let invalid: toml::Value = toml::from_str(
+            let invalid: VariantConfig = toml::from_str(
                 "[bad]
 threshold = inf
 ",

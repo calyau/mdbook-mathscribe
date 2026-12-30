@@ -161,10 +161,13 @@ fn strict_errors_and_atomicity() {
     let t = Temp::new();
     t.write("src/maths/ideal.toml", IDEAL);
     for (fence, expected) in [
-        ("```mathscribe\nx\n```", "missing operation"),
-        ("```mathscribe, equation\nx\n```", "invalid header"),
-        ("```mathscribe,wat\nx\n```", "invalid header"),
-        ("```mathscribe,table\nx\n```", "not yet supported"),
+        ("```mathscribe\nx\n```", "invalid or missing operation"),
+        (
+            "```mathscribe, equation\nx\n```",
+            "invalid or missing operation",
+        ),
+        ("```mathscribe,wat\nx\n```", "invalid or missing operation"),
+        ("```mathscribe,table\nx\n```", "invalid table TOML"),
         (
             "```mathscribe,equation\ncalculation='ideal'\nexpression='interval'\nextra=2\n```",
             "unknown field",
@@ -193,7 +196,7 @@ fn strict_errors_and_atomicity() {
             "- Item\n\n  ```mathscribe,equation\n  calculation='ideal'\n  expression='interval'\n  ```",
             "inside lists or quotes",
         ),
-        ("```mathscribe,selection\nx\n```", "not yet supported"),
+        ("```mathscribe,selection\nx\n```", "invalid selection TOML"),
         (
             "> ```mathscribe,equation\n> calculation='ideal'\n> expression='interval'\n> ```",
             "inside lists or quotes",
@@ -323,7 +326,7 @@ fn real_host_builds_html() {
     assert_eq!(html.matches("mathscribe,equation").count(), 1);
     assert!(html.contains("calculation = "));
     let c2 = fs::read_to_string(t.0.join("book/part1/second.html")).unwrap();
-    assert_eq!(c2.matches("<math").count(), 1);
+    assert_eq!(c2.matches("<math ").count(), 4);
     assert!(c2.contains("<mfrac><msub><mi>f</mi>") && c2.contains("<mo>+</mo><mn>1</mn>"));
     let definition = fs::read_to_string(t.0.join("book/part1/definition.html")).unwrap();
     assert!(!definition.contains("mathscribe,define"));

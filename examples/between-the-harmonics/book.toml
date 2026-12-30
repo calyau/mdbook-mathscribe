@@ -8,4 +8,10 @@ after = ["index", "links"]
 [preprocessor.mathscribe.variants.narrow]
 threshold = 90
 
+[preprocessor.mathscribe.variants.fifth]
+threshold = 95
+
+[preprocessor.mathscribe.variants.precise]
+threshold = 98.953
+
 [output.html]

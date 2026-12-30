@@ -32,7 +32,7 @@ pub fn identifier(s: &str) -> bool {
         && bytes.all(|c| c.is_ascii_alphanumeric() || c == b'_' || c == b'-')
 }
 
-fn path(s: &str) -> bool {
+pub(crate) fn path(s: &str) -> bool {
     s.len() <= 255
         && s.split('.').count() <= 16
         && s.split('.').all(|part| {
@@ -43,8 +43,12 @@ fn path(s: &str) -> bool {
         })
 }
 
-fn name(s: &str) -> bool {
+pub(crate) fn name(s: &str) -> bool {
     path(s) && s != "next" && s != "log2"
+}
+
+pub(crate) fn safe_coordinate(n: i64) -> bool {
+    (-9_007_199_254_740_991..=9_007_199_254_740_991).contains(&n)
 }
 
 fn coordinate(s: &str) -> Result<i64> {
@@ -56,10 +60,7 @@ fn coordinate(s: &str) -> Result<i64> {
     let value: i64 = s
         .parse()
         .map_err(|_| anyhow::anyhow!("coordinate out of range"))?;
-    ensure!(
-        (-9_007_199_254_740_991..=9_007_199_254_740_991).contains(&value),
-        "coordinate out of range"
-    );
+    ensure!(safe_coordinate(value), "coordinate out of range");
     Ok(value)
 }
 

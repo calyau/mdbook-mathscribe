@@ -1,0 +1,17 @@
+schema = 1
+id = "successor"
+
+[domain]
+variable = "n"
+start = 1
+end = 128
+step = 1
+
+[symbols]
+n = "n"
+interval = "I"
+
+[derive.interval]
+expression = "1200 * log2(next(n) / n)"
+description = "Interval using a successor coordinate"
+unit = "cents"

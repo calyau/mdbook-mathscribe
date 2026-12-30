@@ -3,6 +3,7 @@ mod index;
 mod markdown;
 mod request;
 mod runtime;
+mod views;
 
 use anyhow::{Context, Result, bail, ensure};
 use mdbook_preprocessor::{
@@ -123,7 +124,8 @@ fn run() -> Result<()> {
     index
         .validate()
         .with_context(|| format!("{} definition validation", ctx.renderer))?;
-    let variants: Option<toml::Value> = ctx.config.get("preprocessor.mathscribe.variants")?;
+    let variants: Option<runtime::VariantConfig> =
+        ctx.config.get("preprocessor.mathscribe.variants")?;
     let mut runtime = runtime::Runtime::new(index, data::HostResolver::new(data_root), variants)
         .context("invalid Mathscribe configuration")?;
     process_items(
@@ -236,11 +238,7 @@ fn process_items(
                     ensure!(end <= block.range.start, "overlapping Markdown requests");
                     let replacement = match block.operation {
                         markdown::Operation::Define { .. } => Ok(String::new()),
-                        markdown::Operation::Equation {
-                            calculation,
-                            expression,
-                            variant,
-                        } => runtime.equation(scope, &calculation, &expression, variant.as_deref()),
+                        markdown::Operation::View(view) => runtime.publish(scope, &view),
                         markdown::Operation::Inline(request) => runtime.inline(scope, &request),
                     }
                     .with_context(|| format!("{renderer} {}:{line}:{column}", label.display()))?;

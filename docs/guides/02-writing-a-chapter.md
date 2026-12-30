@@ -57,6 +57,67 @@ variant = "narrow"
 ```
 ````
 
+## Publish a view
+
+A worked example accepts a coordinate or a selection name. The name always
+uses the first match in the full calculation. For a fixed row use an unquoted
+integer. These examples can be copied into the same chapter.
+
+````markdown
+```mathscribe,worked-example
+calculation = "harmonics"
+expression = "interval"
+at = "first-below"
+precision = 6
+latex = true
+```
+
+```mathscribe,worked-example
+calculation = "harmonics"
+expression = "interval"
+at = 17
+```
+
+```mathscribe,selection
+calculation = "harmonics"
+selection = "first-repeated-key"
+latex = true
+```
+
+```mathscribe,table
+calculation = "harmonics"
+caption = "Intervals near the semitone"
+columns = ["coordinate", "field:frequency_hz", "column:interval"]
+range = [16, 19]
+precision = 2
+```
+
+```mathscribe,provenance
+calculation = "harmonics"
+variant = "narrow"
+precision = 6
+```
+````
+
+Equation and selection fences accept `latex = true` for a closed disclosure
+containing copyable LaTeX from the same mathematical view. Equation requires
+`expression` and has no `at` or `precision`. Selection requires `selection`
+and has no `at` or `precision`. An empty selection displays “no match in D”,
+while a worked example or inline reference anchored to it fails. Check the
+selection name if it is unknown.
+
+Table columns retain their requested order. Use `coordinate`, `field:PATH`
+or `column:NAME`, with the inclusive optional `range`. A mixed table ends
+where its derived column ends. The final raw observation requires a separate
+table. An empty range keeps its headings and reports no rows. Units appear
+with the cells. Table and provenance accept `precision` from 0 through 15.
+Provenance identifies the source, input, effective parameters and display run.
+A generated input also records its domain. Host labels describe the capture.
+
+Every display accepts `variant = "NAME"`. A worked example or table may set
+precision independently of the arithmetic. The selected worked example uses
+the actual input operands, including the successor outside a table's range.
+
 ## Compare a threshold and make a real edit
 
 The example's `book.toml` declares the named comparison.
@@ -101,3 +162,23 @@ standalone paragraph and a longer outer fence to teach literal syntax.
 
 See the [Mathscribe guides](https://github.com/calyau/mathscribe/tree/d11eb10090bcd088b8a8013c26255ede0318c147/docs/guides)
 for native document semantics and numerical methods.
+
+## Teach the syntax literally
+
+An inline code span and a longer outer fence preserve example syntax. In
+ordinary prose, mdBook's links preprocessor consumes one backslash before
+Mathscribe sees the chapter. To show a literal directive in prose, write two
+backslashes before its opening braces in the source file.
+
+````markdown
+Literal prose: \\{{#ms harmonics param:threshold}}
+Inline code: `{{#ms harmonics param:threshold}}`
+
+```mathscribe,equation
+calculation = "harmonics"
+expression = "interval"
+```
+````
+
+Rebuild with mdBook 0.5.4 and inspect the literal text on the page. A single
+backslash in the source can be consumed before the plugin receives it.

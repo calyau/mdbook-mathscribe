@@ -31,3 +31,46 @@ coordinate order.
 calculation = "harmonics"
 expression = "interval"
 ```
+
+## Work the first pair
+
+The selected example uses the first qualifying coordinate. The fixed example
+and table keep their coordinates when the threshold changes.
+
+```mathscribe,worked-example
+calculation = "harmonics"
+expression = "interval"
+at = "first-below"
+latex = true
+```
+
+```mathscribe,selection
+calculation = "harmonics"
+selection = "first-below"
+latex = true
+```
+
+```mathscribe,worked-example
+calculation = "harmonics"
+expression = "interval"
+at = 17
+precision = 6
+latex = true
+```
+
+```mathscribe,table
+calculation = "harmonics"
+caption = "Intervals around the first semitone"
+columns = ["coordinate", "field:frequency_hz", "column:interval"]
+range = [16, 19]
+```
+
+At {{#ms harmonics param:threshold precision=0 variant=fifth}} cents the
+first qualifying partial is {{#ms harmonics::first-below coordinate variant=fifth}}.
+The table still describes the same fixed rows.
+
+```mathscribe,provenance
+calculation = "harmonics"
+```
+
+Continue to [Two partials, one key](pairs/index.html) to compare the piano keys.

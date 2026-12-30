@@ -229,14 +229,6 @@ pub fn document_error(
     }
 }
 
-pub fn escape(s: &str) -> String {
-    s.replace('&', "&amp;")
-        .replace('<', "&lt;")
-        .replace('>', "&gt;")
-        .replace('"', "&quot;")
-        .replace('\'', "&#39;")
-}
-
 fn discover(root: &Path, relative: &Path, directory: &str, paths: &mut Vec<PathBuf>) -> Result<()> {
     let entries = fs::read_dir(root.join(relative)).context("cannot read source directory")?;
     let mut entries = entries

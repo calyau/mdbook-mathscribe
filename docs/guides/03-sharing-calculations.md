@@ -11,9 +11,9 @@ mdbook build "$book"
 grep -o '<math[^>]*>.*</math>' "$book/book/part1/second.html" > "$work/before.math"
 ```
 
-The equation in `src/part1/second.md` uses `harmonics`, defined in
+The equation and fixed table in `src/part1/second.md` use `harmonics`, defined in
 `src/part1/definition.md`. The definition disappears from the rendered page.
-Its data path is relative to that defining file. The formula uses the next
+The selection and worked example also use it. Its data path is relative to that defining file. The formula uses the next
 frequency divided by the current frequency.
 
 ## Extract the definition
@@ -105,3 +105,9 @@ unsupported.
 
 For the native schema and mathematical semantics, see the
 [Mathscribe guides](https://github.com/calyau/mathscribe/tree/d11eb10090bcd088b8a8013c26255ede0318c147/docs/guides).
+
+After each move, the worked substitutions, selection and table retain their
+values. A provenance view records the new logical location and run identity.
+The source digest also changes when the native path is rebased. The input
+digest stays the same while the input bytes remain unchanged. Use the
+[writing guide](02-writing-a-chapter.md) to inspect the provenance view.

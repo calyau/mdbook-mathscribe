@@ -27,7 +27,11 @@ src/SUMMARY.md
 src/part1/README.md
 src/part1/second.md
 src/part1/definition.md
+src/part1/pairs/README.md
+src/part1/precision.md
+src/part1/beyond.md
 src/part1/maths/ideal.toml
+src/part1/maths/successor.toml
 src/part1/data/c2.json
 ```
 
@@ -68,3 +72,9 @@ source directory.
 The second chapter uses a C2 definition from the later sibling page.
 [Share and move a calculation](03-sharing-calculations.md) shows how to extract
 it, promote it and keep its input outside the published source.
+
+The example continues through the C2 interval, the repeated-key question and
+the precision comparison. Open `part1/pairs/index.html` for the keyboard
+viewport. Open `part1/beyond.html` to compare the final supplied observation
+with the generated domains. The ideal formula works at 128, while a formula
+using `next(n)` ends at 127. The source note records each input kind.

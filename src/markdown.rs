@@ -1,7 +1,6 @@
-use crate::request::Request;
+use crate::{request::Request, views::View};
 use anyhow::{Context, Result, bail, ensure};
 use pulldown_cmark::{CodeBlockKind, Event, LinkType, Parser, Tag, TagEnd};
-use serde::Deserialize;
 use std::ops::Range;
 
 pub struct Block {
@@ -11,28 +10,13 @@ pub struct Block {
 
 pub enum Operation {
     Inline(Request),
-    Define {
-        body: String,
-        body_start: usize,
-    },
-    Equation {
-        calculation: String,
-        expression: String,
-        variant: Option<String>,
-    },
-}
-
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct Options {
-    calculation: String,
-    expression: String,
-    variant: Option<String>,
+    Define { body: String, body_start: usize },
+    View(View),
 }
 
 enum Header {
     Define,
-    Equation,
+    View(&'static str),
 }
 
 pub fn position(text: &str, offset: usize) -> (usize, usize) {
@@ -62,16 +46,48 @@ fn active(header: &str) -> Result<Option<Header>> {
     }
     match header {
         "mathscribe,define" => Ok(Some(Header::Define)),
-        "mathscribe,equation" => Ok(Some(Header::Equation)),
-        "mathscribe" => bail!("missing operation; use mathscribe,define or mathscribe,equation"),
-        "mathscribe,selection"
-        | "mathscribe,worked-example"
-        | "mathscribe,table"
-        | "mathscribe,provenance" => {
-            bail!("operation not yet supported; use mathscribe,define or mathscribe,equation")
+        "mathscribe,equation" => Ok(Some(Header::View("equation"))),
+        "mathscribe,worked-example" => Ok(Some(Header::View("worked-example"))),
+        "mathscribe,selection" => Ok(Some(Header::View("selection"))),
+        "mathscribe,table" => Ok(Some(Header::View("table"))),
+        "mathscribe,provenance" => Ok(Some(Header::View("provenance"))),
+        _ => {
+            let operation = suffix.trim_start_matches(',').trim();
+            let choices = [
+                "define",
+                "equation",
+                "worked-example",
+                "selection",
+                "table",
+                "provenance",
+            ];
+            let nearest = choices
+                .iter()
+                .min_by_key(|choice| edit_distance(operation, choice))
+                .copied()
+                .unwrap_or("define");
+            bail!(
+                "invalid or missing operation {header:?}; use mathscribe,{nearest} with no spaces"
+            )
         }
-        _ => bail!("invalid header; use mathscribe,define or mathscribe,equation with no spaces"),
     }
+}
+
+// Compare header spellings before any document evaluation.
+fn edit_distance(a: &str, b: &str) -> usize {
+    let mut previous: Vec<usize> = (0..=b.len()).collect();
+    for (i, x) in a.bytes().enumerate() {
+        let mut current = vec![i + 1];
+        for (j, y) in b.bytes().enumerate() {
+            current.push(
+                (current[j] + 1)
+                    .min(previous[j + 1] + 1)
+                    .min(previous[j] + usize::from(x != y)),
+            );
+        }
+        previous = current;
+    }
+    previous[b.len()]
 }
 
 // The parser's text events can normalize indentation and line endings. Slice
@@ -131,23 +147,10 @@ pub fn blocks(text: &str) -> Result<Vec<Block>> {
                         raw_body(text, &range).with_context(|| format!("fence at {line}:{col}"))?;
                     let operation = match header {
                         Header::Define => Operation::Define { body, body_start },
-                        Header::Equation => {
-                            let options: Options = toml::from_str(&body)
-                                .map_err(|e: toml::de::Error| {
-                                    anyhow::anyhow!("invalid equation TOML: {}", e.message())
-                                })
-                                .with_context(|| format!("fence at {line}:{col}"))?;
-                            ensure!(
-                                !options.calculation.trim().is_empty()
-                                    && !options.expression.trim().is_empty(),
-                                "fence at {line}:{col}: calculation and expression must be nonempty"
-                            );
-                            Operation::Equation {
-                                calculation: options.calculation,
-                                expression: options.expression,
-                                variant: options.variant,
-                            }
-                        }
+                        Header::View(header) => Operation::View(
+                            View::parse(header, &body)
+                                .with_context(|| format!("mathscribe,{header} at {line}:{col}"))?,
+                        ),
                     };
                     result.push(Block { range, operation });
                 }
