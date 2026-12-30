@@ -1,11 +1,11 @@
 # Publishing mathematical explanations in mdBook
 
-**Project 01 · v1.4 · Arc 01 closed locally · 30 December 2026**
+**Project 01 · v1.5 · Arc 02 active · 30 December 2026**
 
 | Field | Value |
 |---|---|
 | project | `project01-mathematical-publishing` |
-| status | Active project: Arc 01 independently closed locally at a8ba138. Arc 02 and Arc 03 remain unopened. |
+| status | Active: Arc 02 authorized Autonomous Mode from accepted Arc 01 a8ba138. Arc 03 remains unopened. |
 | depends-on | Mathscribe 0.1.0, an mdBook host and, for EPUB, a tested renderer and reader. See [compatibility](design.md#compatibility-and-distribution). |
 | blocks | The first documented, independently reproducible mathematical publishing workflow for OTH |
 | related | calyau/mathscribe Project 01, calyau/mdbook-plotters Project 01, music-comp/mdbook-fermata, cnbb/open-tone-harmony Chapter 65 |
@@ -133,6 +133,20 @@ A second author can install the local Rust preprocessor against published regist
 
 P1 is done. P6/P7/P12/P15 have their Arc 01 portions reproduced while later-arc obligations stay open. Remaining project rows retain their full original guarantees, including actual sibling composition, many readings/CLI/replay behavior, EPUB, independent packaged consumer and Duncan's final project decision. The roadmap needs no new capability arc. Local Arc 01 authority is complete: no Arc 02 open set or implementation, no main integration and no further remote/release action is implied.
 
+## Arc 02 execution authorization
+
+Duncan requested: “let’s push both the feature and planning branches, and then let’s dive into Arc 02 in Autonomous Mode, same models and settings as Arc 01, all the way through without pausing unless we hit issues”. Root/operator relay atomically pushed and verified feature/first-equation `a8ba1382c10ef15a3e21494a81eea3324388e67e` and planning `451245ebaf28e05b4d5929c37dd390f2740e8746` before this execution. This supersedes Arc 01’s former no-Arc-02 boundary only for local Arc 02 execution.
+
+| Role | Approved provider/model/settings | Ownership |
+|---|---|---|
+| CDC | OpenAI gpt-6.1-sol high | `/root/cdc`, plans/index and independent slice review |
+| CC | OpenAI gpt-6-luna high | Fresh implementing context for headroom, sole source/index owner during assignments |
+| Independent composition CDC | OpenAI gpt-6.1-sol high | Fresh no-history context at the final arc gate |
+
+Two-Contributor Autonomous/Expedited execution carries forward, including local commits with both existing co-author trailers, preserved prompts/iterations, five-iteration ceiling, independent slice and fresh composition gates, per-slice/arc retrospectives and project bubble-up. Dedicated new source branch `feature/many-readings`, worktree `.worktrees/arc02`, starts clean from accepted a8ba138. Arc 01’s source and main `5bacc9c` remain protected. Canonical planning stays orphan `planning` in `.worktrees/planning`. The endpoint includes the complete Arc 02 roadmap/design, iterations/remediation and local closure. No further push, PR, merge, tag, release/publication, main/other-repo edits or Arc 03. No local commit triggers external CI.
+
+Use Rust +1.95.0, registry Mathscribe =0.1.0 (provider d11eb10) and actual mdBook 0.5.4 at `/Users/oubiwann/lab/music-comp/mdbook-fermata/.tools/bin/mdbook`. The default mdbook remains 0.4.52; its corrective rejection is a retained real-host gate. Arc opening selects the proposed variants and CLI shapes in the arc plan; existing confirmed syntax, one directory rule and arithmetic ownership are binding. Keep source docs/examples/skill with each useful increment, supporting records compact and role/evidence separation intact.
+
 ## Version History
 
 - v1.0 · 2026-12-29 · Initial roadmap from the OTH authoring experiments. See the [project ledger](ledger.md).
@@ -141,3 +155,5 @@ P1 is done. P6/P7/P12/P15 have their Arc 01 portions reproduced while later-arc 
 - v1.3 · 2026-12-30 · Arc 01 opening: recorded Duncan’s Autonomous Mode endpoint, carried-forward role settings, dedicated feature worktree and verified published dependency; no roadmap expansion.
 
 - v1.4 · 2026-12-30 · Arc 01 closed locally at a8ba138 after all three child closures, fresh independent correction acceptance, complete retrospectives and project bubble-up. The original host-version promise was repaired without changing the roadmap or authorizing Arc 02.
+
+- v1.5 · 2026-12-30 · Opened authorized local Arc 02 after verified pushes, recorded carried-forward role choices and new source branch/worktree. Arc 03 remains outside authority.
