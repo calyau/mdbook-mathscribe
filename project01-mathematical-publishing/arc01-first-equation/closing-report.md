@@ -1,34 +1,37 @@
 # Arc 01 · Closing report
 
-**Composition ready · fresh independent gate pending · 30 December 2026**
+**Corrected composition ready · independent recheck pending · 30 December 2026**
 
-CDC assembler `/root/cdc`, approved OpenAI gpt-6.1-sol high. Source `fcf5fa49e72ca7f880e8e415817323c5cd2c56cd`, branch `feature/first-equation`, `.worktrees/arc01`, clean after two local implementation commits from main `5bacc9c`. Planning remains on orphan `planning`. No source/plan push after the explicitly authorized opening planning push at bd7c41b, and no merge, publication or Arc 02.
+CDC assembler `/root/cdc`, approved OpenAI gpt-6.1-sol high. Current frozen source `a8ba1382c10ef15a3e21494a81eea3324388e67e`, branch `feature/first-equation`, `.worktrees/arc01`, clean after three local source commits from main `5bacc9c`. Canonical orphan planning remains `.worktrees/planning`. No source/planning push after the explicitly authorized opening planning push bd7c41b, no merge/publication/main edit or Arc 02.
 
-## Capability and slice walk
+## Capability and complete slice walk
 
-The roadmap promised a Rust preprocessor, documented book.toml entry and nested HTML sample, first generated and then embedded/file-backed C2 with one directory visibility rule and two-pass forward resolution. The assembled source delivers that capability on the local feature branch.
+The roadmap promised a Rust preprocessor, documented book.toml entry and nested HTML sample, first generated and then embedded/file-backed C2 with one directory visibility rule and two-pass forward resolution. The assembled source delivers that supported-host capability plus the original clear unsupported-host diagnostic. The independent gate remains explicit below.
 
-| Slice | Delivered revision and independent acceptance |
+| Slice | Delivered source and independent child acceptance |
 |---|---|
-| 01 · generated equation | f70d3c4; six rows reproduced in [Slice 01 CDC](slice01-generated-equation/cdc-verification.md), with first guide/skill and real protocol/host route |
-| 02 · scoped definitions | fcf5fa4; seven rows reproduced in [Slice 02 CDC](slice02-scoped-definitions/cdc-verification.md), with C2 resolver, sharing/private-input guide and full sample |
+| 01 · generated equation | f70d3c4, six reproduced rows in [Slice 01 CDC](slice01-generated-equation/cdc-verification.md) |
+| 02 · scoped definitions | fcf5fa4, seven reproduced rows in [Slice 02 CDC](slice02-scoped-definitions/cdc-verification.md) |
+| 03 · host-version remediation | a8ba138, two reproduced rows in [Slice 03 CDC](slice03-host-version-diagnostic/cdc-verification.md) |
 
-No slice was dropped or deferred. Scope remains the original two usable increments.
+The original two usable increments are preserved. Slice 03 was added after the initial fresh composition review found F1; it repairs an existing promise and is not feature expansion. No slice was dropped or deferred. All three child retrospectives and the arc retrospective are complete.
 
-## Composition demonstration
+## Composition and initial failed gate
 
-At the final source state CDC ran all 18 tests and Rust formatting/check/strict Clippy, then installed the plugin through locked offline Cargo into a fresh private root and built an external copied example with the independently installed mdBook 0.5.4 host. The book contains one generated quotient/log-base equation and one C2 frequency-ratio equation in separate nested chapters, one unchanged literal teaching listing, and visible explanatory prose where the embedded definition disappears.
+At fcf5fa4, CDC and the fresh independent reviewer separately installed the plugin and actual mdBook 0.5.4, built fresh external consuming books, inspected generated/C2 MathML operands and literal/reader prose, replayed the complete sharing guide through extraction/promotion/collision repair/private relocation, and checked unchanged references, containment and immutable data. The [independent record](cdc-verification.md) preserves 33 direct installed-binary controls plus the 18-test suite and precise evidence. Those supported-host, scanner/index/resolver and guide claims remain applicable to the two-file host-decoding correction, with changed input behavior freshly rechecked below.
 
-Executed the actual sharing guide’s shell blocks: extraction with rebased ../data, promotion to whole-book maths with ../part1/data, an expected duplicate error naming both definitions and affected scope, repair, then private-input relocation with identical MathML and no private file in output. A separate direct-subprocess matrix confirmed ancestor collisions in reversed chapter order, disjoint embedded IDs with different formulas, multiple used IDs and tilde/indented/CRLF controls. The production resolver verifies C2 digest b259211e8547f9c5cd3678e5cca6e6947ee66745dc82aad1cea5b5ca4d3596a5 and immutable bytes. Required negative controls fail nonzero with empty stdout and actionable located diagnostics. These are assembler evidence at arc scale until the fresh independent gate reproduces them.
+The same fresh gate correctly remained open: actual mdBook 0.4.52 sent Book.sections and failed on missing items before the version check. Its synthetic version-only test did not establish the real-host promise. The failed finding is preserved in the independent record. Root/operator relay approved the focused version-specific corrective message and both-host verification. No acceptance reduction or 0.4 support was authorized.
 
-## Ledger walk and gate
+## Corrected composition evidence and ledger walk
 
-A1 and A2 are done through their independent child records. A3 generated+C2 composition, A4 unified scope/extraction, A5 protocol/containment/author route and A6 independent gate/retrospectives/bubble-up have complete assembler evidence above and remain open pending the assigned fresh CDC review in `cdc-verification.md`. The final reviewer must reproduce composition, not only inherit child conclusions. The [arc retrospective](cdc-retrospective.md) and both slice retrospectives are complete.
+At a8ba138 CDC independently reran all 18 tests and Rust formatting/check/strict Clippy. A fresh actual 0.4.52 build now exits nonzero with empty stdout and `requires mdBook 0.5.4, received 0.4.52`; true sections-shaped direct input confirms rejection before Book schema decoding. Malformed supported Book payloads still fail. An actual 0.5.4 build to a different fresh output root renders both generated and C2 fractions, verified by XML. Context/Book metadata remains upstream typed and all processing/output contracts remain.
+
+A1/A2/A7 child-close rows are done through independent child records. A3/A4 composition was reproduced by the fresh independent reviewer at fcf5fa4 and is retained subject to that reviewer's explicit applicability judgment for the new candidate. A5 and A6 remain open until the same fresh context rechecks the correction and final composition/bubble-up against a8ba138. The assembler does not sign off its own arc packet.
 
 ## Plan changes and bubble-up to the project
 
-The arc’s opening selected maths discovery, optional directory/data-root details, HTML/mdBook 0.5.4 support and two cohesive slices. Slice closures required no decomposition, acceptance or scope amendment. Status version entries record the progress. The published Mathscribe registry dependency superseded the historical local-patch prerequisite assumption; live Cargo metadata confirms registry 0.1.0, with provider source pin d11eb10.
+Opening details selected maths discovery, optional directory/data-root configuration and HTML/mdBook 0.5.4 only. The roadmap itself is unchanged. Arc plan v1.3 added Slice 03 after the independent F1 finding and root/operator relay approval; v1.4 records its child acceptance and final recheck. Historical prompt/gate evidence is preserved. The live registry Mathscribe dependency superseded the old local-patch prerequisite assumption; Cargo metadata confirms 0.1.0 at provider pin d11eb10 without a path patch.
 
-The first usable nested equation P1 is ready to close after fresh arc acceptance. P6/P7/P12/P15 have reproduced Arc 01 portions; their Arc 02/03 coverage remains open. P2–P5, P8–P11 and P13/P14 retain the larger original guarantees and remain open. No project roadmap or sibling prerequisite was reduced; P4’s actual paired integration remains future work. No inherited pending Operator integration/release/project-acceptance decision is silently discharged. The local endpoint is Arc 01 only, and Arc 02 stays unopened.
+P1 is ready for done after final independent acceptance. P6/P7/P12/P15 retain reproduced Arc 01 portions and later-arc coverage stays open; F1 attaches to P6 until the final gate confirms repair. P2–P5, P8–P11 and P13/P14 retain their larger guarantees and remain open. No sibling prerequisite was reduced, no EPUB/distribution/many-reading or CLI claim was inferred, and Duncan's integration/release/project acceptance authority remains separate. Local authorization ends at Arc 01; Arc 02 stays unopened.
 
-No durable supporting artifacts were produced outside intended source/docs/tests and canonical planning/close records. Temporary installs and HTML outputs are disposable and uncommitted. Definition symlink aliases and live list/quote fences are documented limitations. Full EPUB, inline/many-readings behavior, CLI and distribution are outside this arc.
+No durable supporting artifacts were produced outside intended source/docs/tests and canonical records. Temporary installs and rendered outputs are uncommitted. Definition symlink aliases and live list/quote fences are documented limitations. Static MathML checks are not claims of visual-reader, narrow-screen or assistive-technology acceptance.

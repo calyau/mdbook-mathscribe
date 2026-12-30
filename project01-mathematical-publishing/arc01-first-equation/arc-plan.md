@@ -1,6 +1,6 @@
 # Arc 01 · One equation in a real book
 
-**v1.3 · Host-version remediation active · 30 December 2026**
+**v1.4 · Corrected composition recheck pending · 30 December 2026**
 
 Deliver the project roadmap’s Rust preprocessor, a documented `book.toml` entry and nested HTML specimen, first for generated data and then for embedded/file-backed C2. Equations use Mathscribe’s native MathML. Definitions disappear while unrelated bytes and chapter metadata remain intact. Physical directories govern visibility independently of narrative order.
 
@@ -59,3 +59,16 @@ Independently run Rust fmt/check/test/strict Clippy with Rust +1.95.0 and offlin
 Write arc `cdc-verification.md` identifying actual reviewer context/model setting, exact source/planning state, scope read, commands/results, A1–A6 row walk, direct versus retained evidence, findings, honest bubble-up verdict and remaining boundaries. Mark overall accepted only if the current Arc 01 capability composes. If material issues remain, keep gate open and return actionable source-grounded findings to CDC; no self-repair or scope reduction. No push, merge, publication, main edit or Arc 02. Repo/build writes require require_escalated; temporary scratch roots under /tmp are available. Independent tests may write only their owned disposable build/temp roots. Return a concise verdict and record path.
 
 - v1.3 · 2026-12-30 · Fresh composition A5 finding at fcf5fa4 added Slice 03 after root/operator relay approval. Real 0.4-shaped input had bypassed the intended version diagnostic; original two deliveries and all historical reviews are preserved.
+
+
+## Version History continuation
+
+- v1.4 · 2026-12-30 · Slice 03 independently closed at a8ba138; all three child retrospectives complete, initial failed gate preserved and same fresh reviewer assigned an affected composition recheck.
+
+## Independent composition correction assignment · issued 30 December 2026
+
+Same fresh approved reviewer `/root/cdc/composition`, OpenAI gpt-6.1-sol high. Current source is clean `a8ba1382c10ef15a3e21494a81eea3324388e67e` on feature/first-equation, .worktrees/arc01. Preserve your full initial fcf5fa4 failed review and F1 evidence; append a clearly labelled correction-review section and update the current top verdict only after you determine it. Do not erase or relabel earlier runs as fresh.
+
+Read the complete two-file delta from fcf5fa4 (src/main.rs and tests/protocol.rs), all Slice 03 open/close/verification/retrospective records, amended arc plan/ledger and current closing report/arc retrospective. Keep previously loaded scope/skills in force. Judge retained unaffected scanner/index/resolver/guide/XML evidence with explicit applicability reasons; input selection changed, so rerun full tests and actual supported-host composition. Rebuild/reinstall the current plugin into your owned scratch roots, test genuine actual 0.4.52 plus a true sections payload for the required/received message with nonzero/empty stdout, malformed supported payloads, and actual 0.5.4 generated+C2 HTML with relevant XML operands/literal/reader prose. Unchanged host tools need no reinstall. Required Rust fmt/check/test/strict Clippy remains. Inspect both actual source and effects; no repair or scope change.
+
+Write only arc cdc-verification.md, identifying new source/planning state, actual author and current A1–A7 dispositions including the added remediation child. Confirm F1 resolved or keep it open with evidence. Child closures/retrospectives and final bubble-up must reconcile all three slices. Retain the original reviews' source/time and distinguish fresh checks from applicable retained evidence. All prior authority and no remote/main/Arc 02 boundaries remain; CDC owns index/ledgers/source mutation and will commit your released report. Return concise verdict and report path, then release report ownership.

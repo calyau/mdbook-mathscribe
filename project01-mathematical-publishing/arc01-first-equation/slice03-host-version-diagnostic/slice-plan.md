@@ -1,6 +1,6 @@
 # Slice 03 · Clear host-version rejection
 
-**v1.0 · Open · 30 December 2026**
+**v1.0 · Closed locally · 30 December 2026**
 
 Current assignment `cc-prompt.md`. Source baseline `fcf5fa49e72ca7f880e8e415817323c5cd2c56cd`, `.worktrees/arc01`, branch `feature/first-equation`. This is planned remediation of the failed fresh Arc 01 composition gate A5, not an additional feature or 0.4 support. CDC and the independent reviewer reproduced that actual mdBook 0.4.52 sends Book.sections and fails as “missing field items” before the promised 0.5.4 version check. Root/operator relay confirmed: “the actual default 0.4.52 user should see a version-specific corrective message. Please address if confirmed and independently verify with both hosts including true 0.4 shape; maintain local scope.”
 

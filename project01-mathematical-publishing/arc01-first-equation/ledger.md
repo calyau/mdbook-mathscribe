@@ -6,4 +6,4 @@
 | A4 | Unified directory scope, forward references and extraction/promotion work without shadowing | Composition success and collision controls | correctness-grade | Arc 01 | open | | |
 | A5 | Protocol, containment, literal preservation and author route survive composition | Actual subprocess, hostile-path controls and guide/skill replay | correctness-grade | Arc 01 | open | | |
 | A6 | Fresh independent composition gate, retrospectives and honest project bubble-up | Independent CDC review and close documents | correctness-grade | Arc 01 | open | | |
-| A7 | Slice 03 host-version remediation independently closed | Slice 03 ledger, CDC review and actual both-host checks | correctness-grade | Fresh A5 finding and Operator relay | open | | Added without removing original six rows |
+| A7 | Slice 03 host-version remediation independently closed | Slice 03 ledger, CDC review and actual both-host checks | correctness-grade | Fresh A5 finding and Operator relay | done | [Slice 03 CDC](slice03-host-version-diagnostic/cdc-verification.md) · reproduced | Added without removing original six rows; a8ba138 |
