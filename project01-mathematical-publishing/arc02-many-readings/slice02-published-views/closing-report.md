@@ -107,3 +107,54 @@ source/edit and cache contracts compose with the prior inline slice. CLI,
 population and companion work remain assigned to later slices. The
 pre-edit reading timing gap above remains visible for CDC assessment.
 Proposed completion awaits independent reproduction and acceptance.
+
+## Iteration 01 · Numeric configuration correction
+
+Assignment `cc-prompt-iteration01.md`, planning 40f0faa. Baseline
+`7b8adbc858f17ce13239699409b6e15aadf58079`. Corrected source
+`5344c48deb2f349334c080c5be59cc6f906197fc` on
+`feature/many-readings`, clean source/index after explicit-file local commit
+with both co-author trailers. Source and build ownership released.
+
+### Readback and correction
+
+Before editing I read the correction prompt, current slice plan/ledger,
+runtime and configuration tests, and the pinned mdBook Config.get and
+PreprocessorContext definitions. The previously recovered complete skill
+entrypoints were present in context before this correction. The initial
+pre-edit reading timing gap remains disclosed above.
+
+Config.get clones and deserializes mdBook's TOML value. The JSON protocol
+can already have converted a fractional number into a marker-shaped TOML
+table at that point. Accepting that table also accepted the author's actual
+table. Decoding to serde_json::Value can erase the same distinction under
+arbitrary_precision. The correction retains the original protocol JSON as
+RawValue, checks the host header first, then deserializes only the variant
+projection directly into numeric maps from that original JSON. The full
+mdBook context and Book follow their existing typed paths. Runtime validates
+finite values and names. Parameter binding remains lazy and cache identities
+remain based on effective binary64 bits. Configuration errors omit authored
+payloads.
+
+### Validation
+
+- `cargo +1.95.0 fmt --all --check`, `check --offline --locked`,
+  `test --offline --locked` and
+  `clippy --offline --locked --all-targets -- -D warnings` passed.
+  38 tests passed, comprising 2 unit, 8 protocol and 28 scoped tests.
+- Direct protocol rejects marker objects, ordinary nested objects, strings,
+  booleans, arrays, null and malformed variants. Numeric 90, 98.953 and 100
+  select 19, 18 and 17 respectively. Unsupported host version retains
+  diagnostic precedence. Failure emits empty stdout and omits payloads.
+- Native Config.get typed numeric maps accept 98.953 and reject the authored
+  marker table. Actual 0.5.4 host builds accept the valid example and reject
+  the marker table, string, boolean, array, nested table, nan and infinities.
+  The host test invokes the completed current binary.
+- `git diff --cached --check` passed. Only `src/main.rs`, `src/runtime.rs`
+  and `tests/scoped.rs` changed. No durable supporting artifacts.
+
+The first focused test run encountered null during mdBook context decoding
+before configuration validation. A separate typed host-header check now
+preserves version/renderer precedence, followed by the numeric projection
+and full context decoding. Final gates passed after the correction.
+CDC acceptance remains pending.

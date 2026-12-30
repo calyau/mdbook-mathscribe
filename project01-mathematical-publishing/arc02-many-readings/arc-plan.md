@@ -1,6 +1,6 @@
 # Arc 02 · One calculation, many readings
 
-**v1.2 · Slice 02 active · 30 December 2026**
+**v1.3 · Slice 03 active · 30 December 2026**
 
 Deliver the full Arc 02 roadmap: typed inline values, all five display views, variants/replay, traceable provenance, shared evaluation reuse, author CLI and guides/skill, the HTML exercise book and separately executable Rust companion. The same captured meanings must survive a real threshold edit, new input bytes, extraction/promotion and unrelated applications. Mathscribe owns arithmetic/validation/notation; the plugin owns source spans, scopes, host inputs, publication placement and diagnostics.
 
@@ -32,7 +32,9 @@ Each increment includes its tests/docs and a real consuming check, not a separat
 
 ## Current execution
 
-Slice 01 is independently closed at 4edf097 after one focused link-context correction; six child rows and its retrospective are complete. Literal destination policy explicitly preserves autolink/email and collapsed/shortcut reference-key labels, while explicit destination/reference-key labels permit prose requests. This clarifies the existing target-preservation boundary without reducing scope. Slice 02 now owns all publication views/first three book questions. Its opening selects optional provenance precision 0..15 to match a chosen display snapshot; default remains2. Source ownership transfers to a fresh approved CC context for implementation headroom, then returns to CDC for independent review.
+Slices01/02 are independently closed at4edf097 and5344c48, with preserved focused corrections. Slice02 added all views/Chapters1–3, same-source LaTeX/provenance and actual host literal recipes. Numeric config now preserves protocol JSON tokens before typed Config can erase a number/object distinction. All38 tests and independent installed source-edit/domain checks pass. The initial CC skill-read timing defect remains disclosed in its report/retrospective. Slice03 opens the four-command author CLI and checking guide; a fresh CC must complete bounded pre-edit intake before acknowledgment and source mutation.
+
+CLI loader selection is now source-grounded: native SUMMARY parser, bounded safe chapter reads without missing-file creation, actual native preceding index/links transforms with exact ordering and IO-helper rejection before any native links read; no external command execution. Earlier unsupported external preprocessors fail clearly. Protocol and CLI share the existing two-pass parser/index/runtime; on-disk native Config uses typed numeric overrides, protocol retains original-JSON projection. Source-context transformed locations are labelled honestly.
 
 ## Confirmed composed-host literal context
 
@@ -49,3 +51,5 @@ All child ledgers must independently close and all four increments compose throu
 - v1.1 · 2026-12-30 · Slice 01 closed at 4edf097 after link-type interaction correction; opened Slice 02 with matching provenance display precision. Original four-slice capability/scope remains unchanged.
 
 - v1.2 · 2026-12-30 · Recorded independently reproduced 0.5.4 links escape interaction and root-confirmed author recipe; Slice 02 guides and Slice 03 loader must agree with the composed host.
+
+- v1.3 · 2026-12-30 · Closed Slice02 after numeric-type correction and independent actual-host reproduction; opened source-grounded shared-runtime author CLI without changing roadmap scope.

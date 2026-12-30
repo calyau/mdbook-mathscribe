@@ -1,0 +1,13 @@
+# Slice 02 · CDC retrospective
+
+**30 December 2026 · /root/cdc · independently accepted source5344c48**
+
+All publication views now consume the same cached captured meaning, and the first three exercise questions survive the actual threshold edit. Review used both prompts, both source candidates, the initial/corrected reports, full changed production source/tests/docs and independent installed real-host evidence. No comparative model or efficiency conclusion follows.
+
+Actual host composition exposed two assumptions that direct fixtures did not: links removes one escape before our plugin, and serde_json arbitrary-precision values can become marker-shaped TOML tables in typed Config. The first is documented/tested as two on-disk backslashes plus code/fence alternatives, keeping received-input semantics. The initial numeric workaround then accepted an authored marker table. Independent actual-host counterexample prevented closure; correction01 preserves original JSON bytes and deserializes numeric variants before representation erases the distinction. Native Config parsing is separately typed for CLI. Future boundary fixes must distinguish the author's semantic type from an internal transport representation, and pair actual-number success with structurally similar nonnumber rejection.
+
+The independent projection helper initially overclaimed that every value on the MIDI page must remain fixed; that page deliberately also shows a changing threshold selection. Corrected the oracle to distinguish fixed equal-key values from selected values. Full33/32/128/127 independent logarithmic ratios, source edit, semantic DOM/MathML/LaTeX and guide tasks now pass. The helper mistake and failed product case are preserved, not rewritten as first-pass success.
+
+CC disclosed that combined initial skill output was truncated and recovered after implementation. Thus the initial pre-edit complete-read requirement was not met, despite an initial receipt; later recovery cannot change its timing. Functional acceptance follows independent source/runtime reproduction, not a false clean-intake claim. Correction intake confirmed complete loaded entrypoints before its edits. The next fresh CC must load required skill/source contracts in bounded chunks, recover truncation before a reading receipt, and wait for CDC acknowledgment before source edits. This is local process follow-through, not a framework amendment.
+
+No new capability/scope arc is needed. Slice03 inherits the proven immutable runtime and literal context; Slice04 must mirror every newly added external input in the global private-root guide recipe. No remote actions or Arc03 implied.
