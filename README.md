@@ -1,6 +1,40 @@
 # mdbook-mathscribe
 
-Publish Mathscribe calculations in offline mdBook HTML and EPUB editions.
+Write a calculation once in [Mathscribe](https://github.com/calyau/mathscribe).
+Use its results in prose, equations, worked examples and tables throughout
+an offline mdBook. Rebuild to update the HTML and EPUB editions together.
+
+## How the answer is chosen
+
+The interval between harmonics 17 and 18 rounds to **98.95 cents**.
+Why does a search for the first interval below **98.953 cents** skip it?
+
+![The mdBook chapter “How the answer is chosen” shows the interval formula, substitutes the two frequencies and finds 98.954592 cents. The first interval below the cutoff starts at harmonic 18.](docs/images/how-the-answer-is-chosen.png)
+
+Mathscribe compares the interval before rounding it for display.
+The [chapter](examples/between-the-harmonics/src/part1/precision.md) uses
+these two fences to show the general equation and work through harmonic 17.
+Both draw on the same [calculation](examples/between-the-harmonics/src/part1/definition.md)
+as the numbers in the prose.
+
+~~~~markdown
+```mathscribe,equation
+calculation = "harmonics"
+expression = "interval"
+latex = true
+```
+
+```mathscribe,worked-example
+calculation = "harmonics"
+expression = "interval"
+at = 17
+precision = 6
+latex = true
+```
+~~~~
+
+## Start writing
+
 Start with [your first book](docs/guides/01-first-book.md), then
 [write a chapter](docs/guides/02-writing-a-chapter.md),
 [share calculations](docs/guides/03-sharing-calculations.md),
