@@ -9,7 +9,7 @@ readme = "README.md"
 keywords = ["mdbook", "math", "mathematics", "epub"]
 categories = ["command-line-utilities", "text-processing"]
 include = [
-  "Cargo.toml", "Cargo.lock", "LICENSE", "README.md", "src/**", "tests/**",
+  "Cargo.toml", "Cargo.lock", "LICENSE", "README.md", "CHANGELOG.md", "src/**", "tests/**",
   "examples/between-the-harmonics/book.toml",
   "examples/between-the-harmonics/edition.css",
   "examples/between-the-harmonics/src/SUMMARY.md",
