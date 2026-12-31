@@ -1,15 +1,15 @@
 # Publishing mathematical explanations in mdBook
 
-**Project 01 · v2.2 · Technical review passed · Duncan’s decision pending · 30 December 2026**
+**Project 01 · v2.3 · Accepted and closed · 30 December 2026**
 
 | Field | Value |
 |---|---|
 | project | `project01-mathematical-publishing` |
-| status | All three arcs integrated. [Independent project review](cdc-verification.md) passed. Fourteen criteria are complete. P5 awaits Duncan’s formal decision in the [closing report](closing-report.md). |
+| status | All three arcs integrated. [Independent review](cdc-verification.md) passed. [Duncan accepted Project 01](closing-report.md#operator-decision). All 15 criteria are complete. |
 | depends-on | Mathscribe 0.1.0, an mdBook host and, for EPUB, a tested renderer and reader. See [compatibility](design.md#compatibility-and-distribution). |
 | blocks | The first documented, independently reproducible mathematical publishing workflow for OTH |
 | related | calyau/mathscribe Project 01, calyau/mdbook-plotters Project 01, music-comp/mdbook-fermata, cnbb/open-tone-harmony Chapter 65 |
-| source | `calyau/mdbook-mathscribe` integrated `b443cc188ba3570aa04c103b6d450a85abbbb2d1` on GitHub, local README follow-up `d5ee16a8b24ab1eddd089203cc25181755ebc38a`. Previous main was `46a5f802d15865c6e8de622aa76b5fc75a6fb913` and founding main was `5bacc9cbe7d8ae73c3539d99c91197bdf8100143`. Original planning sketch `823038e19f1fd3fd7e9963584c565c22bbb99904`. |
+| source | `calyau/mdbook-mathscribe` integrated `b443cc188ba3570aa04c103b6d450a85abbbb2d1` on GitHub, accepted README follow-up `d5ee16a8b24ab1eddd089203cc25181755ebc38a`. Previous main was `46a5f802d15865c6e8de622aa76b5fc75a6fb913` and founding main was `5bacc9cbe7d8ae73c3539d99c91197bdf8100143`. Original planning sketch `823038e19f1fd3fd7e9963584c565c22bbb99904`. |
 
 ## The page we want to write
 
@@ -197,6 +197,7 @@ The complete15-row project walk preserves all criteria. P3/P4/P11/P15 now close;
 
 ## Whole-project review
 
-Main advanced from `46a5f80` to `b443cc1` and was pushed with planning `67a88ad`. The independent reviewer assessed the integrated implementation and the original P1–P15 obligations. The [closing report](closing-report.md) records the package identities, additional author study, README follow-up and review boundaries. The [retrospective](cdc-retrospective.md) follows up on all three arcs. P5 awaits Duncan’s decision. No release has been made.
+Main advanced from `46a5f80` to `b443cc1` and was pushed with planning `67a88ad`. The independent reviewer assessed the integrated implementation and the original P1–P15 obligations. The [closing report](closing-report.md) records the package identities, additional author study, README follow-up and review boundaries. The [retrospective](cdc-retrospective.md) follows up on all three arcs. Duncan subsequently accepted the project. P5 is complete.
 
 - v2.2 · 2026-12-30 · Integrated Arc 03, recorded the independent project verdict and verified the separately requested README capture.
+- v2.3 · 2026-12-30 · Recorded formal acceptance of `d5ee16a` and closed P5. Release preparation follows project closure.

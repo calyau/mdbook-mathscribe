@@ -21,4 +21,4 @@ All ten slice and three arc retrospectives are present. The first arc recorded a
 
 The most useful future change to the collaboration checklist would be to name the actual consumer and a failure that a passing lower-level test could hide. For the Rust guide, record executable selection alongside compiler selection when tests launch external programs. Both are suggestions. No shared skill or memory was edited. These observations do not rank models or generalise from one project to other teams.
 
-The [independent review](cdc-verification.md) distinguishes fresh execution from evidence retained after checking scope. The [closing report](closing-report.md) records the decision still owed by the operator. Wider reader support, physical printing and distribution require their own evidence.
+The [independent review](cdc-verification.md) distinguishes fresh execution from evidence retained after checking scope. The [closing report](closing-report.md) records Duncan’s subsequent formal acceptance. Wider reader support, physical printing and distribution require their own evidence.

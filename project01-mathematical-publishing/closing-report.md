@@ -1,8 +1,8 @@
 # Project 01 · Publishing mathematical explanations in mdBook
 
-**Technical review passed · 30 December 2026 · Duncan’s decision pending**
+**Accepted and closed · 30 December 2026 · All 15 criteria met**
 
-Duncan requested integration of Arc 03, a push of main and planning, then whole-project independent verification and close-out. The independently reviewed implementation is [main at b443cc1](https://github.com/calyau/mdbook-mathscribe/commit/b443cc188ba3570aa04c103b6d450a85abbbb2d1). It is the exact accepted Arc 03 tree. A fast-forward from `46a5f80` and an atomic push advanced main and [planning at 67a88ad](https://github.com/calyau/mdbook-mathscribe/commit/67a88ad0ce443cd0d04a3aeb2a599ae066088e63). Both remote hashes were read back. Subsequent project closure records belong to local planning. No release or registry action is part of this decision.
+Duncan requested integration of Arc 03, a push of main and planning, then whole-project independent verification and close-out. The independently reviewed implementation is [main at b443cc1](https://github.com/calyau/mdbook-mathscribe/commit/b443cc188ba3570aa04c103b6d450a85abbbb2d1). It is the exact accepted Arc 03 tree. A fast-forward from `46a5f80` and an atomic push advanced main and [planning at 67a88ad](https://github.com/calyau/mdbook-mathscribe/commit/67a88ad0ce443cd0d04a3aeb2a599ae066088e63). Both remote hashes were read back. Subsequent project closure records are on the planning branch. No release or registry action is part of this decision.
 
 ## Acceptance question
 
@@ -32,7 +32,7 @@ The reviewer worked from a detached clone at `b443cc1`. The assignment and origi
 | P10 | Irregular successors, population rates, empty selections and the Rust companion passed. An independently authored example with synthetic counts reproduced selection and rate changes. |
 | P13, P14 | Six fences, typed references and four author commands agreed with installed builds. Both HTML preprocessor orders work. The author CLI requires Mathscribe before Plotters. |
 | P15 | The reviewer followed the skill and five guides through an independent example. Arc 03 retains the complete 21 shell blocks and four Markdown replays. The new README excerpt and PNG received a separate check. |
-| P5 | Independent technical portion passed. Duncan’s decision is outstanding. |
+| P5 | Independent verification passed. Duncan formally accepted Project 01 on 30 December 2026. |
 
 The production review used Rust 1.95.0 and real mdBook and mdbook-epub 0.5.4 binaries. Formatting, checking, strict Clippy, strict rustdoc, 63 tests, the companion and packaging passed. The supported EPUB route includes `finish-epub` and separate validation. The paired Plotters route is HTML-only. Reader observations are specific to the tested configurations. Physical printing, universal assistive technology support and a connected installation from a public release were outside this assessment.
 
@@ -51,7 +51,7 @@ The fixed second steps remained 1403.91 and 996.09 cents. The nested page linked
 
 ## Requested documentation follow-up
 
-Duncan asked for GitHub topics and a screenshot like the one in mdbook-fermata while the integrated source was under review. I verified 11 topics on GitHub. A separate local documentation commit `d5ee16a8b24ab1eddd089203cc25181755ebc38a` adds the chapter capture and excerpt to the README. The implementation and book are unchanged. The image is a native WebKit capture of the shipped `part1/precision.html`, built with the installed plugin at 1088 × 660 in mdBook’s Navy theme. The capture matches Duncan’s chosen PNG byte for byte. The prose, MathML and worked substitution all come from the rendered chapter. I checked its GFM listing against the source, resolved its local links and recomputed 98.954592 cents at partial 17 from the C2 data. The first interval below 98.953 starts at partial 18.
+Duncan asked for GitHub topics and a screenshot like the one in mdbook-fermata while the integrated source was under review. I verified 11 topics on GitHub. A separate documentation commit `d5ee16a8b24ab1eddd089203cc25181755ebc38a` adds the chapter capture and excerpt to the README. The implementation and book are unchanged. The image is a native WebKit capture of the shipped `part1/precision.html`, built with the installed plugin at 1088 × 660 in mdBook’s Navy theme. The capture matches Duncan’s chosen PNG byte for byte. The prose, MathML and worked substitution all come from the rendered chapter. I checked its GFM listing against the source, resolved its local links and recomputed 98.954592 cents at partial 17 from the C2 data. The first interval below 98.953 starts at partial 18.
 
 | Rust 1.95.0 offline locked package | Members | SHA-256 |
 |---|---:|---|
@@ -62,4 +62,10 @@ I compared every uncompressed member. Only `README.md` and Cargo’s generated G
 
 ## Operator decision
 
-Pending. Fourteen product rows are done. P5 remains open solely for Duncan’s formal decision on the integrated implementation at `b443cc1` with the verified README addition at `d5ee16a`. The initial push preceded this review. The documentation follow-up and project closure records are local. No release, tag or registry publication was undertaken.
+On 30 December 2026, after the whole-project review and the README addendum, Duncan gave formal acceptance.
+
+> I formally accept mdbook-mathscribe Project 01!
+
+This closes P5 and all of Project 01. The accepted source is [d5ee16a](https://github.com/calyau/mdbook-mathscribe/commit/d5ee16a8b24ab1eddd089203cc25181755ebc38a), including the implementation at `b443cc1`. The [review](cdc-verification.md) records conditions at handback, before this decision. All 15 project criteria, 23 arc rows and 57 slice rows are complete.
+
+Duncan requested that main and planning be pushed and that preparation for the first release begin. Tagging and publication remain separate decisions.
